@@ -383,9 +383,9 @@ class _NavPill extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 AnimatedScale(
-                  scale: active ? 1.12 : 1.0,
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOutBack,
+                  scale: active ? 1.06 : 1.0,
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
                   child: Icon(icon, size: 19, color: fg),
                 ),
                 const SizedBox(height: 2),

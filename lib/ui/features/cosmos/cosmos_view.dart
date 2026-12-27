@@ -281,19 +281,32 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
           ),
         ),
 
-        // Compact Metrics Strip
+        // Architectural 4-Column Metrics Ledger
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(hPad, 4, hPad, 24),
             child: FluidEntrance(
               delayIndex: 1,
-              child: Row(
-                children: [
-                  _StatCell('$scriptureCount', JnanaStrings.t(lang, 'शास्त्र', 'Scriptures')),
-                  _StatCell('$booksCount', JnanaStrings.t(lang, 'ग्रंथ/पुस्तकें', 'Books')),
-                  _StatCell('${store.caseStudies.length}', JnanaStrings.statCases(lang)),
-                  _StatCell('${store.allEntries.length}', JnanaStrings.statVerifiedSources(lang)),
-                ],
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                decoration: BoxDecoration(
+                  color: JnanaColors.surface,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: JnanaColors.border, width: 0.7),
+                ),
+                child: IntrinsicHeight(
+                  child: Row(
+                    children: [
+                      _StatCell('$scriptureCount', JnanaStrings.t(lang, 'शास्त्र', 'Scriptures')),
+                      const VerticalDivider(width: 1, thickness: 0.6, color: JnanaColors.border),
+                      _StatCell('$booksCount', JnanaStrings.t(lang, 'ग्रंथ/पुस्तकें', 'Books')),
+                      const VerticalDivider(width: 1, thickness: 0.6, color: JnanaColors.border),
+                      _StatCell('${store.caseStudies.length}', JnanaStrings.statCases(lang)),
+                      const VerticalDivider(width: 1, thickness: 0.6, color: JnanaColors.border),
+                      _StatCell('${store.allEntries.length}', JnanaStrings.statVerifiedSources(lang)),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -725,15 +738,10 @@ class _StatCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 3),
-        padding: const EdgeInsets.symmetric(vertical: 11, horizontal: 6),
-        decoration: BoxDecoration(
-          color: JnanaColors.surface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: JnanaColors.border),
-        ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -741,7 +749,7 @@ class _StatCell extends StatelessWidget {
                 value,
                 style: const TextStyle(
                   fontFamily: JnanaFonts.display,
-                  fontSize: 22,
+                  fontSize: 21,
                   fontWeight: FontWeight.w600,
                   color: JnanaColors.gold,
                 ),

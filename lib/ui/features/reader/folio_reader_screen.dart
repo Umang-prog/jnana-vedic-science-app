@@ -1378,18 +1378,21 @@ class _VersePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
       decoration: BoxDecoration(
-        color: gold.withValues(alpha: paper ? 0.09 : 0.14),
-        borderRadius: BorderRadius.circular(18),
-        border: Border(left: BorderSide(color: gold, width: 3.5)),
+        color: gold.withValues(alpha: paper ? 0.06 : 0.08),
+        borderRadius: const BorderRadius.only(
+          topRight: Radius.circular(12),
+          bottomRight: Radius.circular(12),
+        ),
+        border: Border(left: BorderSide(color: gold, width: 2.5)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             JnanaStrings.primaryVerseTitle(lang),
-            style: TextStyle(fontSize: 10.5, color: gold, fontWeight: FontWeight.w700, letterSpacing: 1.2),
+            style: TextStyle(fontSize: 10, color: gold, fontWeight: FontWeight.w700, letterSpacing: 1.3),
           ),
           const SizedBox(height: 8),
           Text(
@@ -1397,9 +1400,9 @@ class _VersePanel extends StatelessWidget {
             style: TextStyle(
               fontFamily: JnanaFonts.display,
               fontFamilyFallback: JnanaFonts.displayFallback,
-              fontSize: 18.5 * fontScale,
+              fontSize: 19 * fontScale,
               fontWeight: FontWeight.w600,
-              height: 1.48,
+              height: 1.5,
               color: ink,
             ),
           ),
@@ -1408,7 +1411,7 @@ class _VersePanel extends StatelessWidget {
             RichProseText(
               verseTrans,
               codeForeground: gold,
-              style: TextStyle(fontSize: 13.5 * fontScale, fontStyle: FontStyle.italic, color: muted, height: 1.54),
+              style: TextStyle(fontSize: 13.5 * fontScale, fontStyle: FontStyle.italic, color: muted, height: 1.58),
             ),
           ],
         ],
@@ -1441,24 +1444,26 @@ class _InsightPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
       decoration: BoxDecoration(
-        color: tinted ? accent.withValues(alpha: 0.12) : surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: tinted ? accent.withValues(alpha: 0.35) : border),
+        color: tinted ? accent.withValues(alpha: 0.06) : Colors.transparent,
+        border: Border(
+          left: BorderSide(color: accent.withValues(alpha: 0.8), width: 2.0),
+          bottom: BorderSide(color: border.withValues(alpha: 0.6), width: 0.6),
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, letterSpacing: 1.0, color: accent),
+            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 1.2, color: accent),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 7),
           RichProseText(
             body,
             codeForeground: accent,
-            style: TextStyle(fontSize: 14 * fontScale, height: 1.58, color: ink),
+            style: TextStyle(fontSize: 14.5 * fontScale, height: 1.66, color: ink.withValues(alpha: 0.94)),
           ),
         ],
       ),
