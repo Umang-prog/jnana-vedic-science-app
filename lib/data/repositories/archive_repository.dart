@@ -5,16 +5,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/models/knowledge_models.dart';
 
 class ArchiveStore extends ChangeNotifier {
-  static const _kBookmarksKey = 'jnana_bookmarks_v2';
-  static const _kReadKey = 'jnana_read_v2';
-  static const _kCustomKey = 'jnana_custom_v2';
+  static const _kBookmarksKey = 'jnana_bookmarks_v3';
+  static const _kReadKey = 'jnana_read_v3';
+  static const _kCustomKey = 'jnana_custom_v3';
+  static const _kParchmentKey = 'jnana_parchment_v3';
 
   bool isLoading = true;
+  bool parchmentMode = false;
   List<KnowledgeEntry> _baseEntries = [];
   List<KnowledgeEntry> _customEntries = [];
   List<ConceptBridge> bridges = [];
   List<GuidedPath> paths = [];
-  Set<String> bookmarks = {'rigveda-nasadiya', 'panini-ashtadhyayi', 'case-iron-pillar', 'noether-theorem'};
+  Set<String> bookmarks = {
+    'rigveda-nasadiya',
+    'panini-ashtadhyayi',
+    'case-iron-pillar',
+    'noether-theorem',
+  };
   Set<String> readIds = {};
 
   SharedPreferences? _prefs;
@@ -46,6 +53,7 @@ class ArchiveStore extends ChangeNotifier {
 
     try {
       _prefs = await SharedPreferences.getInstance();
+      parchmentMode = _prefs?.getBool(_kParchmentKey) ?? false;
       final savedBm = _prefs?.getStringList(_kBookmarksKey);
       if (savedBm != null) bookmarks = savedBm.toSet();
       final savedRead = _prefs?.getStringList(_kReadKey);
@@ -74,6 +82,12 @@ class ArchiveStore extends ChangeNotifier {
 
   int countForDomain(String domain) =>
       allEntries.where((e) => e.domain == domain).length;
+
+  Future<void> toggleParchmentMode() async {
+    parchmentMode = !parchmentMode;
+    notifyListeners();
+    await _prefs?.setBool(_kParchmentKey, parchmentMode);
+  }
 
   Future<bool> toggleBookmark(String id) async {
     final added = !bookmarks.contains(id);
@@ -133,11 +147,34 @@ class ArchiveStore extends ChangeNotifier {
     _customEntries.insert(0, entry);
     bookmarks.add(entry.id);
     notifyListeners();
+    await _persistCustom();
+    await _prefs?.setStringList(_kBookmarksKey, bookmarks.toList());
+    return entry;
+  }
+
+  Future<void> deleteCustomEntry(String id) async {
+    _customEntries.removeWhere((e) => e.id == id);
+    bookmarks.remove(id);
+    readIds.remove(id);
+    notifyListeners();
+    await _persistCustom();
+    await _prefs?.setStringList(_kBookmarksKey, bookmarks.toList());
+    await _prefs?.setStringList(_kReadKey, readIds.toList());
+  }
+
+  Future<void> _persistCustom() async {
     await _prefs?.setString(
       _kCustomKey,
       jsonEncode(_customEntries.map((e) => e.toJson()).toList()),
     );
-    await _prefs?.setStringList(_kBookmarksKey, bookmarks.toList());
-    return entry;
+  }
+
+  String exportPersonalJson() {
+    return const JsonEncoder.withIndent('  ').convert({
+      'exportedAt': DateTime.now().toIso8601String(),
+      'bookmarks': bookmarks.toList(),
+      'completed': readIds.toList(),
+      'customEntries': _customEntries.map((e) => e.toJson()).toList(),
+    });
   }
 }

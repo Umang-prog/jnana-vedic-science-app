@@ -9,32 +9,37 @@ import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
 
 class LabsView extends StatefulWidget {
-  const LabsView({super.key, required this.store});
+  const LabsView({super.key, required this.store, this.scrollController});
   final ArchiveStore store;
+  final ScrollController? scrollController;
 
   @override
   State<LabsView> createState() => _LabsViewState();
 }
 
-class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin {
-  // Lab 1: Nikhilam
-  double _nikA = 96;
-  double _nikB = 94;
-
-  // Lab 2: Resonance Breath
+class _LabsViewState extends State<LabsView> {
+  // Lab 1: Resonance Breath
   Timer? _breathTimer;
   bool _breathActive = false;
   bool _inhaling = true;
   double _remain = 5.5;
 
-  // Lab 3: Pingala Binary
+  // Lab 2: Tridosha 24h Solar Clock
+  double _solarHour = 10.5;
+
+  // Lab 3: Nikhilam
+  double _nikA = 96;
+  double _nikB = 94;
+
+  // Lab 4: Urdhva-Tiryagbhyam (Any 2-digit numbers)
+  double _urdA = 23;
+  double _urdB = 47;
+
+  // Lab 5: Pingala Binary
   double _pingala = 42;
 
-  // Lab 4: Sulba sqrt(2) step
+  // Lab 6: Sulba sqrt(2) step
   int _sulbaStep = 4;
-
-  // Lab 5: Tridosha 24h Solar Clock
-  double _solarHour = 10.5;
 
   @override
   void dispose() {
@@ -82,6 +87,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final hPad = JnanaLayout.horizontalPadding(context);
     final cheats = widget.store.cheatCodes;
 
     // Nikhilam calc
@@ -91,6 +97,17 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
     final db = b - 100;
     final left = a + db;
     final right = da * db;
+
+    // Urdhva-Tiryagbhyam (ab * cd)
+    final ua = _urdA.round();
+    final ub = _urdB.round();
+    final a1 = ua ~/ 10;
+    final a0 = ua % 10;
+    final b1 = ub ~/ 10;
+    final b0 = ub % 10;
+    final uLeft = a1 * b1;
+    final uCross = a1 * b0 + a0 * b1;
+    final uRight = a0 * b0;
 
     // Pingala binary calc
     final pv = _pingala.round();
@@ -113,16 +130,17 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
     return SafeArea(
       bottom: false,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 118),
+        controller: widget.scrollController,
+        padding: EdgeInsets.fromLTRB(hPad, 14, hPad, JnanaLayout.bottomNavClearance(context)),
         children: [
           Text(
-            'सूत्र · LIVE INTERACTIVE LABS',
+            'सूत्र · 6 INTERACTIVE SIMULATORS',
             style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.5),
           ),
           Text('Cheat Codes & Labs', style: textTheme.headlineMedium),
           const SizedBox(height: 4),
           Text(
-            'Play with five living Vedic × modern science simulators, then copy distilled protocols below.',
+            'Test Vedic algorithms & physiological rhythms live, then copy any distilled cheat code.',
             style: textTheme.bodyMedium,
           ),
           const SizedBox(height: 18),
@@ -137,16 +155,16 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
             child: Row(
               children: [
                 SizedBox(
-                  width: 108,
-                  height: 108,
+                  width: 98,
+                  height: 98,
                   child: Center(
                     child: AnimatedScale(
                       scale: !_breathActive ? 0.92 : (_inhaling ? 1.15 : 0.72),
                       duration: Duration(milliseconds: _breathActive ? 5400 : 400),
                       curve: Curves.easeInOut,
                       child: Container(
-                        width: 82,
-                        height: 82,
+                        width: 78,
+                        height: 78,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
@@ -161,8 +179,8 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                         child: Text(
                           _remain.toStringAsFixed(1),
                           style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 18,
+                            fontFamily: JnanaFonts.mono,
+                            fontSize: 17,
                             fontWeight: FontWeight.w700,
                             color: JnanaColors.textPrimary,
                           ),
@@ -219,11 +237,11 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                 Row(
                   children: [
                     SizedBox(
-                      width: 112,
-                      height: 112,
+                      width: 104,
+                      height: 104,
                       child: CustomPaint(painter: SolarClockPainter(_solarHour)),
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,8 +249,8 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                           Text(
                             '${_solarHour.floor().toString().padLeft(2, '0')}:${((_solarHour % 1) * 60).round().toString().padLeft(2, '0')}',
                             style: const TextStyle(
-                              fontFamily: 'monospace',
-                              fontSize: 22,
+                              fontFamily: JnanaFonts.mono,
+                              fontSize: 21,
                               fontWeight: FontWeight.w700,
                               color: JnanaColors.gold,
                             ),
@@ -240,7 +258,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                           const SizedBox(height: 2),
                           Text(
                             phase.$1,
-                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: phase.$3),
+                            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: phase.$3),
                           ),
                           const SizedBox(height: 4),
                           Text(phase.$2, style: textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
@@ -262,7 +280,74 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
           ),
           const SizedBox(height: 14),
 
-          // LAB 3: Nikhilam Fast Multiplier
+          // LAB 3: Urdhva-Tiryagbhyam General Convolution Lab
+          _LabCard(
+            badge: 'CONVOLUTION MATH LAB',
+            badgeBg: JnanaColors.saffronSoft,
+            badgeFg: JnanaColors.saffron,
+            title: 'Ūrdhva-Tiryagbhyām (Any 2-Digit)',
+            subtitle: 'Vertical + crosswise polynomial convolution: (10a+b)(10c+d).',
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('First = $ua', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Slider(
+                            value: _urdA,
+                            min: 11,
+                            max: 99,
+                            divisions: 88,
+                            activeColor: JnanaColors.saffron,
+                            onChanged: (v) => setState(() => _urdA = v),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Second = $ub', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Slider(
+                            value: _urdB,
+                            min: 11,
+                            max: 99,
+                            divisions: 88,
+                            activeColor: JnanaColors.gold,
+                            onChanged: (v) => setState(() => _urdB = v),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: JnanaColors.obsidian,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: JnanaColors.border),
+                  ),
+                  child: Text(
+                    '100s ($a1×$b1) = ${uLeft * 100}\n'
+                    '10s  ($a1×$b0 + $a0×$b1) = $uCross × 10 = ${uCross * 10}\n'
+                    '1s   ($a0×$b0) = $uRight\n'
+                    'Total: $ua × $ub = ${ua * ub}',
+                    style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // LAB 4: Nikhilam Fast Multiplier
           _LabCard(
             badge: 'VEDIC MATH LAB',
             badgeBg: JnanaColors.goldSoft,
@@ -278,7 +363,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('A = $a  (${da >= 0 ? '+$da' : '$da'})', style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+                          Text('A = $a  (${da >= 0 ? '+$da' : '$da'})', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
                           Slider(
                             value: _nikA,
                             min: 85,
@@ -294,7 +379,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('B = $b  (${db >= 0 ? '+$db' : '$db'})', style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
+                          Text('B = $b  (${db >= 0 ? '+$db' : '$db'})', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
                           Slider(
                             value: _nikB,
                             min: 85,
@@ -320,7 +405,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                     'Left: ($a ${db >= 0 ? '+' : '−'} ${db.abs()}) × 100 = ${left * 100}\n'
                     'Right: (${da >= 0 ? '+$da' : '$da'}) × (${db >= 0 ? '+$db' : '$db'}) = $right\n'
                     'Result: $a × $b = ${a * b}',
-                    style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.55, color: JnanaColors.textPrimary),
+                    style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
               ],
@@ -328,7 +413,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
           ),
           const SizedBox(height: 14),
 
-          // LAB 4: Pingala Binary Decoder
+          // LAB 5: Pingala Binary Decoder
           _LabCard(
             badge: 'COMPUTER SCIENCE LAB',
             badgeBg: JnanaColors.tealSoft,
@@ -356,7 +441,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                   ),
                   child: Text(
                     'Index: $pv / 255\nBinary: $bin\nChandas: $meter\nSanskrit: $skt',
-                    style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.55, color: JnanaColors.textPrimary),
+                    style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
               ],
@@ -364,7 +449,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
           ),
           const SizedBox(height: 14),
 
-          // LAB 5: Sulba sqrt(2) Convergence
+          // LAB 6: Sulba sqrt(2) Convergence
           _LabCard(
             badge: 'GEOMETRY LAB · 800 BCE',
             badgeBg: JnanaColors.saffronSoft,
@@ -376,6 +461,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
               children: [
                 Wrap(
                   spacing: 8,
+                  runSpacing: 6,
                   children: [
                     for (var s = 1; s <= 4; s++)
                       ChoiceChip(
@@ -400,7 +486,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                     'Approx: ${currentSulba.$2.toStringAsFixed(9)}\n'
                     'Exact : ${math.sqrt2.toStringAsFixed(9)}\n'
                     'Error : ${err.toStringAsFixed(7)} (${((err / math.sqrt2) * 100).toStringAsFixed(4)}%)',
-                    style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5, height: 1.55, color: JnanaColors.textPrimary),
+                    style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
               ],
@@ -408,7 +494,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
           ),
 
           const SizedBox(height: 28),
-          Text('12 Actionable Cheat Codes', style: textTheme.headlineSmall),
+          Text('${cheats.length} Actionable Cheat Codes', style: textTheme.headlineSmall),
           const SizedBox(height: 12),
           for (final ch in cheats)
             Padding(
@@ -459,7 +545,7 @@ class _LabsViewState extends State<LabsView> with SingleTickerProviderStateMixin
                       child: Text(
                         ch.verse,
                         style: const TextStyle(
-                          fontFamily: 'monospace',
+                          fontFamily: JnanaFonts.mono,
                           fontSize: 12,
                           color: JnanaColors.textPrimary,
                           height: 1.45,

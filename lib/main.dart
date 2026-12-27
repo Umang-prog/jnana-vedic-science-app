@@ -11,10 +11,12 @@ import 'ui/features/sanctuary/sanctuary_view.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.light,
-    systemNavigationBarColor: JnanaColors.obsidian,
+    systemNavigationBarColor: Colors.transparent,
+    systemNavigationBarDividerColor: Colors.transparent,
     systemNavigationBarIconBrightness: Brightness.light,
   ));
   runApp(const JnanaApp());
@@ -35,7 +37,7 @@ class _JnanaAppState extends State<JnanaApp> {
   void initState() {
     super.initState();
     _store.init();
-    Future<void>.delayed(const Duration(milliseconds: 1150), () {
+    Future<void>.delayed(const Duration(milliseconds: 1100), () {
       if (mounted) setState(() => _showSplash = false);
     });
   }
@@ -52,11 +54,20 @@ class _JnanaAppState extends State<JnanaApp> {
       title: 'JÑĀNA · Vedic & Modern Science',
       debugShowCheckedModeBanner: false,
       theme: JnanaTheme.build(),
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        return MediaQuery(
+          data: mq.copyWith(
+            textScaler: mq.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.22),
+          ),
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 520),
+        duration: const Duration(milliseconds: 500),
         child: _showSplash || _store.isLoading
             ? const _CinematicSplash(key: ValueKey('splash'))
-            : _MainShell(key: const ValueKey('shell'), store: _store),
+            : MainShell(key: const ValueKey('shell'), store: _store),
       ),
     );
   }
@@ -78,47 +89,51 @@ class _CinematicSplash extends StatelessWidget {
             color: Colors.black.withValues(alpha: 0.72),
             colorBlendMode: BlendMode.darken,
           ),
-          Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 96,
-                  height: 96,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    boxShadow: [
-                      BoxShadow(
-                        color: JnanaColors.gold.withValues(alpha: 0.28),
-                        blurRadius: 34,
-                        spreadRadius: 2,
-                      ),
-                    ],
+          SafeArea(
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 96,
+                    height: 96,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(24),
+                      boxShadow: [
+                        BoxShadow(
+                          color: JnanaColors.gold.withValues(alpha: 0.28),
+                          blurRadius: 34,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Image.asset('assets/images/app_icon.jpg', fit: BoxFit.cover),
                   ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Image.asset('assets/images/app_icon.jpg', fit: BoxFit.cover),
-                ),
-                const SizedBox(height: 22),
-                const Text(
-                  'JÑĀNA  ·  ज्ञान',
-                  style: TextStyle(
-                    fontFamily: 'serif',
-                    fontSize: 28,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 3.4,
-                    color: JnanaColors.textPrimary,
+                  const SizedBox(height: 22),
+                  const Text(
+                    'JÑĀNA  ·  ज्ञान',
+                    style: TextStyle(
+                      fontFamily: JnanaFonts.display,
+                      fontFamilyFallback: JnanaFonts.displayFallback,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 3.2,
+                      color: JnanaColors.textPrimary,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'VEDIC & MODERN SCIENCE ARCHIVE',
-                  style: TextStyle(
-                    fontSize: 11.5,
-                    letterSpacing: 2.2,
-                    color: JnanaColors.gold,
+                  const SizedBox(height: 8),
+                  const Text(
+                    'VEDIC & MODERN SCIENCE ARCHIVE',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 2.2,
+                      color: JnanaColors.gold,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ],
@@ -127,20 +142,37 @@ class _CinematicSplash extends StatelessWidget {
   }
 }
 
-class _MainShell extends StatefulWidget {
-  const _MainShell({super.key, required this.store});
+class MainShell extends StatefulWidget {
+  const MainShell({super.key, required this.store});
   final ArchiveStore store;
 
   @override
-  State<_MainShell> createState() => _MainShellState();
+  State<MainShell> createState() => _MainShellState();
 }
 
-class _MainShellState extends State<_MainShell> {
+class _MainShellState extends State<MainShell> {
   int _tabIndex = 0;
   String _selectedDomain = 'All';
+  late final List<ScrollController> _scrollCtrls = List.generate(5, (_) => ScrollController());
+
+  @override
+  void dispose() {
+    for (final c in _scrollCtrls) {
+      c.dispose();
+    }
+    super.dispose();
+  }
 
   void _jumpToTab(int idx) {
     HapticFeedback.selectionClick();
+    if (_tabIndex == idx && _scrollCtrls[idx].hasClients) {
+      _scrollCtrls[idx].animateTo(
+        0,
+        duration: const Duration(milliseconds: 380),
+        curve: Curves.easeOutCubic,
+      );
+      return;
+    }
     setState(() => _tabIndex = idx);
   }
 
@@ -154,6 +186,9 @@ class _MainShellState extends State<_MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    final compact = JnanaLayout.isCompact(context);
+    final hMargin = compact ? 10.0 : 16.0;
+
     return ListenableBuilder(
       listenable: widget.store,
       builder: (context, _) {
@@ -162,20 +197,27 @@ class _MainShellState extends State<_MainShell> {
             store: widget.store,
             onSelectDomain: _openDomain,
             onJumpTab: _jumpToTab,
+            scrollController: _scrollCtrls[0],
           ),
           LibraryView(
             store: widget.store,
             initialDomain: _selectedDomain,
             onOpenLabs: () => _jumpToTab(2),
+            scrollController: _scrollCtrls[1],
           ),
-          LabsView(store: widget.store),
+          LabsView(
+            store: widget.store,
+            scrollController: _scrollCtrls[2],
+          ),
           BridgesView(
             store: widget.store,
             onOpenLabs: () => _jumpToTab(2),
+            scrollController: _scrollCtrls[3],
           ),
           SanctuaryView(
             store: widget.store,
             onOpenLabs: () => _jumpToTab(2),
+            scrollController: _scrollCtrls[4],
           ),
         ];
 
@@ -186,54 +228,59 @@ class _MainShellState extends State<_MainShell> {
           bottomNavigationBar: SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(26),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-                  child: Container(
-                    height: 66,
-                    decoration: BoxDecoration(
-                      color: JnanaColors.surfaceGlass,
-                      borderRadius: BorderRadius.circular(26),
-                      border: Border.all(
-                        color: JnanaColors.gold.withValues(alpha: 0.22),
+              padding: EdgeInsets.fromLTRB(hMargin, 0, hMargin, 10),
+              child: Center(
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(26),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
+                      child: Container(
+                        height: 68,
+                        decoration: BoxDecoration(
+                          color: JnanaColors.surfaceGlass,
+                          borderRadius: BorderRadius.circular(26),
+                          border: Border.all(
+                            color: JnanaColors.gold.withValues(alpha: 0.24),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            _NavPill(
+                              icon: Icons.public_rounded,
+                              label: 'Cosmos',
+                              active: _tabIndex == 0,
+                              onTap: () => _jumpToTab(0),
+                            ),
+                            _NavPill(
+                              icon: Icons.menu_book_rounded,
+                              label: 'Library',
+                              active: _tabIndex == 1,
+                              onTap: () => _jumpToTab(1),
+                            ),
+                            _NavPill(
+                              icon: Icons.science_rounded,
+                              label: 'Labs',
+                              active: _tabIndex == 2,
+                              onTap: () => _jumpToTab(2),
+                            ),
+                            _NavPill(
+                              icon: Icons.hub_rounded,
+                              label: 'Bridges',
+                              active: _tabIndex == 3,
+                              onTap: () => _jumpToTab(3),
+                            ),
+                            _NavPill(
+                              icon: Icons.bookmark_rounded,
+                              label: 'Saved',
+                              active: _tabIndex == 4,
+                              onTap: () => _jumpToTab(4),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        _NavPill(
-                          icon: Icons.public_rounded,
-                          label: 'Cosmos',
-                          active: _tabIndex == 0,
-                          onTap: () => _jumpToTab(0),
-                        ),
-                        _NavPill(
-                          icon: Icons.menu_book_rounded,
-                          label: 'Library',
-                          active: _tabIndex == 1,
-                          onTap: () => _jumpToTab(1),
-                        ),
-                        _NavPill(
-                          icon: Icons.science_rounded,
-                          label: 'Labs',
-                          active: _tabIndex == 2,
-                          onTap: () => _jumpToTab(2),
-                        ),
-                        _NavPill(
-                          icon: Icons.hub_rounded,
-                          label: 'Bridges',
-                          active: _tabIndex == 3,
-                          onTap: () => _jumpToTab(3),
-                        ),
-                        _NavPill(
-                          icon: Icons.bookmark_rounded,
-                          label: 'Saved',
-                          active: _tabIndex == 4,
-                          onTap: () => _jumpToTab(4),
-                        ),
-                      ],
                     ),
                   ),
                 ),
@@ -262,30 +309,38 @@ class _NavPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fg = active ? JnanaColors.gold : JnanaColors.textMuted;
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(18),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        decoration: BoxDecoration(
-          color: active ? JnanaColors.goldSoft : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 20, color: fg),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 10.5,
-                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-                color: fg,
-              ),
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 200),
+          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+          decoration: BoxDecoration(
+            color: active ? JnanaColors.goldSoft : Colors.transparent,
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, size: 20, color: fg),
+                const SizedBox(height: 2),
+                Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                    color: fg,
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

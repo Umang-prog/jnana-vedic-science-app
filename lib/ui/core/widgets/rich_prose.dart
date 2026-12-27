@@ -9,12 +9,16 @@ class RichProseText extends StatelessWidget {
     this.style,
     this.maxLines,
     this.overflow,
+    this.codeForeground,
+    this.codeBackground,
   });
 
   final String text;
   final TextStyle? style;
   final int? maxLines;
   final TextOverflow? overflow;
+  final Color? codeForeground;
+  final Color? codeBackground;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +42,10 @@ class RichProseText extends StatelessWidget {
         spans.add(TextSpan(
           text: code,
           style: baseStyle.copyWith(
-            fontFamily: 'monospace',
-            color: JnanaColors.gold,
-            backgroundColor: JnanaColors.goldSoft,
+            fontFamily: JnanaFonts.mono,
+            fontSize: (baseStyle.fontSize ?? 14) * 0.9,
+            color: codeForeground ?? JnanaColors.gold,
+            backgroundColor: codeBackground ?? JnanaColors.goldSoft,
           ),
         ));
       }
@@ -87,13 +92,17 @@ class PillBadge extends StatelessWidget {
             Icon(icon, size: 12, color: foreground),
             const SizedBox(width: 4),
           ],
-          Text(
-            label,
-            style: TextStyle(
-              color: foreground,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.15,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: foreground,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.15,
+              ),
             ),
           ),
         ],

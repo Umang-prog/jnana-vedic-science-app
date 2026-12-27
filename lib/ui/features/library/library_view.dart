@@ -11,11 +11,13 @@ class LibraryView extends StatefulWidget {
     required this.store,
     required this.initialDomain,
     required this.onOpenLabs,
+    this.scrollController,
   });
 
   final ArchiveStore store;
   final String initialDomain;
   final VoidCallback onOpenLabs;
+  final ScrollController? scrollController;
 
   @override
   State<LibraryView> createState() => _LibraryViewState();
@@ -26,6 +28,7 @@ class _LibraryViewState extends State<LibraryView> {
   String _query = '';
   String _type = 'All';
   String _tradition = 'All';
+  String _sort = 'featured';
   late String _domain;
 
   @override
@@ -51,56 +54,111 @@ class _LibraryViewState extends State<LibraryView> {
   void _openDomainFilter() {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       backgroundColor: JnanaColors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (ctx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('Filter Archive', style: Theme.of(ctx).textTheme.titleLarge),
-              const SizedBox(height: 14),
-              const Text('DOMAIN', style: TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1)),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final d in ['All', ...kPillars.map((p) => p.domain)])
-                    ChoiceChip(
-                      label: Text(d, style: const TextStyle(fontSize: 12)),
-                      selected: _domain == d,
-                      selectedColor: JnanaColors.goldSoft,
-                      onSelected: (_) {
-                        setState(() => _domain = d);
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text('Filter & Sort Archive', style: Theme.of(ctx).textTheme.titleLarge),
+                    const Spacer(),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _domain = 'All';
+                          _tradition = 'All';
+                          _sort = 'featured';
+                        });
                         Navigator.pop(ctx);
                       },
+                      child: const Text('Reset', style: TextStyle(color: JnanaColors.gold)),
                     ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              const Text('TRADITION', style: TextStyle(fontSize: 11, color: JnanaColors.teal, letterSpacing: 1)),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final t in ['All', 'Vedic', 'Modern Science', 'Bridge'])
-                    ChoiceChip(
-                      label: Text(t, style: const TextStyle(fontSize: 12)),
-                      selected: _tradition == t,
-                      selectedColor: JnanaColors.tealSoft,
-                      onSelected: (_) {
-                        setState(() => _tradition = t);
-                        Navigator.pop(ctx);
-                      },
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Text('SORT ORDER', style: TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1)),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    for (final s in [
+                      ('featured', 'Curated'),
+                      ('bce', 'Oldest First'),
+                      ('ce', 'Newest First'),
+                      ('title', 'Title A–Z'),
+                    ])
+                      ChoiceChip(
+                        label: Text(s.$2, style: const TextStyle(fontSize: 12)),
+                        selected: _sort == s.$1,
+                        selectedColor: JnanaColors.goldSoft,
+                        onSelected: (_) {
+                          setState(() => _sort = s.$1);
+                          setSheet(() {});
+                        },
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                const Text('DOMAIN', style: TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1)),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final d in ['All', ...kPillars.map((p) => p.domain)])
+                      ChoiceChip(
+                        label: Text(d, style: const TextStyle(fontSize: 12)),
+                        selected: _domain == d,
+                        selectedColor: JnanaColors.goldSoft,
+                        onSelected: (_) {
+                          setState(() => _domain = d);
+                          setSheet(() {});
+                        },
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                const Text('TRADITION', style: TextStyle(fontSize: 11, color: JnanaColors.teal, letterSpacing: 1)),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final t in ['All', 'Vedic', 'Modern Science', 'Bridge'])
+                      ChoiceChip(
+                        label: Text(t, style: const TextStyle(fontSize: 12)),
+                        selected: _tradition == t,
+                        selectedColor: JnanaColors.tealSoft,
+                        onSelected: (_) {
+                          setState(() => _tradition = t);
+                          setSheet(() {});
+                        },
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: JnanaColors.gold,
+                      foregroundColor: const Color(0xFF141008),
                     ),
-                ],
-              ),
-            ],
+                    onPressed: () => Navigator.pop(ctx),
+                    child: const Text('Apply'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -111,6 +169,8 @@ class _LibraryViewState extends State<LibraryView> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final store = widget.store;
+    final hPad = JnanaLayout.horizontalPadding(context);
+    final tablet = JnanaLayout.isTablet(context);
     final q = _query.trim().toLowerCase();
 
     final list = store.allEntries.where((e) {
@@ -126,13 +186,26 @@ class _LibraryViewState extends State<LibraryView> {
       return true;
     }).toList();
 
+    if (_sort == 'bce') {
+      list.sort((a, b) => a.yearSort.compareTo(b.yearSort));
+    } else if (_sort == 'ce') {
+      list.sort((a, b) => b.yearSort.compareTo(a.yearSort));
+    } else if (_sort == 'title') {
+      list.sort((a, b) => a.title.compareTo(b.title));
+    } else {
+      list.sort((a, b) => (b.featured ? 1 : 0).compareTo(a.featured ? 1 : 0));
+    }
+
+    final hasExtraFilter = _domain != 'All' || _tradition != 'All' || _sort != 'featured';
+
     return SafeArea(
       bottom: false,
       child: CustomScrollView(
+        controller: widget.scrollController,
         slivers: [
           SliverToBoxAdapter(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+              padding: EdgeInsets.fromLTRB(hPad, 14, hPad, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -156,8 +229,8 @@ class _LibraryViewState extends State<LibraryView> {
                       Text(
                         '${list.length} folios',
                         style: const TextStyle(
-                          fontFamily: 'monospace',
-                          fontSize: 12.5,
+                          fontFamily: JnanaFonts.mono,
+                          fontSize: 12,
                           color: JnanaColors.textMuted,
                         ),
                       ),
@@ -188,17 +261,11 @@ class _LibraryViewState extends State<LibraryView> {
                       const SizedBox(width: 8),
                       IconButton.filledTonal(
                         style: IconButton.styleFrom(
-                          backgroundColor: (_domain != 'All' || _tradition != 'All')
-                              ? JnanaColors.goldSoft
-                              : JnanaColors.surface,
-                          foregroundColor: (_domain != 'All' || _tradition != 'All')
-                              ? JnanaColors.gold
-                              : JnanaColors.textPrimary,
+                          backgroundColor: hasExtraFilter ? JnanaColors.goldSoft : JnanaColors.surface,
+                          foregroundColor: hasExtraFilter ? JnanaColors.gold : JnanaColors.textPrimary,
                           padding: const EdgeInsets.all(13),
                           side: BorderSide(
-                            color: (_domain != 'All' || _tradition != 'All')
-                                ? JnanaColors.gold
-                                : JnanaColors.border,
+                            color: hasExtraFilter ? JnanaColors.gold : JnanaColors.border,
                           ),
                         ),
                         onPressed: _openDomainFilter,
@@ -229,10 +296,11 @@ class _LibraryViewState extends State<LibraryView> {
                       ],
                     ),
                   ),
-                  if (_domain != 'All' || _tradition != 'All') ...[
+                  if (hasExtraFilter) ...[
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 8,
+                      runSpacing: 6,
                       children: [
                         if (_domain != 'All')
                           InputChip(
@@ -243,6 +311,11 @@ class _LibraryViewState extends State<LibraryView> {
                           InputChip(
                             label: Text(_tradition, style: const TextStyle(fontSize: 11.5)),
                             onDeleted: () => setState(() => _tradition = 'All'),
+                          ),
+                        if (_sort != 'featured')
+                          InputChip(
+                            label: Text('Sort: $_sort', style: const TextStyle(fontSize: 11.5)),
+                            onDeleted: () => setState(() => _sort = 'featured'),
                           ),
                       ],
                     ),
@@ -269,6 +342,7 @@ class _LibraryViewState extends State<LibraryView> {
                           _type = 'All';
                           _tradition = 'All';
                           _domain = 'All';
+                          _sort = 'featured';
                         });
                       },
                       child: const Text('Reset filters', style: TextStyle(color: JnanaColors.gold)),
@@ -277,9 +351,34 @@ class _LibraryViewState extends State<LibraryView> {
                 ),
               ),
             )
+          else if (tablet)
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(hPad, 4, hPad, JnanaLayout.bottomNavClearance(context)),
+              sliver: SliverGrid.builder(
+                itemCount: list.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  mainAxisExtent: 146,
+                ),
+                itemBuilder: (context, i) => _LibraryFolioTile(
+                  entry: list[i],
+                  isSaved: store.bookmarks.contains(list[i].id),
+                  isRead: store.readIds.contains(list[i].id),
+                  onTap: () => openFolioReader(
+                    context,
+                    store,
+                    list[i],
+                    heroTag: 'lib-${list[i].id}',
+                    onOpenLabs: widget.onOpenLabs,
+                  ),
+                ),
+              ),
+            )
           else
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 116),
+              padding: EdgeInsets.fromLTRB(hPad, 4, hPad, JnanaLayout.bottomNavClearance(context)),
               sliver: SliverList.separated(
                 itemCount: list.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -329,94 +428,116 @@ class _LibraryFolioTile extends StatelessWidget {
           border: Border.all(color: JnanaColors.border),
         ),
         clipBehavior: Clip.antiAlias,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 96,
-              height: 128,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Hero(
-                    tag: 'lib-${entry.id}',
-                    child: Image.asset(entry.artworkAsset, fit: BoxFit.cover),
-                  ),
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.centerLeft,
-                        end: Alignment.centerRight,
-                        colors: [Color(0x00090C11), Color(0xAA11161F)],
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 92,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 124),
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      Hero(
+                        tag: 'lib-${entry.id}',
+                        child: Image.asset(entry.artworkAsset, fit: BoxFit.cover),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        PillBadge(
-                          label: entry.type,
-                          background: JnanaColors.traditionBg(entry.tradition),
-                          foreground: JnanaColors.traditionFg(entry.tradition),
-                        ),
-                        const Spacer(),
-                        if (isRead)
-                          const Icon(Icons.check_circle_rounded, size: 15, color: JnanaColors.sage),
-                        if (isSaved) ...[
-                          const SizedBox(width: 4),
-                          const Icon(Icons.bookmark_rounded, size: 15, color: JnanaColors.gold),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      entry.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontFamily: 'serif',
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w600,
-                        color: JnanaColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    RichProseText(
-                      entry.summary,
-                      maxLines: 2,
-                      style: const TextStyle(fontSize: 12, height: 1.4, color: JnanaColors.textMuted),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
-                      children: [
-                        Text(
-                          entry.era,
-                          style: const TextStyle(
-                            fontFamily: 'monospace',
-                            fontSize: 11,
-                            color: JnanaColors.gold,
+                      const DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [Color(0x00080B10), Color(0xAA10151F)],
                           ),
                         ),
-                        const Spacer(),
-                        Text(
-                          rigor.$3,
-                          style: TextStyle(fontSize: 11, color: rigor.$2, fontWeight: FontWeight.w600),
-                        ),
-                      ],
-                    ),
-                  ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: PillBadge(
+                                label: entry.type,
+                                background: JnanaColors.traditionBg(entry.tradition),
+                                foreground: JnanaColors.traditionFg(entry.tradition),
+                              ),
+                            ),
+                          ),
+                          if (isRead) ...[
+                            const SizedBox(width: 4),
+                            const Icon(Icons.check_circle_rounded, size: 15, color: JnanaColors.sage),
+                          ],
+                          if (isSaved) ...[
+                            const SizedBox(width: 4),
+                            const Icon(Icons.bookmark_rounded, size: 15, color: JnanaColors.gold),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        entry.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: JnanaFonts.display,
+                          fontFamilyFallback: JnanaFonts.displayFallback,
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w600,
+                          height: 1.18,
+                          color: JnanaColors.textPrimary,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      RichProseText(
+                        entry.summary,
+                        maxLines: 2,
+                        style: const TextStyle(fontSize: 12, height: 1.4, color: JnanaColors.textMuted),
+                      ),
+                      const Spacer(),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              entry.era,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: JnanaFonts.mono,
+                                fontSize: 10.5,
+                                color: JnanaColors.gold,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              rigor.$3,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.right,
+                              style: TextStyle(fontSize: 10.5, color: rigor.$2, fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

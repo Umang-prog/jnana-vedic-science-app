@@ -18,7 +18,7 @@ Future<void> openFolioReader(
       transitionDuration: const Duration(milliseconds: 340),
       reverseTransitionDuration: const Duration(milliseconds: 240),
       pageBuilder: (_, animation, _) => FadeTransition(
-        opacity: animation,
+        opacity: CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
         child: FolioReaderScreen(
           store: store,
           entry: entry,
@@ -30,7 +30,7 @@ Future<void> openFolioReader(
   );
 }
 
-class FolioReaderScreen extends StatelessWidget {
+class FolioReaderScreen extends StatefulWidget {
   const FolioReaderScreen({
     super.key,
     required this.store,
@@ -45,13 +45,62 @@ class FolioReaderScreen extends StatelessWidget {
   final VoidCallback? onOpenLabs;
 
   @override
+  State<FolioReaderScreen> createState() => _FolioReaderScreenState();
+}
+
+class _FolioReaderScreenState extends State<FolioReaderScreen> {
+  final _scrollCtrl = ScrollController();
+  double _progress = 0.0;
+  double _fontScale = 1.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollCtrl.addListener(_onScroll);
+  }
+
+  void _onScroll() {
+    if (!_scrollCtrl.hasClients) return;
+    final max = _scrollCtrl.position.maxScrollExtent;
+    final next = max <= 0 ? 0.0 : (_scrollCtrl.offset / max).clamp(0.0, 1.0);
+    if ((next - _progress).abs() > 0.01) {
+      setState(() => _progress = next);
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  int _estimateMinutes(KnowledgeEntry e) {
+    final words = '${e.summary} ${e.classicalInsight} ${e.modernLink} ${e.rigorNote} ${e.takeaways.join(' ')}'
+        .split(RegExp(r'\s+'))
+        .length;
+    return (words / 135).ceil().clamp(2, 8);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final entry = widget.entry;
+    final store = widget.store;
     final rigor = JnanaColors.rigorStyle(entry.rigor);
+    final hPad = JnanaLayout.horizontalPadding(context);
+    final mins = _estimateMinutes(entry);
 
     return ListenableBuilder(
       listenable: store,
       builder: (context, _) {
+        final paper = store.parchmentMode;
+        final bg = paper ? JnanaColors.parchmentBg : JnanaColors.obsidian;
+        final surface = paper ? JnanaColors.parchmentSurface : JnanaColors.surface;
+        final border = paper ? JnanaColors.parchmentBorder : JnanaColors.border;
+        final ink = paper ? JnanaColors.parchmentText : JnanaColors.textPrimary;
+        final muted = paper ? JnanaColors.parchmentMuted : JnanaColors.textMuted;
+        final gold = paper ? JnanaColors.parchmentGold : JnanaColors.gold;
+        final teal = paper ? JnanaColors.parchmentTeal : JnanaColors.teal;
+
         final isSaved = store.bookmarks.contains(entry.id);
         final isRead = store.readIds.contains(entry.id);
         final relatedEntries = entry.related
@@ -60,14 +109,15 @@ class FolioReaderScreen extends StatelessWidget {
             .toList();
 
         return Scaffold(
-          backgroundColor: JnanaColors.obsidian,
+          backgroundColor: bg,
           body: CustomScrollView(
+            controller: _scrollCtrl,
             slivers: [
               SliverAppBar(
-                expandedHeight: 270,
+                expandedHeight: 280,
                 pinned: true,
                 stretch: true,
-                backgroundColor: JnanaColors.obsidian,
+                backgroundColor: bg,
                 leading: Padding(
                   padding: const EdgeInsets.all(8),
                   child: IconButton.filled(
@@ -75,12 +125,48 @@ class FolioReaderScreen extends StatelessWidget {
                       backgroundColor: Colors.black.withValues(alpha: 0.56),
                     ),
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.arrow_back_rounded, size: 20),
+                    icon: const Icon(Icons.arrow_back_rounded, size: 20, color: JnanaColors.textPrimary),
                   ),
                 ),
                 actions: [
+                  // Typography size cycle
                   Padding(
-                    padding: const EdgeInsets.only(right: 6),
+                    padding: const EdgeInsets.only(right: 4),
+                    child: IconButton.filled(
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black.withValues(alpha: 0.56),
+                      ),
+                      tooltip: 'Text size',
+                      onPressed: () {
+                        HapticFeedback.selectionClick();
+                        setState(() {
+                          _fontScale = _fontScale >= 1.18 ? 0.94 : _fontScale + 0.12;
+                        });
+                      },
+                      icon: const Icon(Icons.format_size_rounded, size: 19, color: JnanaColors.textPrimary),
+                    ),
+                  ),
+                  // Obsidian <-> Parchment mode toggle
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: IconButton.filled(
+                      style: IconButton.styleFrom(
+                        backgroundColor: Colors.black.withValues(alpha: 0.56),
+                      ),
+                      tooltip: paper ? 'Switch to Obsidian Night' : 'Switch to Warm Parchment',
+                      onPressed: () {
+                        HapticFeedback.selectionClick();
+                        store.toggleParchmentMode();
+                      },
+                      icon: Icon(
+                        paper ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                        size: 19,
+                        color: JnanaColors.gold,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
                     child: IconButton.filled(
                       style: IconButton.styleFrom(
                         backgroundColor: Colors.black.withValues(alpha: 0.56),
@@ -107,36 +193,45 @@ class FolioReaderScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+                bottom: PreferredSize(
+                  preferredSize: const Size.fromHeight(3),
+                  child: LinearProgressIndicator(
+                    value: _progress,
+                    minHeight: 2.5,
+                    backgroundColor: border.withValues(alpha: 0.35),
+                    valueColor: AlwaysStoppedAnimation(gold),
+                  ),
+                ),
                 flexibleSpace: FlexibleSpaceBar(
                   stretchModes: const [StretchMode.zoomBackground],
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
                       Hero(
-                        tag: heroTag ?? 'folio-${entry.id}',
+                        tag: widget.heroTag ?? 'folio-${entry.id}',
                         child: Image.asset(
                           entry.artworkAsset,
                           fit: BoxFit.cover,
                         ),
                       ),
-                      const DecoratedBox(
+                      DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                             colors: [
-                              Color(0x66090C11),
-                              Color(0x33090C11),
-                              Color(0xEE090C11),
-                              JnanaColors.obsidian,
+                              const Color(0x70080B10),
+                              const Color(0x38080B10),
+                              bg.withValues(alpha: 0.92),
+                              bg,
                             ],
-                            stops: [0.0, 0.35, 0.84, 1.0],
+                            stops: const [0.0, 0.35, 0.84, 1.0],
                           ),
                         ),
                       ),
                       Positioned(
-                        left: 20,
-                        right: 20,
+                        left: hPad,
+                        right: hPad,
                         bottom: 18,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -149,26 +244,35 @@ class FolioReaderScreen extends StatelessWidget {
                                 PillBadge(
                                   label: entry.tradition,
                                   background: JnanaColors.traditionBg(entry.tradition),
-                                  foreground: JnanaColors.traditionFg(entry.tradition),
+                                  foreground: paper ? gold : JnanaColors.traditionFg(entry.tradition),
                                 ),
                                 PillBadge(
                                   label: entry.type,
-                                  background: Colors.white.withValues(alpha: 0.1),
-                                  foreground: JnanaColors.textPrimary,
+                                  background: paper
+                                      ? Colors.black.withValues(alpha: 0.08)
+                                      : Colors.white.withValues(alpha: 0.12),
+                                  foreground: ink,
                                 ),
                                 PillBadge(
                                   label: rigor.$3,
                                   background: rigor.$1,
-                                  foreground: rigor.$2,
+                                  foreground: paper ? ink : rigor.$2,
                                 ),
                               ],
                             ),
                             const SizedBox(height: 10),
-                            Text(entry.title, style: textTheme.headlineMedium),
+                            Text(
+                              entry.title,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: ink),
+                            ),
                             const SizedBox(height: 4),
                             Text(
-                              '${entry.script.isNotEmpty ? '${entry.script} · ' : ''}${entry.era}',
-                              style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
+                              '${entry.script.isNotEmpty ? '${entry.script} · ' : ''}${entry.era} · ~$mins min read',
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 12.5, color: muted),
                             ),
                           ],
                         ),
@@ -178,30 +282,40 @@ class FolioReaderScreen extends StatelessWidget {
                 ),
               ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 120),
+                padding: EdgeInsets.fromLTRB(hPad, 14, hPad, 40),
                 sliver: SliverList.list(
                   children: [
                     Text(
-                      '${entry.author}  ·  ${entry.domain}',
-                      style: textTheme.labelSmall?.copyWith(
-                        color: JnanaColors.gold,
-                        letterSpacing: 0.6,
+                      '${entry.author}  ·  ${entry.domain}'.toUpperCase(),
+                      style: TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                        color: gold,
                       ),
                     ),
                     const SizedBox(height: 14),
                     RichProseText(
                       entry.summary,
-                      style: textTheme.bodyLarge,
+                      codeForeground: gold,
+                      codeBackground: gold.withValues(alpha: 0.14),
+                      style: TextStyle(
+                        fontFamily: JnanaFonts.sans,
+                        fontFamilyFallback: JnanaFonts.sansFallback,
+                        fontSize: 15.5 * _fontScale,
+                        height: 1.68,
+                        color: ink,
+                      ),
                     ),
                     if (entry.verse.isNotEmpty) ...[
                       const SizedBox(height: 22),
                       Container(
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
-                          color: JnanaColors.goldSoft,
-                          borderRadius: BorderRadius.circular(16),
-                          border: const Border(
-                            left: BorderSide(color: JnanaColors.gold, width: 3.5),
+                          color: gold.withValues(alpha: paper ? 0.09 : 0.14),
+                          borderRadius: BorderRadius.circular(18),
+                          border: Border(
+                            left: BorderSide(color: gold, width: 3.5),
                           ),
                         ),
                         child: Column(
@@ -209,26 +323,35 @@ class FolioReaderScreen extends StatelessWidget {
                           children: [
                             Text(
                               'PRIMARY VERSE · FORMULA · PATTERN',
-                              style: textTheme.labelSmall?.copyWith(
-                                color: JnanaColors.gold,
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                color: gold,
                                 fontWeight: FontWeight.w700,
-                                letterSpacing: 1.1,
+                                letterSpacing: 1.2,
                               ),
                             ),
                             const SizedBox(height: 8),
                             Text(
                               entry.verse,
-                              style: textTheme.titleLarge?.copyWith(
-                                fontSize: 17.5,
-                                height: 1.45,
+                              style: TextStyle(
+                                fontFamily: JnanaFonts.display,
+                                fontFamilyFallback: JnanaFonts.displayFallback,
+                                fontSize: 19 * _fontScale,
+                                fontWeight: FontWeight.w600,
+                                height: 1.48,
+                                color: ink,
                               ),
                             ),
                             if (entry.verseTrans.isNotEmpty) ...[
                               const SizedBox(height: 8),
                               RichProseText(
                                 entry.verseTrans,
-                                style: textTheme.bodyMedium?.copyWith(
+                                codeForeground: gold,
+                                style: TextStyle(
+                                  fontSize: 13.5 * _fontScale,
                                   fontStyle: FontStyle.italic,
+                                  color: muted,
+                                  height: 1.5,
                                 ),
                               ),
                             ],
@@ -239,7 +362,11 @@ class FolioReaderScreen extends StatelessWidget {
                     const SizedBox(height: 20),
                     _InsightPanel(
                       title: 'CLASSICAL / CORE INSIGHT',
-                      accent: JnanaColors.gold,
+                      accent: gold,
+                      surface: surface,
+                      border: border,
+                      ink: ink,
+                      fontScale: _fontScale,
                       body: entry.classicalInsight.isNotEmpty
                           ? entry.classicalInsight
                           : entry.summary,
@@ -247,7 +374,11 @@ class FolioReaderScreen extends StatelessWidget {
                     const SizedBox(height: 14),
                     _InsightPanel(
                       title: 'MODERN SCIENCE BRIDGE',
-                      accent: JnanaColors.teal,
+                      accent: teal,
+                      surface: surface,
+                      border: border,
+                      ink: ink,
+                      fontScale: _fontScale,
                       body: entry.modernLink.isNotEmpty
                           ? entry.modernLink
                           : 'Add your own cross-epoch bridge notes from Sanctuary.',
@@ -257,13 +388,20 @@ class FolioReaderScreen extends StatelessWidget {
                       _InsightPanel(
                         title: 'EPISTEMIC RIGOR CHECK',
                         accent: JnanaColors.saffron,
+                        surface: surface,
+                        border: border,
+                        ink: ink,
+                        fontScale: _fontScale,
                         body: entry.rigorNote,
                         tinted: true,
                       ),
                     ],
                     if (entry.takeaways.isNotEmpty) ...[
                       const SizedBox(height: 24),
-                      Text('Key Takeaways & Protocol', style: textTheme.titleLarge),
+                      Text(
+                        'Key Takeaways & Protocol',
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(color: ink),
+                      ),
                       const SizedBox(height: 10),
                       for (final t in entry.takeaways)
                         Padding(
@@ -271,20 +409,22 @@ class FolioReaderScreen extends StatelessWidget {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Padding(
-                                padding: EdgeInsets.only(top: 5, right: 10),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5, right: 10),
                                 child: Icon(
                                   Icons.auto_awesome_rounded,
                                   size: 13,
-                                  color: JnanaColors.gold,
+                                  color: gold,
                                 ),
                               ),
                               Expanded(
                                 child: RichProseText(
                                   t,
-                                  style: textTheme.bodyMedium?.copyWith(
-                                    color: JnanaColors.textPrimary.withValues(alpha: 0.9),
-                                    fontSize: 14,
+                                  codeForeground: gold,
+                                  style: TextStyle(
+                                    color: ink.withValues(alpha: 0.92),
+                                    fontSize: 14.2 * _fontScale,
+                                    height: 1.56,
                                   ),
                                 ),
                               ),
@@ -292,24 +432,24 @@ class FolioReaderScreen extends StatelessWidget {
                           ),
                         ),
                     ],
-                    if (entry.labType != null && onOpenLabs != null) ...[
+                    if (entry.labType != null && widget.onOpenLabs != null) ...[
                       const SizedBox(height: 18),
                       InkWell(
                         onTap: () {
                           Navigator.of(context).pop();
-                          onOpenLabs!();
+                          widget.onOpenLabs!();
                         },
                         borderRadius: BorderRadius.circular(16),
                         child: Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: JnanaColors.goldSoft,
+                            color: gold.withValues(alpha: 0.14),
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: JnanaColors.goldLine),
+                            border: Border.all(color: gold.withValues(alpha: 0.45)),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.science_rounded, color: JnanaColors.gold),
+                              Icon(Icons.science_rounded, color: gold),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
@@ -317,18 +457,20 @@ class FolioReaderScreen extends StatelessWidget {
                                   children: [
                                     Text(
                                       'Interactive Lab Available',
-                                      style: textTheme.titleMedium?.copyWith(
-                                        color: JnanaColors.gold,
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: gold,
                                       ),
                                     ),
-                                    const Text(
+                                    Text(
                                       'Test this principle hands-on inside the Labs tab.',
-                                      style: TextStyle(fontSize: 12.5, color: JnanaColors.textMuted),
+                                      style: TextStyle(fontSize: 12.5, color: muted),
                                     ),
                                   ],
                                 ),
                               ),
-                              const Icon(Icons.arrow_forward_rounded, color: JnanaColors.gold),
+                              Icon(Icons.arrow_forward_rounded, color: gold),
                             ],
                           ),
                         ),
@@ -338,9 +480,11 @@ class FolioReaderScreen extends StatelessWidget {
                       const SizedBox(height: 26),
                       Text(
                         'CONNECTED INFINITE TRAIL',
-                        style: textTheme.labelSmall?.copyWith(
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 1.2,
-                          color: JnanaColors.textMuted,
+                          color: muted,
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -349,18 +493,30 @@ class FolioReaderScreen extends StatelessWidget {
                         runSpacing: 8,
                         children: [
                           for (final rel in relatedEntries)
-                            ActionChip(
-                              backgroundColor: JnanaColors.surface,
-                              side: const BorderSide(color: JnanaColors.border),
-                              label: Text(
-                                '${rel.title.split('—').first.trim()} →',
-                                style: const TextStyle(fontSize: 12.5, color: JnanaColors.textPrimary),
-                              ),
-                              onPressed: () => openFolioReader(
+                            InkWell(
+                              borderRadius: BorderRadius.circular(10),
+                              onTap: () => openFolioReader(
                                 context,
                                 store,
                                 rel,
-                                onOpenLabs: onOpenLabs,
+                                onOpenLabs: widget.onOpenLabs,
+                              ),
+                              child: Container(
+                                constraints: BoxConstraints(
+                                  maxWidth: MediaQuery.sizeOf(context).width - 48,
+                                ),
+                                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                                decoration: BoxDecoration(
+                                  color: surface,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: border),
+                                ),
+                                child: Text(
+                                  '${rel.title.split('—').first.trim()} →',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(fontSize: 12.5, color: ink),
+                                ),
                               ),
                             ),
                         ],
@@ -374,19 +530,19 @@ class FolioReaderScreen extends StatelessWidget {
           bottomNavigationBar: SafeArea(
             top: false,
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: const BoxDecoration(
-                color: JnanaColors.surface,
-                border: Border(top: BorderSide(color: JnanaColors.border)),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: surface,
+                border: Border(top: BorderSide(color: border)),
               ),
               child: Row(
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: isRead ? JnanaColors.sage : JnanaColors.textPrimary,
+                        foregroundColor: isRead ? JnanaColors.sage : ink,
                         side: BorderSide(
-                          color: isRead ? JnanaColors.sage : JnanaColors.border,
+                          color: isRead ? JnanaColors.sage : border,
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
@@ -406,13 +562,18 @@ class FolioReaderScreen extends StatelessWidget {
                         isRead ? Icons.check_circle_rounded : Icons.check_circle_outline_rounded,
                         size: 18,
                       ),
-                      label: Text(isRead ? 'Completed' : 'Mark Read'),
+                      label: Text(
+                        isRead ? 'Completed' : 'Mark Read',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 8),
                   IconButton.outlined(
                     style: IconButton.styleFrom(
-                      side: const BorderSide(color: JnanaColors.border),
+                      foregroundColor: ink,
+                      side: BorderSide(color: border),
                       padding: const EdgeInsets.all(12),
                     ),
                     onPressed: () {
@@ -429,18 +590,18 @@ class FolioReaderScreen extends StatelessWidget {
                     icon: const Icon(Icons.copy_rounded, size: 18),
                   ),
                   if (relatedEntries.isNotEmpty) ...[
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 8),
                     FilledButton.icon(
                       style: FilledButton.styleFrom(
                         backgroundColor: JnanaColors.gold,
                         foregroundColor: const Color(0xFF141008),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
                       ),
                       onPressed: () => openFolioReader(
                         context,
                         store,
                         relatedEntries.first,
-                        onOpenLabs: onOpenLabs,
+                        onOpenLabs: widget.onOpenLabs,
                       ),
                       icon: const Icon(Icons.explore_rounded, size: 18),
                       label: const Text('Next'),
@@ -460,12 +621,20 @@ class _InsightPanel extends StatelessWidget {
   const _InsightPanel({
     required this.title,
     required this.accent,
+    required this.surface,
+    required this.border,
+    required this.ink,
+    required this.fontScale,
     required this.body,
     this.tinted = false,
   });
 
   final String title;
   final Color accent;
+  final Color surface;
+  final Color border;
+  final Color ink;
+  final double fontScale;
   final String body;
   final bool tinted;
 
@@ -474,10 +643,10 @@ class _InsightPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: tinted ? accent.withValues(alpha: 0.12) : JnanaColors.surface,
+        color: tinted ? accent.withValues(alpha: 0.12) : surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: tinted ? accent.withValues(alpha: 0.35) : JnanaColors.border,
+          color: tinted ? accent.withValues(alpha: 0.35) : border,
         ),
       ),
       child: Column(
@@ -486,19 +655,20 @@ class _InsightPanel extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 10.5,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.0,
+              letterSpacing: 1.1,
               color: accent,
             ),
           ),
           const SizedBox(height: 6),
           RichProseText(
             body,
-            style: const TextStyle(
-              fontSize: 14,
-              height: 1.56,
-              color: JnanaColors.textPrimary,
+            codeForeground: accent,
+            style: TextStyle(
+              fontSize: 14 * fontScale,
+              height: 1.58,
+              color: ink,
             ),
           ),
         ],
