@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jnana_app/data/repositories/archive_repository.dart';
+import 'package:jnana_app/domain/models/knowledge_models.dart';
 import 'package:jnana_app/main.dart';
 import 'package:jnana_app/ui/core/theme/jnana_theme.dart';
 import 'package:jnana_app/ui/features/reader/folio_reader_screen.dart';
@@ -9,20 +10,40 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Corpus loads 108 entries, 14 bridges, and 7 paths cleanly', () async {
+  test('Corpus loads 108 verified bilingual entries, 14 bridges, and 7 paths', () async {
     SharedPreferences.setMockInitialValues({});
     final store = ArchiveStore();
     await store.init();
 
     expect(store.isLoading, isFalse);
+    expect(store.language, AppLanguage.bilingual);
     expect(store.allEntries.length, 108);
     expect(store.bridges.length, 14);
     expect(store.paths.length, 7);
     expect(store.caseStudies.length, 18);
     expect(store.cheatCodes.length, 18);
+
+    for (final e in store.allEntries) {
+      expect(e.sourceRef.trim(), isNotEmpty, reason: 'Missing sourceRef on ${e.id}');
+      expect(e.titleHi.trim(), isNotEmpty, reason: 'Missing titleHi on ${e.id}');
+      expect(e.summaryHi.trim(), isNotEmpty, reason: 'Missing summaryHi on ${e.id}');
+      expect(e.classicalInsightHi.trim(), isNotEmpty, reason: 'Missing classicalInsightHi on ${e.id}');
+      expect(e.modernLinkHi.trim(), isNotEmpty, reason: 'Missing modernLinkHi on ${e.id}');
+    }
+
+    for (final b in store.bridges) {
+      expect(b.termHi.trim(), isNotEmpty, reason: 'Missing termHi on ${b.id}');
+      expect(b.vedicDescHi.trim(), isNotEmpty, reason: 'Missing vedicDescHi on ${b.id}');
+      expect(b.modernDescHi.trim(), isNotEmpty, reason: 'Missing modernDescHi on ${b.id}');
+    }
+
+    for (final p in store.paths) {
+      expect(p.titleHi.trim(), isNotEmpty, reason: 'Missing titleHi on ${p.id}');
+      expect(p.descHi.trim(), isNotEmpty, reason: 'Missing descHi on ${p.id}');
+    }
   });
 
-  testWidgets('All 5 tabs & FolioReader fit 360x780 Android screen with 1.2x text scale without overflow', (tester) async {
+  testWidgets('All 5 tabs & FolioReader fit 360x780 in Bilingual & Hindi modes without overflow', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final store = ArchiveStore();
     await tester.runAsync(store.init);
@@ -46,14 +67,25 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     expect(tester.takeException(), isNull);
 
-    // Tap through all 5 navigation tabs
-    for (final label in ['Library', 'Labs', 'Bridges', 'Saved', 'Cosmos']) {
+    // Tap through all 5 tabs in Bilingual (default) mode
+    for (final label in ['ग्रंथालय', 'प्रयोग', 'सेतु', 'संग्रह', 'ब्रह्माण्ड']) {
       await tester.tap(find.text(label).last);
       await tester.pump(const Duration(milliseconds: 250));
-      expect(tester.takeException(), isNull, reason: 'Overflow on tab: $label');
+      expect(tester.takeException(), isNull, reason: 'Bilingual overflow on tab: $label');
     }
 
-    // Open a FolioReaderScreen and toggle Parchment reading mode
+    // Switch to pure Hindi mode and tap through all 5 tabs
+    await tester.runAsync(() => store.setLanguage(AppLanguage.hindi));
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(store.language, AppLanguage.hindi);
+    for (final label in ['ग्रंथालय', 'प्रयोग', 'सेतु', 'संग्रह', 'ब्रह्माण्ड']) {
+      await tester.tap(find.text(label).last);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(tester.takeException(), isNull, reason: 'Hindi overflow on tab: $label');
+    }
+
+    // Open a FolioReaderScreen in Bilingual + Parchment mode
+    await tester.runAsync(() => store.setLanguage(AppLanguage.bilingual));
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(

@@ -2,8 +2,10 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
+import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
 import '../../core/widgets/celestial_painter.dart';
+import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
 
@@ -67,6 +69,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final store = widget.store;
+    final lang = store.language;
     final featured = store.featuredEntries;
     final hPad = JnanaLayout.horizontalPadding(context);
     final compact = JnanaLayout.isCompact(context);
@@ -89,11 +92,11 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
     return CustomScrollView(
       controller: widget.scrollController,
       slivers: [
-        // Adaptive Full-Bleed Cinematic Hero Header (fits any Android screen/notch cleanly)
+        // Adaptive Full-Bleed Cinematic Hero Header
         SliverToBoxAdapter(
           child: ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: topPad + (compact ? 335 : 372),
+              minHeight: topPad + (compact ? 355 : 386),
             ),
             child: Stack(
               children: [
@@ -163,59 +166,69 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                 height: 32,
                               ),
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 8),
                             const Expanded(
                               child: Text(
-                                'JÑĀNA  ·  ज्ञान',
+                                'JÑĀNA · ज्ञान',
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontFamily: JnanaFonts.display,
                                   fontFamilyFallback: JnanaFonts.displayFallback,
-                                  fontSize: 18,
+                                  fontSize: 17,
                                   fontWeight: FontWeight.w600,
-                                  letterSpacing: 1.6,
+                                  letterSpacing: 1.2,
                                   color: JnanaColors.textPrimary,
                                 ),
                               ),
                             ),
+                            LanguagePillBar(store: store, compact: true),
+                            const SizedBox(width: 6),
                             IconButton.filled(
                               style: IconButton.styleFrom(
                                 backgroundColor: Colors.black.withValues(alpha: 0.45),
+                                minimumSize: const Size(36, 36),
+                                padding: EdgeInsets.zero,
                               ),
                               onPressed: _openSurprise,
-                              tooltip: 'Surprise Folio',
+                              tooltip: JnanaStrings.t(lang, 'आकस्मिक अध्याय', 'Surprise Folio'),
                               icon: const Icon(
                                 Icons.shuffle_rounded,
-                                size: 19,
+                                size: 18,
                                 color: JnanaColors.gold,
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: compact ? 34 : 52),
+                        SizedBox(height: compact ? 28 : 42),
                         Text(
-                          'VEDA · VIJÑĀNA · ANANTA',
+                          JnanaStrings.cosmosOverline(lang),
                           style: textTheme.labelSmall?.copyWith(
                             color: JnanaColors.gold,
-                            letterSpacing: 2.0,
+                            letterSpacing: 1.6,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Infinite archive of\nVedic & modern science.',
+                          JnanaStrings.heroHeadline(lang),
                           style: compact
-                              ? textTheme.headlineMedium?.copyWith(fontSize: 28)
-                              : textTheme.displaySmall,
+                              ? textTheme.headlineMedium?.copyWith(
+                                  fontSize: lang == AppLanguage.bilingual ? 22.5 : 27,
+                                  height: 1.24,
+                                )
+                              : textTheme.displaySmall?.copyWith(
+                                  fontSize: lang == AppLanguage.bilingual ? 28 : 34,
+                                  height: 1.2,
+                                ),
                         ),
                         const SizedBox(height: 10),
                         ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 340),
+                          constraints: const BoxConstraints(maxWidth: 420),
                           child: Text(
-                            '${store.allEntries.length} original scriptures, treatises, scientific books, case studies & interactive labs — curated with scholarly rigor.',
+                            JnanaStrings.cosmosSubtitle(lang),
                             style: textTheme.bodyMedium?.copyWith(
-                              color: JnanaColors.textPrimary.withValues(alpha: 0.84),
+                              color: JnanaColors.textPrimary.withValues(alpha: 0.86),
                             ),
                           ),
                         ),
@@ -228,22 +241,26 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                               style: FilledButton.styleFrom(
                                 backgroundColor: JnanaColors.gold,
                                 foregroundColor: const Color(0xFF141008),
-                                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                               ),
                               onPressed: () => widget.onJumpTab(1),
                               icon: const Icon(Icons.menu_book_rounded, size: 18),
-                              label: const Text('Enter Library'),
+                              label: Text(
+                                JnanaStrings.t(lang, 'ग्रंथालय खोलें', 'Enter Library'),
+                              ),
                             ),
                             OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: JnanaColors.textPrimary,
                                 side: const BorderSide(color: JnanaColors.goldLine),
                                 backgroundColor: Colors.black.withValues(alpha: 0.34),
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
                               ),
                               onPressed: () => widget.onJumpTab(2),
                               icon: const Icon(Icons.science_rounded, size: 18),
-                              label: const Text('6 Live Labs'),
+                              label: Text(
+                                JnanaStrings.t(lang, '6 प्रयोगशालाएँ', '6 Live Labs'),
+                              ),
                             ),
                           ],
                         ),
@@ -262,10 +279,10 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
             padding: EdgeInsets.fromLTRB(hPad, 4, hPad, 24),
             child: Row(
               children: [
-                _StatCell('$scriptureCount', 'Scriptures'),
-                _StatCell('$booksCount', 'Books'),
-                _StatCell('${store.caseStudies.length}', 'Cases'),
-                _StatCell('${store.cheatCodes.length}', 'Codes'),
+                _StatCell('$scriptureCount', JnanaStrings.t(lang, 'शास्त्र', 'Scriptures')),
+                _StatCell('$booksCount', JnanaStrings.t(lang, 'ग्रंथ/पुस्तकें', 'Books')),
+                _StatCell('${store.caseStudies.length}', JnanaStrings.statCases(lang)),
+                _StatCell('${store.allEntries.length}', JnanaStrings.statVerifiedSources(lang)),
               ],
             ),
           ),
@@ -279,11 +296,17 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: Text('Featured Syntheses', style: textTheme.headlineSmall),
+                  child: Text(
+                    JnanaStrings.featuredOverline(lang),
+                    style: textTheme.headlineSmall?.copyWith(fontSize: 19),
+                  ),
                 ),
                 TextButton(
                   onPressed: () => widget.onJumpTab(1),
-                  child: const Text('See all →', style: TextStyle(color: JnanaColors.gold)),
+                  child: Text(
+                    '${JnanaStrings.exploreAll(lang)} →',
+                    style: const TextStyle(color: JnanaColors.gold),
+                  ),
                 ),
               ],
             ),
@@ -291,7 +314,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: compact ? 272 : 254,
+            height: compact ? 290 : 272,
             child: PageView.builder(
               controller: _spotlightCtrl,
               itemCount: featured.length,
@@ -332,7 +355,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                     Color(0xBC080B10),
                                     Color(0xF2080B10),
                                   ],
-                                  stops: [0.0, 0.50, 1.0],
+                                  stops: [0.0, 0.48, 1.0],
                                 ),
                               ),
                             ),
@@ -347,7 +370,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.all(17),
+                              padding: const EdgeInsets.all(16),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -356,12 +379,12 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                     runSpacing: 4,
                                     children: [
                                       PillBadge(
-                                        label: e.tradition,
+                                        label: e.displayTradition(lang),
                                         background: JnanaColors.traditionBg(e.tradition),
                                         foreground: JnanaColors.traditionFg(e.tradition),
                                       ),
                                       PillBadge(
-                                        label: rigor.$3,
+                                        label: JnanaStrings.rigorLabel(lang, e.rigor),
                                         background: rigor.$1,
                                         foreground: rigor.$2,
                                       ),
@@ -370,6 +393,8 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                   const Spacer(),
                                   Text(
                                     e.era,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
                                       fontFamily: JnanaFonts.mono,
                                       fontSize: 11,
@@ -378,16 +403,16 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                   ),
                                   const SizedBox(height: 3),
                                   Text(
-                                    e.title,
+                                    e.displayTitle(lang),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: textTheme.titleLarge,
+                                    style: textTheme.titleLarge?.copyWith(fontSize: 17.5),
                                   ),
                                   const SizedBox(height: 5),
                                   RichProseText(
-                                    e.summary,
-                                    maxLines: 2,
-                                    style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
+                                    e.cardSummary(lang),
+                                    maxLines: 3,
+                                    style: textTheme.bodyMedium?.copyWith(fontSize: 12),
                                   ),
                                 ],
                               ),
@@ -430,12 +455,25 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(hPad, 26, hPad, 12),
-            child: Text('Seven Pillars of Inquiry', style: textTheme.headlineSmall),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  JnanaStrings.pillarsOverline(lang),
+                  style: textTheme.headlineSmall?.copyWith(fontSize: 19),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  JnanaStrings.pillarsSubtitle(lang),
+                  style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
+                ),
+              ],
+            ),
           ),
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 174,
+            height: 184,
             child: ListView.separated(
               padding: EdgeInsets.symmetric(horizontal: hPad),
               scrollDirection: Axis.horizontal,
@@ -445,7 +483,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                 final p = kPillars[i];
                 final count = store.countForDomain(p.domain);
                 return SizedBox(
-                  width: 156,
+                  width: 164,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(18),
                     onTap: () => widget.onSelectDomain(p.domain),
@@ -500,14 +538,15 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  p.domain,
+                                  p.displayDomain(lang),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontFamily: JnanaFonts.display,
-                                    fontSize: 15.5,
+                                    fontFamilyFallback: JnanaFonts.displayFallback,
+                                    fontSize: 14.5,
                                     fontWeight: FontWeight.w600,
-                                    height: 1.15,
+                                    height: 1.18,
                                     color: JnanaColors.textPrimary,
                                   ),
                                 ),
@@ -531,15 +570,23 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Chrono-Arc of Discovery', style: textTheme.headlineSmall),
+                Text(
+                  JnanaStrings.timelineOverline(lang),
+                  style: textTheme.headlineSmall?.copyWith(fontSize: 19),
+                ),
                 const SizedBox(height: 4),
-                Text('From 2400 BCE ports & hymns to 21st-century physics.', style: textTheme.bodyMedium),
+                Text(JnanaStrings.timelineSubtitle(lang), style: textTheme.bodyMedium),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    for (final chip in [('all', 'All Eras'), ('bce', 'BCE'), ('ce', '1–1750 CE'), ('modern', 'Modern')])
+                    for (final chip in [
+                      ('all', JnanaStrings.t(lang, 'सभी युग', 'All Eras')),
+                      ('bce', JnanaStrings.t(lang, 'ईसा पूर्व', 'BCE')),
+                      ('ce', JnanaStrings.t(lang, '1–1750 ई.', '1–1750 CE')),
+                      ('modern', JnanaStrings.t(lang, 'आधुनिक', 'Modern')),
+                    ])
                       ChoiceChip(
                         label: Text(chip.$2, style: const TextStyle(fontSize: 12)),
                         selected: _eraFilter == chip.$1,
@@ -558,7 +605,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 172,
+            height: 184,
             child: ListView.separated(
               padding: EdgeInsets.symmetric(horizontal: hPad),
               scrollDirection: Axis.horizontal,
@@ -567,7 +614,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
               itemBuilder: (context, i) {
                 final e = timeline[i];
                 return SizedBox(
-                  width: 226,
+                  width: 236,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => openFolioReader(
@@ -600,23 +647,29 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                   ),
                                 ),
                               ),
-                              Text(
-                                e.type,
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  color: JnanaColors.traditionFg(e.tradition),
+                              const SizedBox(width: 6),
+                              Flexible(
+                                child: Text(
+                                  e.displayType(lang),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 10.5,
+                                    color: JnanaColors.traditionFg(e.tradition),
+                                  ),
                                 ),
                               ),
                             ],
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            e.title,
-                            maxLines: 2,
+                            e.displayTitle(lang),
+                            maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               fontFamily: JnanaFonts.display,
-                              fontSize: 16,
+                              fontFamilyFallback: JnanaFonts.displayFallback,
+                              fontSize: 15,
                               fontWeight: FontWeight.w600,
                               height: 1.2,
                               color: JnanaColors.textPrimary,
@@ -624,10 +677,10 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                           ),
                           const Spacer(),
                           Text(
-                            e.domain,
+                            e.displayDomain(lang),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 11.5, color: JnanaColors.textMuted),
+                            style: const TextStyle(fontSize: 11, color: JnanaColors.textMuted),
                           ),
                         ],
                       ),
@@ -681,7 +734,8 @@ class _StatCell extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 label,
-                style: const TextStyle(fontSize: 11, color: JnanaColors.textMuted),
+                maxLines: 1,
+                style: const TextStyle(fontSize: 10.5, color: JnanaColors.textMuted),
               ),
             ),
           ],

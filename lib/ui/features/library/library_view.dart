@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
+import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
 
@@ -52,6 +54,7 @@ class _LibraryViewState extends State<LibraryView> {
   }
 
   void _openDomainFilter() {
+    final lang = widget.store.language;
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -69,8 +72,12 @@ class _LibraryViewState extends State<LibraryView> {
               children: [
                 Row(
                   children: [
-                    Text('Filter & Sort Archive', style: Theme.of(ctx).textTheme.titleLarge),
-                    const Spacer(),
+                    Expanded(
+                      child: Text(
+                        JnanaStrings.t(lang, 'फ़िल्टर और क्रम', 'Filter & Sort Archive'),
+                        style: Theme.of(ctx).textTheme.titleLarge,
+                      ),
+                    ),
                     TextButton(
                       onPressed: () {
                         setState(() {
@@ -80,22 +87,28 @@ class _LibraryViewState extends State<LibraryView> {
                         });
                         Navigator.pop(ctx);
                       },
-                      child: const Text('Reset', style: TextStyle(color: JnanaColors.gold)),
+                      child: Text(
+                        JnanaStrings.clearFilters(lang),
+                        style: const TextStyle(color: JnanaColors.gold),
+                      ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text('SORT ORDER', style: TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1)),
+                Text(
+                  JnanaStrings.t(lang, 'क्रम (SORT)', 'SORT ORDER'),
+                  style: const TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
                   children: [
                     for (final s in [
-                      ('featured', 'Curated'),
-                      ('bce', 'Oldest First'),
-                      ('ce', 'Newest First'),
-                      ('title', 'Title A–Z'),
+                      ('featured', JnanaStrings.t(lang, 'चयनित', 'Curated')),
+                      ('bce', JnanaStrings.t(lang, 'प्राचीनतम पहले', 'Oldest First')),
+                      ('ce', JnanaStrings.t(lang, 'नवीनतम पहले', 'Newest First')),
+                      ('title', JnanaStrings.t(lang, 'नाम अनुसार', 'Title')),
                     ])
                       ChoiceChip(
                         label: Text(s.$2, style: const TextStyle(fontSize: 12)),
@@ -109,7 +122,10 @@ class _LibraryViewState extends State<LibraryView> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('DOMAIN', style: TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1)),
+                Text(
+                  JnanaStrings.t(lang, 'ज्ञान क्षेत्र (DOMAIN)', 'DOMAIN'),
+                  style: const TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -117,7 +133,12 @@ class _LibraryViewState extends State<LibraryView> {
                   children: [
                     for (final d in ['All', ...kPillars.map((p) => p.domain)])
                       ChoiceChip(
-                        label: Text(d, style: const TextStyle(fontSize: 12)),
+                        label: Text(
+                          d == 'All'
+                              ? JnanaStrings.filterAll(lang)
+                              : JnanaStrings.domainLabel(lang, d),
+                          style: const TextStyle(fontSize: 12),
+                        ),
                         selected: _domain == d,
                         selectedColor: JnanaColors.goldSoft,
                         onSelected: (_) {
@@ -128,14 +149,23 @@ class _LibraryViewState extends State<LibraryView> {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Text('TRADITION', style: TextStyle(fontSize: 11, color: JnanaColors.teal, letterSpacing: 1)),
+                Text(
+                  JnanaStrings.t(lang, 'परंपरा (TRADITION)', 'TRADITION'),
+                  style: const TextStyle(fontSize: 11, color: JnanaColors.teal, letterSpacing: 1),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
+                  runSpacing: 8,
                   children: [
                     for (final t in ['All', 'Vedic', 'Modern Science', 'Bridge'])
                       ChoiceChip(
-                        label: Text(t, style: const TextStyle(fontSize: 12)),
+                        label: Text(
+                          t == 'All'
+                              ? JnanaStrings.filterAll(lang)
+                              : JnanaStrings.traditionLabel(lang, t),
+                          style: const TextStyle(fontSize: 12),
+                        ),
                         selected: _tradition == t,
                         selectedColor: JnanaColors.tealSoft,
                         onSelected: (_) {
@@ -154,7 +184,7 @@ class _LibraryViewState extends State<LibraryView> {
                       foregroundColor: const Color(0xFF141008),
                     ),
                     onPressed: () => Navigator.pop(ctx),
-                    child: const Text('Apply'),
+                    child: Text(JnanaStrings.t(lang, 'लागू करें', 'Apply')),
                   ),
                 ),
               ],
@@ -169,6 +199,7 @@ class _LibraryViewState extends State<LibraryView> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final store = widget.store;
+    final lang = store.language;
     final hPad = JnanaLayout.horizontalPadding(context);
     final tablet = JnanaLayout.isTablet(context);
     final q = _query.trim().toLowerCase();
@@ -179,7 +210,7 @@ class _LibraryViewState extends State<LibraryView> {
       if (_domain != 'All' && e.domain != _domain) return false;
       if (q.isNotEmpty) {
         final hay =
-            '${e.title} ${e.script} ${e.author} ${e.summary} ${e.domain} ${e.verse} ${e.modernLink}'
+            '${e.title} ${e.titleHi} ${e.script} ${e.author} ${e.summary} ${e.summaryHi} ${e.domain} ${e.domainHi} ${e.verse} ${e.modernLink} ${e.modernLinkHi} ${e.sourceRef}'
                 .toLowerCase();
         if (!hay.contains(q)) return false;
       }
@@ -191,7 +222,7 @@ class _LibraryViewState extends State<LibraryView> {
     } else if (_sort == 'ce') {
       list.sort((a, b) => b.yearSort.compareTo(a.yearSort));
     } else if (_sort == 'title') {
-      list.sort((a, b) => a.title.compareTo(b.title));
+      list.sort((a, b) => a.primaryTitle(lang).compareTo(b.primaryTitle(lang)));
     } else {
       list.sort((a, b) => (b.featured ? 1 : 0).compareTo(a.featured ? 1 : 0));
     }
@@ -216,27 +247,37 @@ class _LibraryViewState extends State<LibraryView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'ग्रंथागार · MASTER CATALOG',
+                              JnanaStrings.t(lang, 'ग्रंथागार', 'MASTER CATALOG'),
                               style: textTheme.labelSmall?.copyWith(
                                 color: JnanaColors.gold,
-                                letterSpacing: 1.5,
+                                letterSpacing: 1.4,
                               ),
                             ),
-                            Text('Library', style: textTheme.headlineMedium),
+                            Text(
+                              JnanaStrings.libraryTitle(lang),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.headlineMedium?.copyWith(
+                                fontSize: lang == AppLanguage.bilingual ? 22 : 25,
+                              ),
+                            ),
                           ],
                         ),
                       ),
-                      Text(
-                        '${list.length} folios',
-                        style: const TextStyle(
-                          fontFamily: JnanaFonts.mono,
-                          fontSize: 12,
-                          color: JnanaColors.textMuted,
-                        ),
-                      ),
+                      const SizedBox(width: 8),
+                      LanguagePillBar(store: store, compact: true),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 6),
+                  Text(
+                    JnanaStrings.entriesCount(lang, list.length),
+                    style: const TextStyle(
+                      fontFamily: JnanaFonts.mono,
+                      fontSize: 11.5,
+                      color: JnanaColors.textMuted,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
                   Row(
                     children: [
                       Expanded(
@@ -244,7 +285,7 @@ class _LibraryViewState extends State<LibraryView> {
                           controller: _searchCtrl,
                           onChanged: (v) => setState(() => _query = v),
                           decoration: InputDecoration(
-                            hintText: 'Search scriptures, scientists, formulas…',
+                            hintText: JnanaStrings.searchHint(lang),
                             prefixIcon: const Icon(Icons.search_rounded, size: 20),
                             suffixIcon: _query.isNotEmpty
                                 ? IconButton(
@@ -283,7 +324,10 @@ class _LibraryViewState extends State<LibraryView> {
                           Padding(
                             padding: const EdgeInsets.only(right: 8),
                             child: ChoiceChip(
-                              label: Text(t, style: const TextStyle(fontSize: 12)),
+                              label: Text(
+                                JnanaStrings.typeLabel(lang, t),
+                                style: const TextStyle(fontSize: 12),
+                              ),
                               selected: _type == t,
                               selectedColor: JnanaColors.goldSoft,
                               backgroundColor: JnanaColors.surface,
@@ -304,17 +348,23 @@ class _LibraryViewState extends State<LibraryView> {
                       children: [
                         if (_domain != 'All')
                           InputChip(
-                            label: Text(_domain, style: const TextStyle(fontSize: 11.5)),
+                            label: Text(
+                              JnanaStrings.domainLabel(lang, _domain),
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
                             onDeleted: () => setState(() => _domain = 'All'),
                           ),
                         if (_tradition != 'All')
                           InputChip(
-                            label: Text(_tradition, style: const TextStyle(fontSize: 11.5)),
+                            label: Text(
+                              JnanaStrings.traditionLabel(lang, _tradition),
+                              style: const TextStyle(fontSize: 11.5),
+                            ),
                             onDeleted: () => setState(() => _tradition = 'All'),
                           ),
                         if (_sort != 'featured')
                           InputChip(
-                            label: Text('Sort: $_sort', style: const TextStyle(fontSize: 11.5)),
+                            label: Text(_sort, style: const TextStyle(fontSize: 11.5)),
                             onDeleted: () => setState(() => _sort = 'featured'),
                           ),
                       ],
@@ -332,8 +382,18 @@ class _LibraryViewState extends State<LibraryView> {
                   children: [
                     const Icon(Icons.menu_book_outlined, size: 42, color: JnanaColors.textMuted),
                     const SizedBox(height: 12),
-                    Text('No matching folios', style: textTheme.titleLarge),
+                    Text(
+                      JnanaStrings.emptyLibraryTitle(lang),
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 6),
+                    Text(
+                      JnanaStrings.emptyLibraryDesc(lang),
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodyMedium,
+                    ),
+                    const SizedBox(height: 8),
                     TextButton(
                       onPressed: () {
                         _searchCtrl.clear();
@@ -345,7 +405,10 @@ class _LibraryViewState extends State<LibraryView> {
                           _sort = 'featured';
                         });
                       },
-                      child: const Text('Reset filters', style: TextStyle(color: JnanaColors.gold)),
+                      child: Text(
+                        JnanaStrings.clearFilters(lang),
+                        style: const TextStyle(color: JnanaColors.gold),
+                      ),
                     ),
                   ],
                 ),
@@ -360,10 +423,11 @@ class _LibraryViewState extends State<LibraryView> {
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  mainAxisExtent: 146,
+                  mainAxisExtent: 162,
                 ),
                 itemBuilder: (context, i) => _LibraryFolioTile(
                   entry: list[i],
+                  lang: lang,
                   isSaved: store.bookmarks.contains(list[i].id),
                   isRead: store.readIds.contains(list[i].id),
                   onTap: () => openFolioReader(
@@ -384,6 +448,7 @@ class _LibraryViewState extends State<LibraryView> {
                 separatorBuilder: (_, _) => const SizedBox(height: 12),
                 itemBuilder: (context, i) => _LibraryFolioTile(
                   entry: list[i],
+                  lang: lang,
                   isSaved: store.bookmarks.contains(list[i].id),
                   isRead: store.readIds.contains(list[i].id),
                   onTap: () => openFolioReader(
@@ -405,12 +470,14 @@ class _LibraryViewState extends State<LibraryView> {
 class _LibraryFolioTile extends StatelessWidget {
   const _LibraryFolioTile({
     required this.entry,
+    required this.lang,
     required this.isSaved,
     required this.isRead,
     required this.onTap,
   });
 
   final KnowledgeEntry entry;
+  final AppLanguage lang;
   final bool isSaved;
   final bool isRead;
   final VoidCallback onTap;
@@ -435,7 +502,7 @@ class _LibraryFolioTile extends StatelessWidget {
               SizedBox(
                 width: 92,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 124),
+                  constraints: const BoxConstraints(minHeight: 128),
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
@@ -468,7 +535,7 @@ class _LibraryFolioTile extends StatelessWidget {
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: PillBadge(
-                                label: entry.type,
+                                label: entry.displayType(lang),
                                 background: JnanaColors.traditionBg(entry.tradition),
                                 foreground: JnanaColors.traditionFg(entry.tradition),
                               ),
@@ -486,21 +553,21 @@ class _LibraryFolioTile extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        entry.title,
+                        entry.displayTitle(lang),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontFamily: JnanaFonts.display,
                           fontFamilyFallback: JnanaFonts.displayFallback,
-                          fontSize: 16.5,
+                          fontSize: 16,
                           fontWeight: FontWeight.w600,
-                          height: 1.18,
+                          height: 1.2,
                           color: JnanaColors.textPrimary,
                         ),
                       ),
                       const SizedBox(height: 4),
                       RichProseText(
-                        entry.summary,
+                        entry.cardSummary(lang),
                         maxLines: 2,
                         style: const TextStyle(fontSize: 12, height: 1.4, color: JnanaColors.textMuted),
                       ),
@@ -523,7 +590,7 @@ class _LibraryFolioTile extends StatelessWidget {
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
-                              rigor.$3,
+                              JnanaStrings.rigorLabel(lang, entry.rigor),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.right,

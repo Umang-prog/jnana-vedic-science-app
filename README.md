@@ -2,8 +2,9 @@
 
 A cinematic, offline-first Flutter Android application uniting classical Vedic scriptures, Indian scientific treatises, modern scientific classics, empirical case studies, and interactive mental-model labs.
 
-## Highlights (v2.0 Refinement)
-- **108 Original Curated Entries** (`assets/data/jnana_corpus.json`)
+## Highlights (v3.0 — हिन्दी / English Bilingual & Verified Sources)
+- **Main App Language: हिन्दी / English (`AppLanguage.bilingual`)** with 1-tap instant switcher across **हिन्दी / EN**, **हिन्दी**, and **English** (persisted in `SharedPreferences`), bundled **Noto Serif Devanagari** + **Cormorant Garamond** + **Plus Jakarta Sans** + **JetBrains Mono** fonts.
+- **108 Verified Curated Entries** (`assets/data/jnana_corpus.json`) — every folio includes an explicit **`sourceRef`** primary citation (Vedic Maṇḍala/Sūkta/Sūtra, peer-reviewed DOIs, excavation/archaeometallurgical papers, and university archive dates including the Oct 2024 Oxford Bakhshali revision & 876 CE Gwalior zero inscription) plus full Hindi & English prose.
   - **28 Vedic Scriptures & Darśanas** (Rigveda *Nāsadīya / Hiraṇyagarbha / Puruṣa*, Kena/Praśna/Kaṭha/Taittirīya/Muṇḍaka/Śvetāśvatara/Aitareya/Māṇḍūkya/Chāndogya/Īśa/Bṛhadāraṇyaka Upaniṣads, Yoga Sūtras, Sāṃkhya, Vaiśeṣika, Praśastapāda, Nyāya, Navya-Nyāya, Mīmāṃsā, *Pūrva-Pakṣa*, Prātiśākhya, Bhagavad Gītā, Śulba Sūtras, Pāṇini)
   - **20 Classical Treatises** (Piṅgala, Āryabhaṭīya, Sūrya Siddhānta, Brahmagupta *Brāhmasphuṭa & Khaṇḍakhādyaka*, Śrīdhara, Bhāskarācārya II *Līlāvatī & Siddhānta Śiromaṇi*, Kerala School & Nīlakaṇṭha *Tantrasaṅgraha*, Caraka, Suśruta, Aṣṭāṅga Hṛdayam, Vṛkṣāyurveda, Rasaratnākara, Mānasāra, Nāṭyaśāstra, Saṅgītaratnākara, Arthaśāstra, Bhartṛhari)
   - **24 Modern Science Books & Papers** (Newton, Maxwell, Darwin, Einstein, Noether, Schrödinger, Heisenberg, Bohm, Gödel, Turing, Shannon, Backus–Naur, Feynman, Hawking, Dawkins, Hofstadter, Meadows, West, Sapolsky, Friston, Vaswani et al., Rovelli, Walker)

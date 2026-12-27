@@ -2,7 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
+import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 
 Future<void> openFolioReader(
@@ -74,11 +76,12 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
     super.dispose();
   }
 
-  int _estimateMinutes(KnowledgeEntry e) {
-    final words = '${e.summary} ${e.classicalInsight} ${e.modernLink} ${e.rigorNote} ${e.takeaways.join(' ')}'
-        .split(RegExp(r'\s+'))
-        .length;
-    return (words / 135).ceil().clamp(2, 8);
+  int _estimateMinutes(KnowledgeEntry e, AppLanguage lang) {
+    final words =
+        '${e.displaySummary(lang)} ${e.displayClassicalInsight(lang)} ${e.displayModernLink(lang)} ${e.displayRigorNote(lang)} ${e.displayTakeaways(lang).join(' ')}'
+            .split(RegExp(r'\s+'))
+            .length;
+    return (words / 135).ceil().clamp(2, 12);
   }
 
   @override
@@ -87,11 +90,12 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
     final store = widget.store;
     final rigor = JnanaColors.rigorStyle(entry.rigor);
     final hPad = JnanaLayout.horizontalPadding(context);
-    final mins = _estimateMinutes(entry);
 
     return ListenableBuilder(
       listenable: store,
       builder: (context, _) {
+        final lang = store.language;
+        final mins = _estimateMinutes(entry, lang);
         final paper = store.parchmentMode;
         final bg = paper ? JnanaColors.parchmentBg : JnanaColors.obsidian;
         final surface = paper ? JnanaColors.parchmentSurface : JnanaColors.surface;
@@ -108,13 +112,22 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
             .whereType<KnowledgeEntry>()
             .toList();
 
+        final primaryTitle = entry.primaryTitle(lang);
+        final secondaryTitle = entry.secondaryTitle(lang);
+        final summary = entry.displaySummary(lang);
+        final verseTrans = entry.displayVerseTrans(lang);
+        final classicalInsight = entry.displayClassicalInsight(lang);
+        final modernLink = entry.displayModernLink(lang);
+        final rigorNote = entry.displayRigorNote(lang);
+        final takeaways = entry.displayTakeaways(lang);
+
         return Scaffold(
           backgroundColor: bg,
           body: CustomScrollView(
             controller: _scrollCtrl,
             slivers: [
               SliverAppBar(
-                expandedHeight: 280,
+                expandedHeight: 292,
                 pinned: true,
                 stretch: true,
                 backgroundColor: bg,
@@ -129,14 +142,13 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                   ),
                 ),
                 actions: [
-                  // Typography size cycle
                   Padding(
                     padding: const EdgeInsets.only(right: 4),
                     child: IconButton.filled(
                       style: IconButton.styleFrom(
                         backgroundColor: Colors.black.withValues(alpha: 0.56),
                       ),
-                      tooltip: 'Text size',
+                      tooltip: JnanaStrings.t(lang, 'फ़ॉन्ट आकार', 'Text size'),
                       onPressed: () {
                         HapticFeedback.selectionClick();
                         setState(() {
@@ -146,14 +158,15 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                       icon: const Icon(Icons.format_size_rounded, size: 19, color: JnanaColors.textPrimary),
                     ),
                   ),
-                  // Obsidian <-> Parchment mode toggle
                   Padding(
                     padding: const EdgeInsets.only(right: 4),
                     child: IconButton.filled(
                       style: IconButton.styleFrom(
                         backgroundColor: Colors.black.withValues(alpha: 0.56),
                       ),
-                      tooltip: paper ? 'Switch to Obsidian Night' : 'Switch to Warm Parchment',
+                      tooltip: paper
+                          ? JnanaStrings.t(lang, 'रात्रि थीम', 'Obsidian Night')
+                          : JnanaStrings.t(lang, 'ताड़पत्र थीम', 'Warm Parchment'),
                       onPressed: () {
                         HapticFeedback.selectionClick();
                         store.toggleParchmentMode();
@@ -178,8 +191,8 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(added
-                                  ? 'Saved to Sanctuary'
-                                  : 'Removed from Sanctuary'),
+                                  ? JnanaStrings.t(lang, 'संग्रह में सहेजा गया', 'Saved to Sanctuary')
+                                  : JnanaStrings.t(lang, 'संग्रह से हटाया गया', 'Removed from Sanctuary')),
                               duration: const Duration(seconds: 2),
                             ),
                           );
@@ -232,7 +245,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                       Positioned(
                         left: hPad,
                         right: hPad,
-                        bottom: 18,
+                        bottom: 16,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
@@ -242,19 +255,19 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                               runSpacing: 6,
                               children: [
                                 PillBadge(
-                                  label: entry.tradition,
+                                  label: entry.displayTradition(lang),
                                   background: JnanaColors.traditionBg(entry.tradition),
                                   foreground: paper ? gold : JnanaColors.traditionFg(entry.tradition),
                                 ),
                                 PillBadge(
-                                  label: entry.type,
+                                  label: entry.displayType(lang),
                                   background: paper
                                       ? Colors.black.withValues(alpha: 0.08)
                                       : Colors.white.withValues(alpha: 0.12),
                                   foreground: ink,
                                 ),
                                 PillBadge(
-                                  label: rigor.$3,
+                                  label: JnanaStrings.rigorLabel(lang, entry.rigor),
                                   background: rigor.$1,
                                   foreground: paper ? ink : rigor.$2,
                                 ),
@@ -262,14 +275,28 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                             ),
                             const SizedBox(height: 10),
                             Text(
-                              entry.title,
+                              primaryTitle,
                               maxLines: 3,
                               overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: ink),
                             ),
+                            if (secondaryTitle != null) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                secondaryTitle,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontFamily: JnanaFonts.display,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: ink.withValues(alpha: 0.76),
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 4),
                             Text(
-                              '${entry.script.isNotEmpty ? '${entry.script} · ' : ''}${entry.era} · ~$mins min read',
+                              '${entry.script.isNotEmpty ? '${entry.script} · ' : ''}${entry.era} · ~$mins min',
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(fontSize: 12.5, color: muted),
@@ -285,30 +312,85 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                 padding: EdgeInsets.fromLTRB(hPad, 14, hPad, 40),
                 sliver: SliverList.list(
                   children: [
-                    Text(
-                      '${entry.author}  ·  ${entry.domain}'.toUpperCase(),
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 1.0,
-                        color: gold,
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '${entry.author}  ·  ${entry.displayDomain(lang)}'.toUpperCase(),
+                            style: TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.8,
+                              color: gold,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        LanguagePillBar(store: store, compact: true),
+                      ],
                     ),
                     const SizedBox(height: 14),
                     RichProseText(
-                      entry.summary,
+                      summary,
                       codeForeground: gold,
                       codeBackground: gold.withValues(alpha: 0.14),
                       style: TextStyle(
                         fontFamily: JnanaFonts.sans,
                         fontFamilyFallback: JnanaFonts.sansFallback,
-                        fontSize: 15.5 * _fontScale,
+                        fontSize: 15.2 * _fontScale,
                         height: 1.68,
                         color: ink,
                       ),
                     ),
+                    if (entry.sourceRef.isNotEmpty) ...[
+                      const SizedBox(height: 16),
+                      Container(
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: teal.withValues(alpha: paper ? 0.08 : 0.12),
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: teal.withValues(alpha: 0.35)),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2, right: 10),
+                              child: Icon(Icons.verified_outlined, size: 18, color: teal),
+                            ),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    JnanaStrings.sourceCitationTitle(lang),
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 1.0,
+                                      color: teal,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    entry.sourceRef,
+                                    style: TextStyle(
+                                      fontFamily: JnanaFonts.mono,
+                                      fontSize: 12.2 * _fontScale,
+                                      height: 1.48,
+                                      color: ink,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     if (entry.verse.isNotEmpty) ...[
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 18),
                       Container(
                         padding: const EdgeInsets.all(18),
                         decoration: BoxDecoration(
@@ -322,7 +404,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'PRIMARY VERSE · FORMULA · PATTERN',
+                              JnanaStrings.primaryVerseTitle(lang),
                               style: TextStyle(
                                 fontSize: 10.5,
                                 color: gold,
@@ -342,16 +424,16 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                                 color: ink,
                               ),
                             ),
-                            if (entry.verseTrans.isNotEmpty) ...[
+                            if (verseTrans.isNotEmpty) ...[
                               const SizedBox(height: 8),
                               RichProseText(
-                                entry.verseTrans,
+                                verseTrans,
                                 codeForeground: gold,
                                 style: TextStyle(
                                   fontSize: 13.5 * _fontScale,
                                   fontStyle: FontStyle.italic,
                                   color: muted,
-                                  height: 1.5,
+                                  height: 1.54,
                                 ),
                               ),
                             ],
@@ -359,51 +441,53 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 18),
                     _InsightPanel(
-                      title: 'CLASSICAL / CORE INSIGHT',
+                      title: JnanaStrings.classicalInsightTitle(lang),
                       accent: gold,
                       surface: surface,
                       border: border,
                       ink: ink,
                       fontScale: _fontScale,
-                      body: entry.classicalInsight.isNotEmpty
-                          ? entry.classicalInsight
-                          : entry.summary,
+                      body: classicalInsight.isNotEmpty ? classicalInsight : summary,
                     ),
                     const SizedBox(height: 14),
                     _InsightPanel(
-                      title: 'MODERN SCIENCE BRIDGE',
+                      title: JnanaStrings.modernLinkTitle(lang),
                       accent: teal,
                       surface: surface,
                       border: border,
                       ink: ink,
                       fontScale: _fontScale,
-                      body: entry.modernLink.isNotEmpty
-                          ? entry.modernLink
-                          : 'Add your own cross-epoch bridge notes from Sanctuary.',
+                      body: modernLink.isNotEmpty
+                          ? modernLink
+                          : JnanaStrings.t(
+                              lang,
+                              'आप संग्रह से अपना आधुनिक विज्ञान सेतु जोड़ सकते हैं।',
+                              'Add your own cross-epoch bridge notes from Sanctuary.',
+                            ),
                     ),
-                    if (entry.rigorNote.isNotEmpty) ...[
+                    if (rigorNote.isNotEmpty) ...[
                       const SizedBox(height: 14),
                       _InsightPanel(
-                        title: 'EPISTEMIC RIGOR CHECK',
+                        title: JnanaStrings.epistemicTitle(lang),
                         accent: JnanaColors.saffron,
                         surface: surface,
                         border: border,
                         ink: ink,
                         fontScale: _fontScale,
-                        body: entry.rigorNote,
+                        body: rigorNote,
                         tinted: true,
                       ),
                     ],
-                    if (entry.takeaways.isNotEmpty) ...[
-                      const SizedBox(height: 24),
+                    if (takeaways.isNotEmpty) ...[
+                      const SizedBox(height: 22),
                       Text(
-                        'Key Takeaways & Protocol',
+                        JnanaStrings.cheatCodeTitle(lang),
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(color: ink),
                       ),
                       const SizedBox(height: 10),
-                      for (final t in entry.takeaways)
+                      for (final t in takeaways)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 10),
                           child: Row(
@@ -423,7 +507,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                                   codeForeground: gold,
                                   style: TextStyle(
                                     color: ink.withValues(alpha: 0.92),
-                                    fontSize: 14.2 * _fontScale,
+                                    fontSize: 14 * _fontScale,
                                     height: 1.56,
                                   ),
                                 ),
@@ -456,7 +540,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Interactive Lab Available',
+                                      JnanaStrings.openLabButton(lang),
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w600,
@@ -464,7 +548,11 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                                       ),
                                     ),
                                     Text(
-                                      'Test this principle hands-on inside the Labs tab.',
+                                      JnanaStrings.t(
+                                        lang,
+                                        'इस सिद्धांत को प्रयोग टैब में प्रत्यक्ष आज़माएँ।',
+                                        'Test this principle hands-on inside the Labs tab.',
+                                      ),
                                       style: TextStyle(fontSize: 12.5, color: muted),
                                     ),
                                   ],
@@ -479,7 +567,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                     if (relatedEntries.isNotEmpty) ...[
                       const SizedBox(height: 26),
                       Text(
-                        'CONNECTED INFINITE TRAIL',
+                        JnanaStrings.relatedTitle(lang),
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -512,7 +600,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                                   border: Border.all(color: border),
                                 ),
                                 child: Text(
-                                  '${rel.title.split('—').first.trim()} →',
+                                  '${rel.primaryTitle(lang).split('—').first.trim()} →',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(fontSize: 12.5, color: ink),
@@ -552,7 +640,9 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                         if (context.mounted) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(done ? 'Marked completed' : 'Marked unread'),
+                              content: Text(done
+                                  ? JnanaStrings.markedComplete(lang)
+                                  : JnanaStrings.t(lang, 'अपठित चिह्नित', 'Marked unread')),
                               duration: const Duration(seconds: 2),
                             ),
                           );
@@ -563,7 +653,9 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                         size: 18,
                       ),
                       label: Text(
-                        isRead ? 'Completed' : 'Mark Read',
+                        isRead
+                            ? JnanaStrings.markedComplete(lang)
+                            : JnanaStrings.markComplete(lang),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -580,11 +672,15 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                       Clipboard.setData(
                         ClipboardData(
                           text:
-                              '${entry.title} (${entry.era})\n${entry.summary}\n${entry.verse}\nModern Bridge: ${entry.modernLink}',
+                              '${entry.displayTitle(lang)} (${entry.era})\nSource: ${entry.sourceRef}\n$summary\n${entry.verse}\n$modernLink',
                         ),
                       );
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Folio summary copied')),
+                        SnackBar(
+                          content: Text(
+                            JnanaStrings.t(lang, 'अध्याय सारांश कॉपी हो गया', 'Folio summary copied'),
+                          ),
+                        ),
                       );
                     },
                     icon: const Icon(Icons.copy_rounded, size: 18),
@@ -595,7 +691,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                       style: FilledButton.styleFrom(
                         backgroundColor: JnanaColors.gold,
                         foregroundColor: const Color(0xFF141008),
-                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                       ),
                       onPressed: () => openFolioReader(
                         context,
@@ -604,7 +700,7 @@ class _FolioReaderScreenState extends State<FolioReaderScreen> {
                         onOpenLabs: widget.onOpenLabs,
                       ),
                       icon: const Icon(Icons.explore_rounded, size: 18),
-                      label: const Text('Next'),
+                      label: Text(JnanaStrings.t(lang, 'अगला', 'Next')),
                     ),
                   ],
                 ],
@@ -657,7 +753,7 @@ class _InsightPanel extends StatelessWidget {
             style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w700,
-              letterSpacing: 1.1,
+              letterSpacing: 1.0,
               color: accent,
             ),
           ),

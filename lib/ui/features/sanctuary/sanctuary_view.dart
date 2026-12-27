@@ -1,7 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../data/repositories/archive_repository.dart';
+import '../../../domain/models/knowledge_models.dart';
+import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
 
@@ -18,10 +21,13 @@ class SanctuaryView extends StatelessWidget {
   final ScrollController? scrollController;
 
   void _openAddCustomSheet(BuildContext context) {
+    final lang = store.language;
     final titleCtrl = TextEditingController();
+    final titleHiCtrl = TextEditingController();
     final scriptCtrl = TextEditingController();
     final authorCtrl = TextEditingController();
     final eraCtrl = TextEditingController();
+    final sourceCtrl = TextEditingController();
     final summaryCtrl = TextEditingController();
     final verseCtrl = TextEditingController();
     final bridgeCtrl = TextEditingController();
@@ -50,27 +56,53 @@ class SanctuaryView extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Add to Infinite Archive', style: Theme.of(ctx).textTheme.headlineSmall),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Save your own scripture, book, paper, or mental-model cheat code on-device.',
-                    style: TextStyle(fontSize: 12.5, color: JnanaColors.textMuted),
+                  Text(
+                    JnanaStrings.addFolioBtn(lang),
+                    style: Theme.of(ctx).textTheme.headlineSmall,
                   ),
-                  const SizedBox(height: 16),
-                  TextField(controller: titleCtrl, decoration: const InputDecoration(labelText: 'Title *')),
+                  const SizedBox(height: 4),
+                  Text(
+                    JnanaStrings.t(
+                      lang,
+                      'अपना व्यक्तिगत शास्त्र, शोध पत्र, सूत्र या टिप्पणी डिवाइस पर सहेजें।',
+                      'Save your own scripture, book, paper, or mental-model cheat code on-device.',
+                    ),
+                    style: const TextStyle(fontSize: 12.5, color: JnanaColors.textMuted),
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: titleCtrl,
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'शीर्षक (English/Primary) *', 'Title *'),
+                    ),
+                  ),
                   const SizedBox(height: 10),
-                  TextField(controller: scriptCtrl, decoration: const InputDecoration(labelText: 'Sanskrit / Subtitle')),
+                  TextField(
+                    controller: titleHiCtrl,
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'हिन्दी शीर्षक (वैकल्पिक)', 'Hindi Title (Optional)'),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: scriptCtrl,
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'संस्कृत / उपशीर्षक', 'Sanskrit / Subtitle'),
+                    ),
+                  ),
                   const SizedBox(height: 10),
                   Row(
                     children: [
                       Expanded(
                         child: DropdownButtonFormField<String>(
                           initialValue: tradition,
-                          decoration: const InputDecoration(labelText: 'Tradition'),
-                          items: const [
-                            DropdownMenuItem(value: 'Vedic', child: Text('Vedic')),
-                            DropdownMenuItem(value: 'Modern Science', child: Text('Modern')),
-                            DropdownMenuItem(value: 'Bridge', child: Text('Bridge')),
+                          decoration: InputDecoration(
+                            labelText: JnanaStrings.t(lang, 'परंपरा', 'Tradition'),
+                          ),
+                          items: [
+                            DropdownMenuItem(value: 'Vedic', child: Text(JnanaStrings.traditionLabel(lang, 'Vedic'))),
+                            DropdownMenuItem(value: 'Modern Science', child: Text(JnanaStrings.traditionLabel(lang, 'Modern Science'))),
+                            DropdownMenuItem(value: 'Bridge', child: Text(JnanaStrings.traditionLabel(lang, 'Bridge'))),
                           ],
                           onChanged: (v) => setSheet(() => tradition = v ?? 'Bridge'),
                         ),
@@ -79,13 +111,12 @@ class SanctuaryView extends StatelessWidget {
                       Expanded(
                         child: DropdownButtonFormField<String>(
                           initialValue: type,
-                          decoration: const InputDecoration(labelText: 'Type'),
-                          items: const [
-                            DropdownMenuItem(value: 'Scripture', child: Text('Scripture')),
-                            DropdownMenuItem(value: 'Treatise', child: Text('Treatise')),
-                            DropdownMenuItem(value: 'Book', child: Text('Book')),
-                            DropdownMenuItem(value: 'Case Study', child: Text('Case Study')),
-                            DropdownMenuItem(value: 'Cheat Code', child: Text('Cheat Code')),
+                          decoration: InputDecoration(
+                            labelText: JnanaStrings.t(lang, 'प्रकार', 'Type'),
+                          ),
+                          items: [
+                            for (final t in ['Scripture', 'Treatise', 'Book', 'Case Study', 'Cheat Code'])
+                              DropdownMenuItem(value: t, child: Text(JnanaStrings.typeLabel(lang, t))),
                           ],
                           onChanged: (v) => setSheet(() => type = v ?? 'Book'),
                         ),
@@ -95,41 +126,65 @@ class SanctuaryView extends StatelessWidget {
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
                     initialValue: domain,
-                    decoration: const InputDecoration(labelText: 'Domain'),
-                    items: const [
-                      DropdownMenuItem(value: 'Cosmology & Physics', child: Text('Cosmology & Physics')),
-                      DropdownMenuItem(value: 'Mathematics & Computation', child: Text('Mathematics & Computation')),
-                      DropdownMenuItem(value: 'Consciousness & Mind', child: Text('Consciousness & Mind')),
-                      DropdownMenuItem(value: 'Medicine & Biology', child: Text('Medicine & Biology')),
-                      DropdownMenuItem(value: 'Linguistics & Logic', child: Text('Linguistics & Logic')),
-                      DropdownMenuItem(value: 'Acoustics & Architecture', child: Text('Acoustics & Architecture')),
-                      DropdownMenuItem(value: 'Systems & Strategy', child: Text('Systems & Strategy')),
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'विषय क्षेत्र', 'Domain'),
+                    ),
+                    items: [
+                      for (final p in kPillars)
+                        DropdownMenuItem(value: p.domain, child: Text(p.displayDomain(lang))),
                     ],
                     onChanged: (v) => setSheet(() => domain = v ?? 'Cosmology & Physics'),
                   ),
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Expanded(child: TextField(controller: authorCtrl, decoration: const InputDecoration(labelText: 'Author / Ṛṣi'))),
+                      Expanded(
+                        child: TextField(
+                          controller: authorCtrl,
+                          decoration: InputDecoration(
+                            labelText: JnanaStrings.t(lang, 'रचनाकार / ऋषि', 'Author / Ṛṣi'),
+                          ),
+                        ),
+                      ),
                       const SizedBox(width: 10),
-                      Expanded(child: TextField(controller: eraCtrl, decoration: const InputDecoration(labelText: 'Era'))),
+                      Expanded(
+                        child: TextField(
+                          controller: eraCtrl,
+                          decoration: InputDecoration(
+                            labelText: JnanaStrings.t(lang, 'कालखंड', 'Era'),
+                          ),
+                        ),
+                      ),
                     ],
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: sourceCtrl,
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'प्रामाणिक स्रोत (DOI/पुस्तक/मण्डल)', 'Verified Citation / Reference'),
+                    ),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     controller: summaryCtrl,
                     maxLines: 2,
-                    decoration: const InputDecoration(labelText: 'Summary *'),
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'सारांश *', 'Summary *'),
+                    ),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     controller: verseCtrl,
-                    decoration: const InputDecoration(labelText: 'Verse / Formula / Cheat Code'),
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'श्लोक / सूत्र / नियम', 'Verse / Formula / Cheat Code'),
+                    ),
                   ),
                   const SizedBox(height: 10),
                   TextField(
                     controller: bridgeCtrl,
-                    decoration: const InputDecoration(labelText: 'Vedic ↔ Modern Bridge Note'),
+                    decoration: InputDecoration(
+                      labelText: JnanaStrings.t(lang, 'वैदिक ↔ आधुनिक विज्ञान सेतु', 'Vedic ↔ Modern Bridge Note'),
+                    ),
                   ),
                   const SizedBox(height: 16),
                   SizedBox(
@@ -144,12 +199,14 @@ class SanctuaryView extends StatelessWidget {
                         if (titleCtrl.text.trim().isEmpty || summaryCtrl.text.trim().isEmpty) return;
                         final created = await store.addCustomEntry(
                           title: titleCtrl.text,
+                          titleHi: titleHiCtrl.text,
                           script: scriptCtrl.text,
                           tradition: tradition,
                           type: type,
                           domain: domain,
                           author: authorCtrl.text,
                           era: eraCtrl.text,
+                          sourceRef: sourceCtrl.text,
                           summary: summaryCtrl.text,
                           verse: verseCtrl.text,
                           modernLink: bridgeCtrl.text,
@@ -160,7 +217,7 @@ class SanctuaryView extends StatelessWidget {
                         }
                       },
                       icon: const Icon(Icons.add_rounded),
-                      label: const Text('Save Folio'),
+                      label: Text(JnanaStrings.t(lang, 'सहेजें', 'Save Folio')),
                     ),
                   ),
                 ],
@@ -176,6 +233,7 @@ class SanctuaryView extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final hPad = JnanaLayout.horizontalPadding(context);
+    final lang = store.language;
     final pct = (store.coverageFraction * 100).round();
     final saved = store.bookmarkedEntries;
 
@@ -192,20 +250,27 @@ class SanctuaryView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'अध्ययन · PERSONAL READING ROOM',
-                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.5),
+                      JnanaStrings.sanctuaryOverline(lang),
+                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.4),
                     ),
-                    Text('Sanctuary', style: textTheme.headlineMedium),
+                    Text(
+                      JnanaStrings.navSanctuary(lang),
+                      style: textTheme.headlineMedium,
+                    ),
                   ],
                 ),
               ),
               IconButton.outlined(
-                tooltip: 'Copy personal archive JSON',
+                tooltip: JnanaStrings.exportJsonBtn(lang),
                 style: IconButton.styleFrom(side: const BorderSide(color: JnanaColors.border)),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: store.exportPersonalJson()));
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Personal Sanctuary JSON copied')),
+                    SnackBar(
+                      content: Text(
+                        JnanaStrings.t(lang, 'व्यक्तिगत संग्रह JSON कॉपी हो गया', 'Personal Sanctuary JSON copied'),
+                      ),
+                    ),
                   );
                 },
                 icon: const Icon(Icons.ios_share_rounded, size: 18),
@@ -219,11 +284,68 @@ class SanctuaryView extends StatelessWidget {
                 ),
                 onPressed: () => _openAddCustomSheet(context),
                 icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Add'),
+                label: Text(JnanaStrings.t(lang, 'जोड़ें', 'Add')),
               ),
             ],
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 16),
+
+          // Primary Language & Reading Preferences Card
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: JnanaColors.surface,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: JnanaColors.goldLine),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  JnanaStrings.appLanguageHeading(lang),
+                  style: textTheme.titleMedium?.copyWith(color: JnanaColors.gold),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  JnanaStrings.t(
+                    lang,
+                    'द्विभाषी (हिन्दी + English) डिफ़ॉल्ट मुख्य भाषा है। आप केवल हिन्दी या केवल English भी चुन सकते हैं।',
+                    'Bilingual (हिन्दी / EN) is active as primary default. Switch anytime to pure हिन्दी or English.',
+                  ),
+                  style: textTheme.bodyMedium?.copyWith(fontSize: 12),
+                ),
+                const SizedBox(height: 12),
+                LanguagePillBar(store: store, compact: false),
+                const Divider(height: 24),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            JnanaStrings.manuscriptTheme(lang),
+                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            JnanaStrings.manuscriptThemeSub(lang),
+                            style: const TextStyle(fontSize: 11.5, color: JnanaColors.textMuted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Switch(
+                      value: store.parchmentMode,
+                      activeThumbColor: JnanaColors.gold,
+                      onChanged: (_) => store.toggleParchmentMode(),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
 
           // Progress Summary Card with Circular Coverage Indicator
           Container(
@@ -264,13 +386,13 @@ class SanctuaryView extends StatelessWidget {
                 const SizedBox(width: 18),
                 Expanded(
                   child: Wrap(
-                    spacing: 20,
+                    spacing: 18,
                     runSpacing: 10,
                     children: [
-                      _MiniMetric('${saved.length}', 'Saved'),
-                      _MiniMetric('${store.readIds.length}', 'Completed'),
-                      _MiniMetric('${store.customEntries.length}', 'Custom'),
-                      _MiniMetric('${store.allEntries.length}', 'Total'),
+                      _MiniMetric('${saved.length}', JnanaStrings.filterSaved(lang)),
+                      _MiniMetric('${store.readIds.length}', JnanaStrings.t(lang, 'पठित', 'Studied')),
+                      _MiniMetric('${store.customEntries.length}', JnanaStrings.t(lang, 'निजी', 'Custom')),
+                      _MiniMetric('${store.allEntries.length}', JnanaStrings.t(lang, 'कुल', 'Total')),
                     ],
                   ),
                 ),
@@ -278,8 +400,11 @@ class SanctuaryView extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 26),
-          Text('${store.paths.length} Guided Reading Paths', style: textTheme.headlineSmall),
+          const SizedBox(height: 24),
+          Text(
+            '${store.paths.length} ${JnanaStrings.guidedPathsOverline(lang)}',
+            style: textTheme.headlineSmall?.copyWith(fontSize: 18.5),
+          ),
           const SizedBox(height: 12),
           for (final p in store.paths)
             Padding(
@@ -298,22 +423,22 @@ class SanctuaryView extends StatelessWidget {
                       children: [
                         Flexible(
                           child: PillBadge(
-                            label: p.duration,
+                            label: p.displayDuration(lang),
                             background: JnanaColors.goldSoft,
                             foreground: JnanaColors.gold,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Text(
-                          '${p.ids.where(store.readIds.contains).length}/${p.ids.length} read',
+                          '${p.ids.where(store.readIds.contains).length}/${p.ids.length} ${JnanaStrings.t(lang, 'पठित', 'read')}',
                           style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 11.5, color: JnanaColors.textMuted),
                         ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    Text(p.title, style: textTheme.titleLarge),
+                    Text(p.displayTitle(lang), style: textTheme.titleLarge?.copyWith(fontSize: 17.5)),
                     const SizedBox(height: 4),
-                    Text(p.desc, style: textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
+                    Text(p.displayDesc(lang), style: textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 6,
@@ -346,7 +471,7 @@ class SanctuaryView extends StatelessWidget {
                                   ),
                                 ),
                                 child: Text(
-                                  '${store.readIds.contains(id) ? '✓ ' : ''}${store.byId(id)!.title.split('—').first.trim()}',
+                                  '${store.readIds.contains(id) ? '✓ ' : ''}${store.byId(id)!.primaryTitle(lang).split('—').first.trim()}',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(fontSize: 11.5, color: JnanaColors.textPrimary),
@@ -361,7 +486,10 @@ class SanctuaryView extends StatelessWidget {
             ),
 
           const SizedBox(height: 20),
-          Text('Bookmarked Folios (${saved.length})', style: textTheme.headlineSmall),
+          Text(
+            '${JnanaStrings.savedFoliosHeading(lang)} (${saved.length})',
+            style: textTheme.headlineSmall?.copyWith(fontSize: 18.5),
+          ),
           const SizedBox(height: 12),
           if (saved.isEmpty)
             Container(
@@ -371,10 +499,14 @@ class SanctuaryView extends StatelessWidget {
                 borderRadius: BorderRadius.circular(18),
                 border: Border.all(color: JnanaColors.border),
               ),
-              child: const Text(
-                'Bookmark any scripture, book, case study, or cheat code to collect it here.',
+              child: Text(
+                JnanaStrings.t(
+                  lang,
+                  'किसी भी शास्त्र, पुस्तक या सूत्र को सहेजने के लिए बुकमार्क आइकन दबाएँ।',
+                  'Bookmark any scripture, book, case study, or cheat code to collect it here.',
+                ),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: JnanaColors.textMuted, fontSize: 13),
+                style: const TextStyle(color: JnanaColors.textMuted, fontSize: 13),
               ),
             )
           else
@@ -392,22 +524,25 @@ class SanctuaryView extends StatelessWidget {
                     child: Image.asset(e.artworkAsset, width: 46, height: 46, fit: BoxFit.cover),
                   ),
                   title: Text(
-                    e.title,
+                    e.displayTitle(lang),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontFamily: JnanaFonts.display,
+                      fontFamilyFallback: JnanaFonts.displayFallback,
                       fontWeight: FontWeight.w600,
-                      fontSize: 16,
+                      fontSize: 15.5,
                     ),
                   ),
                   subtitle: Text(
-                    '${e.type} · ${e.era}',
+                    '${e.displayType(lang)} · ${e.era}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 12, color: JnanaColors.textMuted),
                   ),
                   trailing: e.isCustom
                       ? IconButton(
-                          tooltip: 'Delete custom folio',
+                          tooltip: JnanaStrings.t(lang, 'निजी अध्याय हटाएँ', 'Delete custom folio'),
                           icon: const Icon(Icons.delete_outline_rounded, size: 19, color: JnanaColors.saffron),
                           onPressed: () => store.deleteCustomEntry(e.id),
                         )
@@ -440,7 +575,10 @@ class _MiniMetric extends StatelessWidget {
             color: JnanaColors.textPrimary,
           ),
         ),
-        Text(label, style: const TextStyle(fontSize: 11.5, color: JnanaColors.textMuted)),
+        Text(
+          label,
+          style: const TextStyle(fontSize: 11.5, color: JnanaColors.textMuted),
+        ),
       ],
     );
   }

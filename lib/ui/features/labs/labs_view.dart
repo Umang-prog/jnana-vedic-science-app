@@ -3,8 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../data/repositories/archive_repository.dart';
+import '../../../domain/models/knowledge_models.dart';
+import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
 import '../../core/widgets/celestial_painter.dart';
+import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
 
@@ -75,20 +78,56 @@ class _LabsViewState extends State<LabsView> {
     });
   }
 
-  (String name, String mode, Color color) _solarPhase(double h) {
-    if (h >= 6 && h < 10) return ('Kapha Dawn', 'Calm build · sunlight · hydration', JnanaColors.sage);
-    if (h >= 10 && h < 14) return ('Pitta Solar Peak', 'Deep work · main meal · execution', JnanaColors.gold);
-    if (h >= 14 && h < 18) return ('Vāta Flow', 'Creative ideation · synthesis · walk', JnanaColors.teal);
-    if (h >= 18 && h < 22) return ('Kapha Dusk', 'Light dinner · dim light · unwind', JnanaColors.sage);
-    if (h >= 22 || h < 2) return ('Pitta Repair', 'Glymphatic sleep · cellular reset', JnanaColors.gold);
-    return ('Vāta Dream', 'REM memory weaving · pre-dawn', JnanaColors.teal);
+  (String name, String mode, Color color) _solarPhase(double h, AppLanguage lang) {
+    if (h >= 6 && h < 10) {
+      return (
+        JnanaStrings.t(lang, 'कफ प्रभात', 'Kapha Dawn'),
+        JnanaStrings.t(lang, 'सौम्य प्रारंभ · प्रातः धूप · जलयोजन', 'Calm build · sunlight · hydration'),
+        JnanaColors.sage
+      );
+    }
+    if (h >= 10 && h < 14) {
+      return (
+        JnanaStrings.t(lang, 'पित्त मध्याह्न शिखर', 'Pitta Solar Peak'),
+        JnanaStrings.t(lang, 'गहन कार्य · मुख्य भोजन · निष्पादन', 'Deep work · main meal · execution'),
+        JnanaColors.gold
+      );
+    }
+    if (h >= 14 && h < 18) {
+      return (
+        JnanaStrings.t(lang, 'वात प्रवाह', 'Vāta Flow'),
+        JnanaStrings.t(lang, 'रचनात्मक विचार · संश्लेषण · भ्रमण', 'Creative ideation · synthesis · walk'),
+        JnanaColors.teal
+      );
+    }
+    if (h >= 18 && h < 22) {
+      return (
+        JnanaStrings.t(lang, 'कफ सायं', 'Kapha Dusk'),
+        JnanaStrings.t(lang, 'हल्का भोजन · मंद प्रकाश · विश्राम', 'Light dinner · dim light · unwind'),
+        JnanaColors.sage
+      );
+    }
+    if (h >= 22 || h < 2) {
+      return (
+        JnanaStrings.t(lang, 'पित्त रात्रि पुनर्निर्माण', 'Pitta Repair'),
+        JnanaStrings.t(lang, 'गहरी ग्लाइम्फैटिक निद्रा · कोशिका मरम्मत', 'Glymphatic sleep · cellular reset'),
+        JnanaColors.gold
+      );
+    }
+    return (
+      JnanaStrings.t(lang, 'वात ब्राह्म-स्वप्न', 'Vāta Dream'),
+      JnanaStrings.t(lang, 'REM स्मृति समेकन · उषाकाल पूर्व', 'REM memory weaving · pre-dawn'),
+      JnanaColors.teal
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final hPad = JnanaLayout.horizontalPadding(context);
-    final cheats = widget.store.cheatCodes;
+    final store = widget.store;
+    final lang = store.language;
+    final cheats = store.cheatCodes;
 
     // Nikhilam calc
     final a = _nikA.round();
@@ -125,7 +164,7 @@ class _LabsViewState extends State<LabsView> {
     final currentSulba = sulbaVals[_sulbaStep - 1];
     final err = (currentSulba.$2 - math.sqrt2).abs();
 
-    final phase = _solarPhase(_solarHour);
+    final phase = _solarPhase(_solarHour, lang);
 
     return SafeArea(
       bottom: false,
@@ -133,38 +172,63 @@ class _LabsViewState extends State<LabsView> {
         controller: widget.scrollController,
         padding: EdgeInsets.fromLTRB(hPad, 14, hPad, JnanaLayout.bottomNavClearance(context)),
         children: [
-          Text(
-            'सूत्र · 6 INTERACTIVE SIMULATORS',
-            style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.5),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      JnanaStrings.labsOverline(lang),
+                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.3),
+                    ),
+                    Text(
+                      JnanaStrings.t(lang, 'सूत्र व जीवंत प्रयोगशालाएँ', 'Cheat Codes & Labs'),
+                      style: textTheme.headlineMedium?.copyWith(fontSize: 22),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              LanguagePillBar(store: store, compact: true),
+            ],
           ),
-          Text('Cheat Codes & Labs', style: textTheme.headlineMedium),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
-            'Test Vedic algorithms & physiological rhythms live, then copy any distilled cheat code.',
+            JnanaStrings.t(
+              lang,
+              'वैदिक गणित व प्राणायाम प्रयोगों को प्रत्यक्ष जांचें और मुख्य सूत्र कॉपी करें।',
+              'Test Vedic algorithms & physiological rhythms live, then copy any distilled cheat code.',
+            ),
             style: textTheme.bodyMedium,
           ),
           const SizedBox(height: 18),
 
           // LAB 1: Resonance Breath Orb
           _LabCard(
-            badge: 'LIVE BREATH LAB',
+            badge: JnanaStrings.t(lang, 'श्वसन प्रयोग', 'LIVE BREATH LAB'),
             badgeBg: JnanaColors.sageSoft,
             badgeFg: JnanaColors.sage,
-            title: 'Coherent Prāṇāyāma Orb',
-            subtitle: '5.5s nasal inhale · 5.5s smooth exhale (~5.5 bpm HRV resonance).',
+            title: JnanaStrings.t(lang, 'समलय प्राणायाम (0.09 Hz HRV)', 'Coherent Prāṇāyāma Orb'),
+            subtitle: JnanaStrings.t(
+              lang,
+              '5.5 सेकंड नासिका पूरक · 5.5 सेकंड शांत रेचक (~5.5 श्वास/मिनट लय)।',
+              '5.5s nasal inhale · 5.5s smooth exhale (~5.5 bpm HRV resonance).',
+            ),
             child: Row(
               children: [
                 SizedBox(
-                  width: 98,
-                  height: 98,
+                  width: 96,
+                  height: 96,
                   child: Center(
                     child: AnimatedScale(
                       scale: !_breathActive ? 0.92 : (_inhaling ? 1.15 : 0.72),
                       duration: Duration(milliseconds: _breathActive ? 5400 : 400),
                       curve: Curves.easeInOut,
                       child: Container(
-                        width: 78,
-                        height: 78,
+                        width: 76,
+                        height: 76,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           gradient: RadialGradient(
@@ -196,15 +260,23 @@ class _LabsViewState extends State<LabsView> {
                     children: [
                       Text(
                         !_breathActive
-                            ? 'Ready to sync'
-                            : (_inhaling ? 'Inhale softly' : 'Exhale completely'),
-                        style: textTheme.titleLarge,
+                            ? JnanaStrings.t(lang, 'लय के लिए तैयार', 'Ready to sync')
+                            : (_inhaling
+                                ? JnanaStrings.t(lang, 'धीरे श्वास भरें (पूरक)', 'Inhale softly')
+                                : JnanaStrings.t(lang, 'पूर्ण श्वास छोड़ें (रेचक)', 'Exhale completely')),
+                        style: textTheme.titleLarge?.copyWith(fontSize: 17),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         !_breathActive
-                            ? 'Activates vagal parasympathetic calm within 3 minutes.'
-                            : (_inhaling ? 'Breathe gently into your ribs & belly.' : 'Drop your jaw and shoulders.'),
+                            ? JnanaStrings.t(
+                                lang,
+                                '3 मिनट में वेगस तंत्रिका शांत होती है।',
+                                'Activates vagal parasympathetic calm within 3 minutes.',
+                              )
+                            : (_inhaling
+                                ? JnanaStrings.t(lang, 'पसलियों और उदर में सहज विस्तार होने दें।', 'Breathe gently into your ribs & belly.')
+                                : JnanaStrings.t(lang, 'कंधों और जबड़े को शिथिल करें।', 'Drop your jaw and shoulders.')),
                         style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
                       ),
                       const SizedBox(height: 10),
@@ -215,7 +287,11 @@ class _LabsViewState extends State<LabsView> {
                         ),
                         onPressed: _toggleBreath,
                         icon: Icon(_breathActive ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 18),
-                        label: Text(_breathActive ? 'Stop Pacer' : 'Start Pacer'),
+                        label: Text(
+                          _breathActive
+                              ? JnanaStrings.t(lang, 'रोकें', 'Stop Pacer')
+                              : JnanaStrings.t(lang, 'प्रारंभ करें', 'Start Pacer'),
+                        ),
                       ),
                     ],
                   ),
@@ -227,18 +303,22 @@ class _LabsViewState extends State<LabsView> {
 
           // LAB 2: Tridosha 24h Solar Clock
           _LabCard(
-            badge: 'CIRCADIAN LAB',
+            badge: JnanaStrings.t(lang, 'जैव-घड़ी प्रयोग', 'CIRCADIAN LAB'),
             badgeBg: JnanaColors.goldSoft,
             badgeFg: JnanaColors.gold,
-            title: 'Tridoṣa × Circadian Solar Wheel',
-            subtitle: 'Slide across 24 hours to align Āyurvedic blocks with biology.',
+            title: JnanaStrings.t(lang, 'त्रिदोष × 24-घंटे जैविक सौर चक्र', 'Tridoṣa × Circadian Solar Wheel'),
+            subtitle: JnanaStrings.t(
+              lang,
+              'स्लाइडर चलाकर आयुर्वेदिक कालखंड और आधुनिक क्रोनोबायोलॉजी देखें।',
+              'Slide across 24 hours to align Āyurvedic blocks with biology.',
+            ),
             child: Column(
               children: [
                 Row(
                   children: [
                     SizedBox(
-                      width: 104,
-                      height: 104,
+                      width: 100,
+                      height: 100,
                       child: CustomPaint(painter: SolarClockPainter(_solarHour)),
                     ),
                     const SizedBox(width: 14),
@@ -258,7 +338,7 @@ class _LabsViewState extends State<LabsView> {
                           const SizedBox(height: 2),
                           Text(
                             phase.$1,
-                            style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: phase.$3),
+                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: phase.$3),
                           ),
                           const SizedBox(height: 4),
                           Text(phase.$2, style: textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
@@ -282,11 +362,15 @@ class _LabsViewState extends State<LabsView> {
 
           // LAB 3: Urdhva-Tiryagbhyam General Convolution Lab
           _LabCard(
-            badge: 'CONVOLUTION MATH LAB',
+            badge: JnanaStrings.t(lang, 'कनवल्शन गणित', 'CONVOLUTION MATH LAB'),
             badgeBg: JnanaColors.saffronSoft,
             badgeFg: JnanaColors.saffron,
-            title: 'Ūrdhva-Tiryagbhyām (Any 2-Digit)',
-            subtitle: 'Vertical + crosswise polynomial convolution: (10a+b)(10c+d).',
+            title: JnanaStrings.t(lang, 'ऊर्ध्व-तिर्यग्भ्याम् गुणन (2-अंक)', 'Ūrdhva-Tiryagbhyām (Any 2-Digit)'),
+            subtitle: JnanaStrings.t(
+              lang,
+              'ऊर्ध्व व तिर्यक् बहुपद गुणन: (10a+b)(10c+d)।',
+              'Vertical + crosswise polynomial convolution: (10a+b)(10c+d).',
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -296,7 +380,7 @@ class _LabsViewState extends State<LabsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('First = $ua', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Text('A = $ua', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
                           Slider(
                             value: _urdA,
                             min: 11,
@@ -312,7 +396,7 @@ class _LabsViewState extends State<LabsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Second = $ub', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Text('B = $ub', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
                           Slider(
                             value: _urdB,
                             min: 11,
@@ -338,7 +422,7 @@ class _LabsViewState extends State<LabsView> {
                     '100s ($a1×$b1) = ${uLeft * 100}\n'
                     '10s  ($a1×$b0 + $a0×$b1) = $uCross × 10 = ${uCross * 10}\n'
                     '1s   ($a0×$b0) = $uRight\n'
-                    'Total: $ua × $ub = ${ua * ub}',
+                    '${JnanaStrings.t(lang, 'योग', 'Total')}: $ua × $ub = ${ua * ub}',
                     style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
@@ -349,11 +433,15 @@ class _LabsViewState extends State<LabsView> {
 
           // LAB 4: Nikhilam Fast Multiplier
           _LabCard(
-            badge: 'VEDIC MATH LAB',
+            badge: JnanaStrings.t(lang, 'वैदिक गणित प्रयोग', 'VEDIC MATH LAB'),
             badgeBg: JnanaColors.goldSoft,
             badgeFg: JnanaColors.gold,
-            title: 'Nikhilam Base-100 Multiplier',
-            subtitle: 'Multiply numbers near 100 in 2 seconds using deviations.',
+            title: JnanaStrings.t(lang, 'निखिलम् आधार-100 तीव्र गुणन', 'Nikhilam Base-100 Multiplier'),
+            subtitle: JnanaStrings.t(
+              lang,
+              '100 के निकट संख्याओं का 2 सेकंड में विचलन विधि से गुणन।',
+              'Multiply numbers near 100 in 2 seconds using deviations.',
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -404,7 +492,7 @@ class _LabsViewState extends State<LabsView> {
                   child: Text(
                     'Left: ($a ${db >= 0 ? '+' : '−'} ${db.abs()}) × 100 = ${left * 100}\n'
                     'Right: (${da >= 0 ? '+$da' : '$da'}) × (${db >= 0 ? '+$db' : '$db'}) = $right\n'
-                    'Result: $a × $b = ${a * b}',
+                    '${JnanaStrings.t(lang, 'उत्तर', 'Result')}: $a × $b = ${a * b}',
                     style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
@@ -415,11 +503,15 @@ class _LabsViewState extends State<LabsView> {
 
           // LAB 5: Pingala Binary Decoder
           _LabCard(
-            badge: 'COMPUTER SCIENCE LAB',
+            badge: JnanaStrings.t(lang, 'कंप्यूटर विज्ञान मूल', 'COMPUTER SCIENCE LAB'),
             badgeBg: JnanaColors.tealSoft,
             badgeFg: JnanaColors.teal,
-            title: 'Piṅgala Binary ↔ Chandas Meter',
-            subtitle: '2,200-year-old Laghu (0 · L) / Guru (1 · G) bit encoding.',
+            title: JnanaStrings.t(lang, 'पिंगल छन्दःशास्त्र द्विआधारी प्रणाली', 'Piṅgala Binary ↔ Chandas Meter'),
+            subtitle: JnanaStrings.t(
+              lang,
+              'लघु (0 · ल) और गुरु (1 · ग) का 2,200 वर्ष प्राचीन प्रस्तार संयोजन।',
+              '2,200-year-old Laghu (0 · L) / Guru (1 · G) bit encoding.',
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -451,11 +543,15 @@ class _LabsViewState extends State<LabsView> {
 
           // LAB 6: Sulba sqrt(2) Convergence
           _LabCard(
-            badge: 'GEOMETRY LAB · 800 BCE',
+            badge: JnanaStrings.t(lang, 'ज्यामिति प्रयोग · ~800 ई.पू.', 'GEOMETRY LAB · ~800 BCE'),
             badgeBg: JnanaColors.saffronSoft,
             badgeFg: JnanaColors.saffron,
-            title: 'Baudhāyana Śulba √2 Series',
-            subtitle: 'Watch unit-fraction error collapse to 0.00015%.',
+            title: JnanaStrings.t(lang, 'बौधायन शुल्बसूत्र √2 श्रेणी', 'Baudhāyana Śulba √2 Series'),
+            subtitle: JnanaStrings.t(
+              lang,
+              'चौथे पद पर त्रुटि घटकर मात्र 0.00015% रह जाती है।',
+              'Watch unit-fraction error collapse to 0.00015%.',
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -465,7 +561,7 @@ class _LabsViewState extends State<LabsView> {
                   children: [
                     for (var s = 1; s <= 4; s++)
                       ChoiceChip(
-                        label: Text('Step $s', style: const TextStyle(fontSize: 12)),
+                        label: Text('${JnanaStrings.t(lang, 'पद', 'Step')} $s', style: const TextStyle(fontSize: 12)),
                         selected: _sulbaStep == s,
                         selectedColor: JnanaColors.saffronSoft,
                         onSelected: (_) => setState(() => _sulbaStep = s),
@@ -494,7 +590,10 @@ class _LabsViewState extends State<LabsView> {
           ),
 
           const SizedBox(height: 28),
-          Text('${cheats.length} Actionable Cheat Codes', style: textTheme.headlineSmall),
+          Text(
+            '${cheats.length} ${JnanaStrings.t(lang, 'व्यावहारिक सूत्र व कुंजियाँ', 'Actionable Cheat Codes')}',
+            style: textTheme.headlineSmall?.copyWith(fontSize: 19),
+          ),
           const SizedBox(height: 12),
           for (final ch in cheats)
             Padding(
@@ -511,18 +610,30 @@ class _LabsViewState extends State<LabsView> {
                   children: [
                     Row(
                       children: [
-                        PillBadge(
-                          label: ch.domain.split('&').first.trim(),
-                          background: JnanaColors.traditionBg(ch.tradition),
-                          foreground: JnanaColors.traditionFg(ch.tradition),
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: PillBadge(
+                              label: ch.displayDomain(lang),
+                              background: JnanaColors.traditionBg(ch.tradition),
+                              foreground: JnanaColors.traditionFg(ch.tradition),
+                            ),
+                          ),
                         ),
-                        const Spacer(),
                         IconButton(
                           visualDensity: VisualDensity.compact,
                           onPressed: () {
-                            Clipboard.setData(ClipboardData(text: '${ch.title}\n${ch.verse}\n— ${ch.summary}'));
+                            Clipboard.setData(
+                              ClipboardData(
+                                text: '${ch.displayTitle(lang)}\n${ch.verse}\n— ${ch.displaySummary(lang)}',
+                              ),
+                            );
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(content: Text('Cheat code copied')),
+                              SnackBar(
+                                content: Text(
+                                  JnanaStrings.t(lang, 'सूत्र कॉपी हो गया', 'Cheat code copied'),
+                                ),
+                              ),
                             );
                           },
                           icon: const Icon(Icons.copy_rounded, size: 17, color: JnanaColors.textMuted),
@@ -530,9 +641,9 @@ class _LabsViewState extends State<LabsView> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    Text(ch.title, style: textTheme.titleLarge),
+                    Text(ch.displayTitle(lang), style: textTheme.titleLarge?.copyWith(fontSize: 17.5)),
                     const SizedBox(height: 6),
-                    RichProseText(ch.summary, style: textTheme.bodyMedium?.copyWith(fontSize: 13)),
+                    RichProseText(ch.cardSummary(lang), style: textTheme.bodyMedium?.copyWith(fontSize: 13)),
                     const SizedBox(height: 10),
                     Container(
                       width: double.infinity,
@@ -556,8 +667,11 @@ class _LabsViewState extends State<LabsView> {
                     Align(
                       alignment: Alignment.centerRight,
                       child: TextButton(
-                        onPressed: () => openFolioReader(context, widget.store, ch),
-                        child: const Text('Read full protocol →', style: TextStyle(color: JnanaColors.gold, fontSize: 12.5)),
+                        onPressed: () => openFolioReader(context, store, ch),
+                        child: Text(
+                          '${JnanaStrings.t(lang, 'पूर्ण विधि पढ़ें', 'Read full protocol')} →',
+                          style: const TextStyle(color: JnanaColors.gold, fontSize: 12.5),
+                        ),
                       ),
                     ),
                   ],
@@ -601,7 +715,7 @@ class _LabCard extends StatelessWidget {
         children: [
           PillBadge(label: badge, background: badgeBg, foreground: badgeFg),
           const SizedBox(height: 10),
-          Text(title, style: Theme.of(context).textTheme.titleLarge),
+          Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18)),
           const SizedBox(height: 3),
           Text(subtitle, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
           const SizedBox(height: 12),

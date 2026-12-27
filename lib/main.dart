@@ -2,6 +2,8 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'data/repositories/archive_repository.dart';
+import 'domain/models/knowledge_models.dart';
+import 'ui/core/l10n/jnana_strings.dart';
 import 'ui/core/theme/jnana_theme.dart';
 import 'ui/features/bridges/bridges_view.dart';
 import 'ui/features/cosmos/cosmos_view.dart';
@@ -51,7 +53,7 @@ class _JnanaAppState extends State<JnanaApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'JÑĀNA · Vedic & Modern Science',
+      title: 'JÑĀNA · ज्ञान · Vedic & Modern Science',
       debugShowCheckedModeBanner: false,
       theme: JnanaTheme.build(),
       builder: (context, child) {
@@ -91,48 +93,54 @@ class _CinematicSplash extends StatelessWidget {
           ),
           SafeArea(
             child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 96,
-                    height: 96,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: JnanaColors.gold.withValues(alpha: 0.28),
-                          blurRadius: 34,
-                          spreadRadius: 2,
-                        ),
-                      ],
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 96,
+                      height: 96,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                            color: JnanaColors.gold.withValues(alpha: 0.28),
+                            blurRadius: 34,
+                            spreadRadius: 2,
+                          ),
+                        ],
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.asset('assets/images/app_icon.jpg', fit: BoxFit.cover),
                     ),
-                    clipBehavior: Clip.antiAlias,
-                    child: Image.asset('assets/images/app_icon.jpg', fit: BoxFit.cover),
-                  ),
-                  const SizedBox(height: 22),
-                  const Text(
-                    'JÑĀNA  ·  ज्ञान',
-                    style: TextStyle(
-                      fontFamily: JnanaFonts.display,
-                      fontFamilyFallback: JnanaFonts.displayFallback,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 3.2,
-                      color: JnanaColors.textPrimary,
+                    const SizedBox(height: 22),
+                    const Text(
+                      'JÑĀNA  ·  ज्ञान',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: JnanaFonts.display,
+                        fontFamilyFallback: JnanaFonts.displayFallback,
+                        fontSize: 30,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 3.2,
+                        color: JnanaColors.textPrimary,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'VEDIC & MODERN SCIENCE ARCHIVE',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 2.2,
-                      color: JnanaColors.gold,
+                    const SizedBox(height: 8),
+                    const Text(
+                      'वैदिक एवं आधुनिक विज्ञान कोश · VEDIC & MODERN SCIENCE ARCHIVE',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontFamily: JnanaFonts.devanagari,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.4,
+                        color: JnanaColors.gold,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -192,6 +200,7 @@ class _MainShellState extends State<MainShell> {
     return ListenableBuilder(
       listenable: widget.store,
       builder: (context, _) {
+        final lang = widget.store.language;
         final pages = [
           CosmosView(
             store: widget.store,
@@ -232,13 +241,13 @@ class _MainShellState extends State<MainShell> {
               child: Center(
                 heightFactor: 1,
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
+                  constraints: const BoxConstraints(maxWidth: 540),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(26),
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
                       child: Container(
-                        height: 68,
+                        height: lang == AppLanguage.bilingual ? 72 : 68,
                         decoration: BoxDecoration(
                           color: JnanaColors.surfaceGlass,
                           borderRadius: BorderRadius.circular(26),
@@ -250,31 +259,36 @@ class _MainShellState extends State<MainShell> {
                           children: [
                             _NavPill(
                               icon: Icons.public_rounded,
-                              label: 'Cosmos',
+                              label: JnanaStrings.navCosmos(lang),
+                              subLabel: JnanaStrings.navSubLabel(lang, 0),
                               active: _tabIndex == 0,
                               onTap: () => _jumpToTab(0),
                             ),
                             _NavPill(
                               icon: Icons.menu_book_rounded,
-                              label: 'Library',
+                              label: JnanaStrings.navLibrary(lang),
+                              subLabel: JnanaStrings.navSubLabel(lang, 1),
                               active: _tabIndex == 1,
                               onTap: () => _jumpToTab(1),
                             ),
                             _NavPill(
                               icon: Icons.science_rounded,
-                              label: 'Labs',
+                              label: JnanaStrings.navLabs(lang),
+                              subLabel: JnanaStrings.navSubLabel(lang, 2),
                               active: _tabIndex == 2,
                               onTap: () => _jumpToTab(2),
                             ),
                             _NavPill(
                               icon: Icons.hub_rounded,
-                              label: 'Bridges',
+                              label: JnanaStrings.navBridges(lang),
+                              subLabel: JnanaStrings.navSubLabel(lang, 3),
                               active: _tabIndex == 3,
                               onTap: () => _jumpToTab(3),
                             ),
                             _NavPill(
                               icon: Icons.bookmark_rounded,
-                              label: 'Saved',
+                              label: JnanaStrings.navSanctuary(lang),
+                              subLabel: JnanaStrings.navSubLabel(lang, 4),
                               active: _tabIndex == 4,
                               onTap: () => _jumpToTab(4),
                             ),
@@ -297,12 +311,14 @@ class _NavPill extends StatelessWidget {
   const _NavPill({
     required this.icon,
     required this.label,
+    this.subLabel,
     required this.active,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final String? subLabel;
   final bool active;
   final VoidCallback onTap;
 
@@ -327,17 +343,30 @@ class _NavPill extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 20, color: fg),
+                Icon(icon, size: 19, color: fg),
                 const SizedBox(height: 2),
                 Text(
                   label,
                   maxLines: 1,
                   style: TextStyle(
+                    fontFamily: JnanaFonts.devanagari,
                     fontSize: 10.5,
                     fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                     color: fg,
+                    height: 1.1,
                   ),
                 ),
+                if (subLabel != null)
+                  Text(
+                    subLabel!,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 8.5,
+                      fontWeight: FontWeight.w500,
+                      color: fg.withValues(alpha: 0.78),
+                      height: 1.05,
+                    ),
+                  ),
               ],
             ),
           ),

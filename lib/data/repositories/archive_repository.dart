@@ -9,9 +9,11 @@ class ArchiveStore extends ChangeNotifier {
   static const _kReadKey = 'jnana_read_v3';
   static const _kCustomKey = 'jnana_custom_v3';
   static const _kParchmentKey = 'jnana_parchment_v3';
+  static const _kLangKey = 'jnana_lang_v4';
 
   bool isLoading = true;
   bool parchmentMode = false;
+  AppLanguage language = AppLanguage.bilingual;
   List<KnowledgeEntry> _baseEntries = [];
   List<KnowledgeEntry> _customEntries = [];
   List<ConceptBridge> bridges = [];
@@ -54,6 +56,7 @@ class ArchiveStore extends ChangeNotifier {
     try {
       _prefs = await SharedPreferences.getInstance();
       parchmentMode = _prefs?.getBool(_kParchmentKey) ?? false;
+      language = AppLanguage.fromStorage(_prefs?.getString(_kLangKey));
       final savedBm = _prefs?.getStringList(_kBookmarksKey);
       if (savedBm != null) bookmarks = savedBm.toSet();
       final savedRead = _prefs?.getStringList(_kReadKey);
@@ -82,6 +85,22 @@ class ArchiveStore extends ChangeNotifier {
 
   int countForDomain(String domain) =>
       allEntries.where((e) => e.domain == domain).length;
+
+  Future<void> setLanguage(AppLanguage lang) async {
+    if (language == lang) return;
+    language = lang;
+    notifyListeners();
+    await _prefs?.setString(_kLangKey, lang.name);
+  }
+
+  Future<void> cycleLanguage() async {
+    final next = switch (language) {
+      AppLanguage.bilingual => AppLanguage.hindi,
+      AppLanguage.hindi => AppLanguage.english,
+      AppLanguage.english => AppLanguage.bilingual,
+    };
+    await setLanguage(next);
+  }
 
   Future<void> toggleParchmentMode() async {
     parchmentMode = !parchmentMode;
@@ -115,12 +134,14 @@ class ArchiveStore extends ChangeNotifier {
 
   Future<KnowledgeEntry> addCustomEntry({
     required String title,
+    String titleHi = '',
     required String script,
     required String tradition,
     required String type,
     required String domain,
     required String author,
     required String era,
+    String sourceRef = '',
     required String summary,
     required String verse,
     required String modernLink,
@@ -128,6 +149,7 @@ class ArchiveStore extends ChangeNotifier {
     final entry = KnowledgeEntry(
       id: 'custom-${DateTime.now().millisecondsSinceEpoch}',
       title: title.trim(),
+      titleHi: titleHi.trim(),
       script: script.trim(),
       tradition: tradition,
       type: type,
@@ -135,6 +157,7 @@ class ArchiveStore extends ChangeNotifier {
       author: author.trim().isEmpty ? 'Personal Archive' : author.trim(),
       era: era.trim().isEmpty ? 'Custom' : era.trim(),
       yearSort: DateTime.now().year,
+      sourceRef: sourceRef.trim().isEmpty ? 'User Personal Entry' : sourceRef.trim(),
       rigor: 'Parallel',
       featured: false,
       summary: summary.trim(),
@@ -142,6 +165,7 @@ class ArchiveStore extends ChangeNotifier {
       classicalInsight: summary.trim(),
       modernLink: modernLink.trim(),
       rigorNote: 'Personal folio stored locally on your device.',
+      rigorNoteHi: 'यह व्यक्तिगत फ़ोलियो आपके डिवाइस पर स्थानीय रूप से सहेजा गया है।',
       isCustom: true,
     );
     _customEntries.insert(0, entry);
@@ -172,6 +196,7 @@ class ArchiveStore extends ChangeNotifier {
   String exportPersonalJson() {
     return const JsonEncoder.withIndent('  ').convert({
       'exportedAt': DateTime.now().toIso8601String(),
+      'language': language.name,
       'bookmarks': bookmarks.toList(),
       'completed': readIds.toList(),
       'customEntries': _customEntries.map((e) => e.toJson()).toList(),

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
+import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
 
@@ -30,8 +32,10 @@ class _BridgesViewState extends State<BridgesView> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final hPad = JnanaLayout.horizontalPadding(context);
-    final bridges = widget.store.bridges;
-    final allCases = widget.store.caseStudies;
+    final store = widget.store;
+    final lang = store.language;
+    final bridges = store.bridges;
+    final allCases = store.caseStudies;
     final cases = _rigorFilter == 'All'
         ? allCases
         : allCases.where((c) => c.rigor == _rigorFilter).toList();
@@ -42,16 +46,52 @@ class _BridgesViewState extends State<BridgesView> {
         controller: widget.scrollController,
         padding: EdgeInsets.fromLTRB(hPad, 14, hPad, JnanaLayout.bottomNavClearance(context)),
         children: [
-          Text(
-            _mode == 0 ? 'सेतु · SEMANTIC LEXICON' : 'प्रयोग · EMPIRICAL DOSSIERS',
-            style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.5),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _mode == 0
+                          ? JnanaStrings.bridgesOverline(lang)
+                          : JnanaStrings.t(lang, 'प्रकरण अध्ययन डोज़ियर', 'EMPIRICAL DOSSIERS'),
+                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.3),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      _mode == 0
+                          ? JnanaStrings.bridgesTitle(lang)
+                          : JnanaStrings.t(lang, 'प्रमाणित प्रकरण अध्ययन', 'Verified Case Studies'),
+                      style: textTheme.headlineMedium?.copyWith(fontSize: 22),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              LanguagePillBar(store: store, compact: true),
+            ],
           ),
-          Text(_mode == 0 ? 'Concept Bridges' : 'Case Studies', style: textTheme.headlineMedium),
           const SizedBox(height: 12),
           SegmentedButton<int>(
             segments: [
-              ButtonSegment(value: 0, label: Text('Bridges (${bridges.length})')),
-              ButtonSegment(value: 1, label: Text('Cases (${allCases.length})')),
+              ButtonSegment(
+                value: 0,
+                label: Text(
+                  '${JnanaStrings.t(lang, 'ज्ञान-सेतु', 'Bridges')} (${bridges.length})',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              ButtonSegment(
+                value: 1,
+                label: Text(
+                  '${JnanaStrings.t(lang, 'प्रकरण', 'Cases')} (${allCases.length})',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
             selected: {_mode},
             style: ButtonStyle(
@@ -68,15 +108,15 @@ class _BridgesViewState extends State<BridgesView> {
           ),
           const SizedBox(height: 18),
           if (_mode == 0 && bridges.isNotEmpty)
-            _buildBridgeExplorer(context, bridges)
+            _buildBridgeExplorer(context, bridges, lang)
           else
-            _buildCaseList(context, cases),
+            _buildCaseList(context, cases, lang),
         ],
       ),
     );
   }
 
-  Widget _buildBridgeExplorer(BuildContext context, List<ConceptBridge> bridges) {
+  Widget _buildBridgeExplorer(BuildContext context, List<ConceptBridge> bridges, AppLanguage lang) {
     final b = bridges[_selectedBridge.clamp(0, bridges.length - 1)];
     final rig = JnanaColors.rigorStyle(b.rigor);
     final textTheme = Theme.of(context).textTheme;
@@ -84,6 +124,11 @@ class _BridgesViewState extends State<BridgesView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          JnanaStrings.bridgesSubtitle(lang),
+          style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
+        ),
+        const SizedBox(height: 12),
         SizedBox(
           height: 46,
           child: ListView.separated(
@@ -94,7 +139,10 @@ class _BridgesViewState extends State<BridgesView> {
               final item = bridges[i];
               final sel = i == _selectedBridge;
               return ChoiceChip(
-                label: Text('${item.term} · ${item.sanskrit}', style: const TextStyle(fontSize: 12.5)),
+                label: Text(
+                  '${item.displayTerm(lang)} · ${item.sanskrit}',
+                  style: const TextStyle(fontSize: 12),
+                ),
                 selected: sel,
                 selectedColor: JnanaColors.goldSoft,
                 backgroundColor: JnanaColors.surface,
@@ -108,7 +156,7 @@ class _BridgesViewState extends State<BridgesView> {
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 260),
           child: Container(
-            key: ValueKey(b.id),
+            key: ValueKey('${b.id}-${lang.name}'),
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: JnanaColors.surface,
@@ -123,7 +171,11 @@ class _BridgesViewState extends State<BridgesView> {
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    PillBadge(label: rig.$3, background: rig.$1, foreground: rig.$2),
+                    PillBadge(
+                      label: JnanaStrings.rigorLabel(lang, b.rigor),
+                      background: rig.$1,
+                      foreground: rig.$2,
+                    ),
                     Text(
                       b.source.toUpperCase(),
                       style: const TextStyle(
@@ -136,29 +188,32 @@ class _BridgesViewState extends State<BridgesView> {
                   ],
                 ),
                 const SizedBox(height: 10),
-                Text('${b.term}  ${b.sanskrit}', style: textTheme.displaySmall?.copyWith(fontSize: 30)),
+                Text(
+                  '${b.displayTerm(lang)}  ${b.sanskrit}',
+                  style: textTheme.displaySmall?.copyWith(fontSize: 26),
+                ),
                 const SizedBox(height: 6),
                 Text(
-                  '${b.gloss}  ↔  ${b.modern}',
+                  '${b.displayGloss(lang)}  ↔  ${b.displayModern(lang)}',
                   style: textTheme.bodyMedium?.copyWith(color: JnanaColors.textPrimary),
                 ),
                 const SizedBox(height: 18),
                 _BridgeBlock(
-                  label: 'VEDIC MEANING',
+                  label: JnanaStrings.classicalSourceLabel(lang),
                   accent: JnanaColors.gold,
-                  text: b.vedicDesc,
+                  text: b.displayVedicDesc(lang),
                 ),
                 const SizedBox(height: 12),
                 _BridgeBlock(
-                  label: 'MODERN SCIENCE COUNTERPART',
+                  label: JnanaStrings.modernModelLabel(lang),
                   accent: JnanaColors.teal,
-                  text: b.modernDesc,
+                  text: b.displayModernDesc(lang),
                 ),
                 const SizedBox(height: 12),
                 _BridgeBlock(
-                  label: 'EPISTEMIC BOUNDARY',
+                  label: JnanaStrings.boundaryNoteLabel(lang),
                   accent: JnanaColors.saffron,
-                  text: b.limit,
+                  text: b.displayLimit(lang),
                 ),
               ],
             ),
@@ -168,7 +223,7 @@ class _BridgesViewState extends State<BridgesView> {
     );
   }
 
-  Widget _buildCaseList(BuildContext context, List<KnowledgeEntry> cases) {
+  Widget _buildCaseList(BuildContext context, List<KnowledgeEntry> cases, AppLanguage lang) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -177,10 +232,10 @@ class _BridgesViewState extends State<BridgesView> {
           runSpacing: 6,
           children: [
             for (final opt in [
-              ('All', 'All'),
-              ('Verified', 'Verified'),
-              ('Parallel', 'Parallel'),
-              ('Caution', 'Bridge'),
+              ('All', JnanaStrings.filterAll(lang)),
+              ('Verified', JnanaStrings.rigorLabel(lang, 'Verified')),
+              ('Parallel', JnanaStrings.rigorLabel(lang, 'Parallel')),
+              ('Caution', JnanaStrings.rigorLabel(lang, 'Caution')),
             ])
               ChoiceChip(
                 label: Text(opt.$2, style: const TextStyle(fontSize: 12)),
@@ -219,7 +274,7 @@ class _BridgesViewState extends State<BridgesView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(
-                        height: 124,
+                        height: 136,
                         width: double.infinity,
                         child: Stack(
                           fit: StackFit.expand,
@@ -244,16 +299,17 @@ class _BridgesViewState extends State<BridgesView> {
                               child: Row(
                                 children: [
                                   PillBadge(
-                                    label: JnanaColors.rigorStyle(c.rigor).$3,
+                                    label: JnanaStrings.rigorLabel(lang, c.rigor),
                                     background: JnanaColors.rigorStyle(c.rigor).$1,
                                     foreground: JnanaColors.rigorStyle(c.rigor).$2,
                                   ),
-                                  const Spacer(),
-                                  Flexible(
+                                  const SizedBox(width: 8),
+                                  Expanded(
                                     child: Text(
                                       c.era,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
+                                      textAlign: TextAlign.right,
                                       style: const TextStyle(
                                         fontFamily: JnanaFonts.mono,
                                         fontSize: 10.5,
@@ -269,10 +325,10 @@ class _BridgesViewState extends State<BridgesView> {
                               right: 14,
                               bottom: 10,
                               child: Text(
-                                c.title,
+                                c.displayTitle(lang),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: Theme.of(context).textTheme.titleLarge,
+                                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18),
                               ),
                             ),
                           ],
@@ -284,19 +340,23 @@ class _BridgesViewState extends State<BridgesView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             RichProseText(
-                              c.summary,
+                              c.cardSummary(lang),
                               maxLines: 3,
                               style: const TextStyle(fontSize: 13, height: 1.48, color: JnanaColors.textMuted),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              c.verse,
-                              style: const TextStyle(
-                                fontFamily: JnanaFonts.mono,
-                                fontSize: 11.5,
-                                color: JnanaColors.teal,
+                            if (c.sourceRef.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                c.sourceRef,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontFamily: JnanaFonts.mono,
+                                  fontSize: 11,
+                                  color: JnanaColors.teal,
+                                ),
                               ),
-                            ),
+                            ],
                           ],
                         ),
                       ),
