@@ -1,0 +1,143 @@
+import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../domain/models/knowledge_models.dart';
+
+class ArchiveStore extends ChangeNotifier {
+  static const _kBookmarksKey = 'jnana_bookmarks_v2';
+  static const _kReadKey = 'jnana_read_v2';
+  static const _kCustomKey = 'jnana_custom_v2';
+
+  bool isLoading = true;
+  List<KnowledgeEntry> _baseEntries = [];
+  List<KnowledgeEntry> _customEntries = [];
+  List<ConceptBridge> bridges = [];
+  List<GuidedPath> paths = [];
+  Set<String> bookmarks = {'rigveda-nasadiya', 'panini-ashtadhyayi', 'case-iron-pillar', 'noether-theorem'};
+  Set<String> readIds = {};
+
+  SharedPreferences? _prefs;
+
+  List<KnowledgeEntry> get allEntries => [..._customEntries, ..._baseEntries];
+  List<KnowledgeEntry> get customEntries => List.unmodifiable(_customEntries);
+  List<KnowledgeEntry> get featuredEntries =>
+      allEntries.where((e) => e.featured).toList();
+  List<KnowledgeEntry> get caseStudies =>
+      allEntries.where((e) => e.type == 'Case Study').toList();
+  List<KnowledgeEntry> get cheatCodes =>
+      allEntries.where((e) => e.type == 'Cheat Code').toList();
+  List<KnowledgeEntry> get bookmarkedEntries =>
+      allEntries.where((e) => bookmarks.contains(e.id)).toList();
+
+  double get coverageFraction =>
+      allEntries.isEmpty ? 0 : readIds.length / allEntries.length;
+
+  Future<void> init() async {
+    try {
+      final raw = await rootBundle.loadString('assets/data/jnana_corpus.json');
+      final bundle = ArchiveBundle.fromRawJson(raw);
+      _baseEntries = bundle.entries;
+      bridges = bundle.bridges;
+      paths = bundle.paths;
+    } catch (e) {
+      debugPrint('Failed loading corpus: $e');
+    }
+
+    try {
+      _prefs = await SharedPreferences.getInstance();
+      final savedBm = _prefs?.getStringList(_kBookmarksKey);
+      if (savedBm != null) bookmarks = savedBm.toSet();
+      final savedRead = _prefs?.getStringList(_kReadKey);
+      if (savedRead != null) readIds = savedRead.toSet();
+      final savedCustom = _prefs?.getString(_kCustomKey);
+      if (savedCustom != null && savedCustom.isNotEmpty) {
+        final decoded = jsonDecode(savedCustom) as List<dynamic>;
+        _customEntries = decoded
+            .map((e) => KnowledgeEntry.fromJson(e as Map<String, dynamic>, isCustom: true))
+            .toList();
+      }
+    } catch (e) {
+      debugPrint('Prefs load skipped: $e');
+    }
+
+    isLoading = false;
+    notifyListeners();
+  }
+
+  KnowledgeEntry? byId(String id) {
+    for (final e in allEntries) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
+  int countForDomain(String domain) =>
+      allEntries.where((e) => e.domain == domain).length;
+
+  Future<bool> toggleBookmark(String id) async {
+    final added = !bookmarks.contains(id);
+    if (added) {
+      bookmarks.add(id);
+    } else {
+      bookmarks.remove(id);
+    }
+    notifyListeners();
+    await _prefs?.setStringList(_kBookmarksKey, bookmarks.toList());
+    return added;
+  }
+
+  Future<bool> toggleRead(String id) async {
+    final done = !readIds.contains(id);
+    if (done) {
+      readIds.add(id);
+    } else {
+      readIds.remove(id);
+    }
+    notifyListeners();
+    await _prefs?.setStringList(_kReadKey, readIds.toList());
+    return done;
+  }
+
+  Future<KnowledgeEntry> addCustomEntry({
+    required String title,
+    required String script,
+    required String tradition,
+    required String type,
+    required String domain,
+    required String author,
+    required String era,
+    required String summary,
+    required String verse,
+    required String modernLink,
+  }) async {
+    final entry = KnowledgeEntry(
+      id: 'custom-${DateTime.now().millisecondsSinceEpoch}',
+      title: title.trim(),
+      script: script.trim(),
+      tradition: tradition,
+      type: type,
+      domain: domain,
+      author: author.trim().isEmpty ? 'Personal Archive' : author.trim(),
+      era: era.trim().isEmpty ? 'Custom' : era.trim(),
+      yearSort: DateTime.now().year,
+      rigor: 'Parallel',
+      featured: false,
+      summary: summary.trim(),
+      verse: verse.trim(),
+      classicalInsight: summary.trim(),
+      modernLink: modernLink.trim(),
+      rigorNote: 'Personal folio stored locally on your device.',
+      isCustom: true,
+    );
+    _customEntries.insert(0, entry);
+    bookmarks.add(entry.id);
+    notifyListeners();
+    await _prefs?.setString(
+      _kCustomKey,
+      jsonEncode(_customEntries.map((e) => e.toJson()).toList()),
+    );
+    await _prefs?.setStringList(_kBookmarksKey, bookmarks.toList());
+    return entry;
+  }
+}

@@ -1,0 +1,2242 @@
+{
+  "version": 2,
+  "entries": [
+    {
+      "id": "rigveda-nasadiya",
+      "title": "Rigveda — Nāsadīya Sūkta (10.129)",
+      "script": "नासदीय सूक्त · Hymn of Creation",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Cosmology & Physics",
+      "author": "Ṛṣi Parameṣṭhin Prajāpati",
+      "era": "c. 1500–1200 BCE",
+      "yearSort": -1350,
+      "rigor": "Caution",
+      "featured": true,
+      "summary": "The earliest known cosmological poem that contemplates a pre-spacetime state before existence and non-existence — concluding with breathtaking epistemic humility.",
+      "verse": "नासदासीन्नो सदासीत्तदानीं... को अद्धा वेद क इह प्र वोचत्",
+      "verseTrans": "“Then even non-existence was not, nor existence… Who really knows? Who shall here declare it?”",
+      "classicalInsight": "Rejects dogmatic creation myths in favor of open inquiry: heat/order (tapas), breath-without-air, and a fundamental question mark at the boundary of cosmic origin.",
+      "modernLink": "Echoes modern cosmology’s boundary problem at the Planck epoch (t < 10⁻⁴³ s), where classical General Relativity breaks down and physicists openly acknowledge ignorance prior to a quantum-gravity theory.",
+      "rigorNote": "A philosophical parallel in humility and inquiry — not a literal mathematical statement of the Big Bang.",
+      "takeaways": [
+        "Suspend premature certainty at boundary conditions.",
+        "Ask what framework precedes space and time.",
+        "Hold wonder and rigor simultaneously."
+      ],
+      "related": [
+        "schrodinger-life",
+        "godel-incompleteness",
+        "rovelli-helgoland",
+        "einstein-relativity"
+      ]
+    },
+    {
+      "id": "samaveda",
+      "title": "Sāmaveda",
+      "script": "सामवेद · Veda of Melody & Harmonics",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Acoustics & Architecture",
+      "author": "Vedic Chant Lineages (Kauthuma, Rāṇāyanīya, Jaiminīya)",
+      "era": "c. 1200–1000 BCE",
+      "yearSort": -1100,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Transforms Rigvedic hymns into structured melodic scales (sāman), laying the earliest South Asian foundation for pitch ratios, vocal resonance, and mnemonic oral fidelity.",
+      "verse": "सप्त स्वराः · क्रुष्ट, प्रथम, द्वितीय, तृतीय, चतुर्थ, मन्द्र, अतिस्वार्य",
+      "verseTrans": "The seven descending tones codified for resonant Vedic recitation.",
+      "classicalInsight": "Used precise tonal contours, micro-pauses, and rhythmic chanting to preserve exact phonemic sequences across millennia without writing.",
+      "modernLink": "Connects to acoustics (harmonic overtone series), musical psychoacoustics, and auditory-memory consolidation where prosodic structure dramatically reduces recall error.",
+      "rigorNote": "Historical foundation of Indian classical music theory; modern “healing frequency” marketing claims often go beyond clinical evidence.",
+      "takeaways": [
+        "Prosody and rhythm encode high-fidelity memory.",
+        "Vocal resonance modulates autonomic breathing cadence.",
+        "Early acoustic notation precedes modern solfège."
+      ],
+      "related": [
+        "natyashastra",
+        "case-breath-hrv",
+        "panini-ashtadhyayi"
+      ]
+    },
+    {
+      "id": "atharvaveda",
+      "title": "Atharvaveda",
+      "script": "अथर्ववेद · Knowledge of Daily Life & Healing",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Medicine & Biology",
+      "author": "Atharvan & Āṅgirasa Lineages",
+      "era": "c. 1200–900 BCE",
+      "yearSort": -1050,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Preserves early Indian ethnobotany, fever classifications, herbal preparations, wound care, and remarkably early ecological reverence (*Bhumi Sūkta*).",
+      "verse": "माता भूमिः पुत्रो अहं पृथिव्याः (12.1.12)",
+      "verseTrans": "“Earth is my mother; I am a child of the Earth.”",
+      "classicalInsight": "Recognizes seasonal disease patterns, medicinal plant taxonomy, hygiene rituals, and interdependence between human health and surrounding ecology.",
+      "modernLink": "Parallels contemporary One Health ecology, pharmacognosy (screening botanical compounds), and social-determinants models of preventive health.",
+      "rigorNote": "Contains both empirical herbal observations and ritual hymns; read historically as a precursor to systematic Āyurveda.",
+      "takeaways": [
+        "Ecological stability underpins public health.",
+        "Seasonality shapes disease risk and immunity.",
+        "Systematic observation gradually emerged alongside ritual."
+      ],
+      "related": [
+        "charaka-samhita",
+        "sushruta-samhita",
+        "darwin-origin"
+      ]
+    },
+    {
+      "id": "mandukya-upanishad",
+      "title": "Māṇḍūkya Upaniṣad",
+      "script": "माण्डूक्योपनिषद् · Four States of Awareness",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Consciousness & Mind",
+      "author": "Vedāntic Lineage (Gauḍapāda commentary c. 6th c. CE)",
+      "era": "c. 500–200 BCE",
+      "yearSort": -350,
+      "rigor": "Parallel",
+      "featured": true,
+      "summary": "In just twelve concise verses, maps human experience across waking (*jāgrat*), dreaming (*svapna*), deep dreamless sleep (*suṣupti*), and witness awareness (*turīya*).",
+      "verse": "जागरितस्थानो बहिःप्रज्ञः · स्वप्नस्थानोऽन्तःप्रज्ञः · सुषुप्तस्थान एकीभूतः",
+      "verseTrans": "Outward-directed waking, inward-directed dreaming, unified dreamless sleep — and the fourth ground observing all three.",
+      "classicalInsight": "Treats consciousness not as a single flat state, but as nested informational regimes distinguished by sensory coupling, mental simulation, and quiet integration.",
+      "modernLink": "Remarkably aligns with EEG/sleep-architecture staging (beta/gamma waking, REM dreaming, delta slow-wave sleep) and modern predictive-processing models of awareness.",
+      "rigorNote": "EEG stages map the first three states directly; *turīya* remains a first-person contemplative construct studied in neurophenomenology.",
+      "takeaways": [
+        "Track cognitive state (waking/REM/deep/still) like a system mode.",
+        "Mental simulation (dreaming) runs decoupled from sensory input.",
+        "Metacognition observes the state rather than fusing with it."
+      ],
+      "related": [
+        "walker-sleep",
+        "case-dmn-meditation",
+        "yoga-sutras",
+        "brihadaranyaka"
+      ]
+    },
+    {
+      "id": "chandogya-upanishad",
+      "title": "Chāndogya Upaniṣad",
+      "script": "छान्दोग्योपनिषद् · Scale & Non-Dual Unity",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Consciousness & Mind",
+      "author": "Uddālaka Āruṇi & Śvetaketu Dialogue",
+      "era": "c. 800–600 BCE",
+      "yearSort": -700,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "Explores emergence using thought experiments — dissolving salt in water and splitting a banyan seed to ask how the invisible sustains the visible.",
+      "verse": "तत् त्वम् असि · स य एषोऽणिमैतदात्म्यमिदं सर्वम्",
+      "verseTrans": "“That subtlety which you cannot see is the essence of all — you are That.”",
+      "classicalInsight": "Uses empirical-style kitchen analogies (salt diffusion, clay-to-pot transformations) to teach conservation of underlying substrate across changing forms.",
+      "modernLink": "Resonates with systems biology, field theory (particles as excitations of continuous underlying fields), and David Bohm’s wholeness framework.",
+      "rigorNote": "Powerful pedagogical analogy for conservation and emergence; not a direct empirical derivation of quantum field equations.",
+      "takeaways": [
+        "Distinguish underlying substrate from temporary form.",
+        "Invisible structural rules often produce visible complexity.",
+        "Use concrete experiments to explain abstract invariants."
+      ],
+      "related": [
+        "bohm-implicate",
+        "schrodinger-life",
+        "meadows-systems"
+      ]
+    },
+    {
+      "id": "isha-upanishad",
+      "title": "Īśa Upaniṣad",
+      "script": "ईशोपनिषद् · Equilibrium & Systems Ethics",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Systems & Strategy",
+      "author": "Śukla Yajurveda Lineage",
+      "era": "c. 600–400 BCE",
+      "yearSort": -500,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "An 18-verse masterclass on dynamic balance, conservation (*pūrṇam*), and sustainable participation (*tena tyaktena bhuñjīthāḥ*) without hoarding.",
+      "verse": "तेन त्यक्तेन भुञ्जीथा मा गृधः कस्यस्विद्धनम्",
+      "verseTrans": "“Enjoy through renunciation; do not covet what belongs to the shared whole.”",
+      "classicalInsight": "Refuses false binaries between action and knowledge, or finite and infinite — holding paradox together in a single operating ethic.",
+      "modernLink": "Parallels ecological steady-state economics, commons stewardship (Elinor Ostrom), and zero-sum vs. positive-sum equilibrium thinking.",
+      "rigorNote": "Philosophical and ethical blueprint rather than a quantitative economic model.",
+      "takeaways": [
+        "Optimize for regenerative flow, not hoarding.",
+        "Combine execution (karma) with reflection (vidyā).",
+        "Whole-system stability beats local over-extraction."
+      ],
+      "related": [
+        "meadows-systems",
+        "bhagavad-gita",
+        "arthashastra"
+      ]
+    },
+    {
+      "id": "brihadaranyaka",
+      "title": "Bṛhadāraṇyaka Upaniṣad",
+      "script": "बृहदारण्यकोपनिषद् · Method of Negation",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Linguistics & Logic",
+      "author": "Yājñavalkya, Gārgī & Maitreyī Dialogues",
+      "era": "c. 700–500 BCE",
+      "yearSort": -600,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Features razor-sharp public debates (notably Gārgī questioning the limits of recursive regress) and the apophatic stripping protocol *Neti Neti*.",
+      "verse": "नेति नेति (Not this, not this) — अथात आदेशो नेति नेति",
+      "verseTrans": "Eliminate every incomplete model until only the irreducible remains.",
+      "classicalInsight": "Gārgī pushes cosmology into an infinite-regress test: if space rests on X, what does X rest on? Yājñavalkya stops the regress at the foundational axiomatic ground.",
+      "modernLink": "Directly parallels Karl Popper’s falsification (ruling out what a claim is *not*), Occam’s Razor, and the Münchhausen trilemma in epistemology.",
+      "rigorNote": "Remarkably modern dialectical method; the metaphysical conclusion differs from empirical naturalism.",
+      "takeaways": [
+        "Falsify weak assumptions before building new theory.",
+        "Audit infinite-regress explanations early.",
+        "Dialogue sharpens precision across disagreement."
+      ],
+      "related": [
+        "cheat-neti-occam",
+        "nyaya-sutras",
+        "godel-incompleteness"
+      ]
+    },
+    {
+      "id": "yoga-sutras",
+      "title": "Yoga Sūtras of Patañjali",
+      "script": "योगसूत्र · Manual of Attention Engineering",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Consciousness & Mind",
+      "author": "Patañjali",
+      "era": "c. 200 BCE – 400 CE",
+      "yearSort": 100,
+      "rigor": "Parallel",
+      "featured": true,
+      "summary": "196 ultra-compressed aphorisms analyzing distraction, cognitive loops (*vṛtti*), memory imprints (*saṃskāra*), and an 8-stage attentional training pipeline.",
+      "verse": "योगश्चित्तवृत्तिनिरोधः (1.2) · अभ्यासवैराग्याभ्यां तन्निरोधः (1.12)",
+      "verseTrans": "“Yoga is the calming of the mind’s oscillatory loops — achieved through sustained practice and non-reactivity.”",
+      "classicalInsight": "Classifies five cognitive operations (valid perception, misperception, verbal fabrication, sleep, memory) and offers systematic protocols to reduce involuntary rumination.",
+      "modernLink": "Maps closely onto modern cognitive neuroscience: attentional control networks, executive inhibition, extinction learning, and reducing Default Mode Network chatter.",
+      "rigorNote": "The attentional training steps are well-supported by clinical psychology; late-chapter *siddhi* verses are traditional/contemplative, not lab-verified.",
+      "takeaways": [
+        "Separate raw perception from narrative fabrication.",
+        "Consistency (abhyāsa) + detachment (vairāgya) rewires habits.",
+        "Name mental loops early before they hijack action."
+      ],
+      "related": [
+        "case-dmn-meditation",
+        "mandukya-upanishad",
+        "shannon-info"
+      ]
+    },
+    {
+      "id": "samkhya-karika",
+      "title": "Sāṃkhya Kārikā",
+      "script": "सांख्यकारिका · Emergent Dual-Domain Ontology",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Cosmology & Physics",
+      "author": "Īśvarakṛṣṇa (after Kapila)",
+      "era": "c. 350–450 CE",
+      "yearSort": 400,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "A non-theistic, rigorously enumerative model proposing 25 structural principles (*tattvas*) unfolding from dynamic potential (*Prakṛti*) driven by three interacting modes (*guṇas*).",
+      "verse": "सत्त्वं लघु प्रकाशकमिष्टम् उपष्टम्भकं चलं च रजः · गुरु वरणकमेव तमः",
+      "verseTrans": "Three interacting modes: clarity/order (*sattva*), kinetic activation (*rajas*), and inertia/damping (*tamas*).",
+      "classicalInsight": "Introduces *satkāryavāda* — the doctrine that every effect pre-exists latently in its material cause, transformed rather than created from nothing.",
+      "modernLink": "Strongly parallels conservation laws (energy/matter transformation), thermodynamic equilibrium/entropy dynamics, and state-space descriptions of complex systems.",
+      "rigorNote": "A philosophical taxonomy of emergence, not an experimentally calibrated physics theory.",
+      "takeaways": [
+        "Model systems via activation, damping, and coherence.",
+        "Effects transform conserved substrates rather than appearing magically.",
+        "Separate observer from observed mechanism."
+      ],
+      "related": [
+        "meadows-systems",
+        "vaisheshika-sutras",
+        "einstein-relativity"
+      ]
+    },
+    {
+      "id": "vaisheshika-sutras",
+      "title": "Vaiśeṣika Sūtras",
+      "script": "वैशेषिकसूत्र · Early Naturalism & Atomism",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Cosmology & Physics",
+      "author": "Kaṇāda (Ulūka)",
+      "era": "c. 2nd c. BCE – 2nd c. CE",
+      "yearSort": -50,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Classifies all physical reality into six categories (substance, quality, motion, universality, particularity, inherence) and reasons toward indivisible *aṇu* units.",
+      "verse": "सदकारणवन्नित्यम् · वेगः निमित्तविशेषात् कर्मणो जायते",
+      "verseTrans": "Fundamental constituents persist without destruction; motion arises from specific impulses and decays under friction.",
+      "classicalInsight": "Articulates early concepts of momentum (*vega*), gravity as downward tendency (*gurutva*), chemical change by heat (*pīlupāka*), and finite discrete particles.",
+      "modernLink": "Historical parallel to Democritean atomism and early classical mechanics categorizing state, force, and discrete matter.",
+      "rigorNote": "Philosophical proto-physics arrived at through logical reasoning rather than particle instrumentation.",
+      "takeaways": [
+        "Factor complex phenomena into minimal orthogonal categories.",
+        "Track state, attribute, and motion separately.",
+        "Reasoning toward discrete limits builds strong mental models."
+      ],
+      "related": [
+        "heisenberg-philosophy",
+        "samkhya-karika",
+        "nyaya-sutras"
+      ]
+    },
+    {
+      "id": "nyaya-sutras",
+      "title": "Nyāya Sūtras",
+      "script": "न्यायसूत्र · Formal Logic & Epistemology",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Linguistics & Logic",
+      "author": "Akṣapāda Gautama",
+      "era": "c. 2nd c. BCE – 2nd c. CE",
+      "yearSort": 0,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "India’s rigorous treatise on how we know what we know (*pramāṇa*): direct perception, inference, analogy, and reliable testimony — plus 16 logical fallacies to avoid.",
+      "verse": "प्रत्यक्षानुमानोपमानशब्दाः प्रमाणानि · प्रतिज्ञा-हेतु-उदाहरण-उपनय-निगमनम्",
+      "verseTrans": "Four valid epistemic sources and the five-step verifiable proof structure.",
+      "classicalInsight": "Demands an empirical example (*udāharaṇa*) alongside deductive rule so arguments remain anchored in reality rather than spinning in pure abstraction.",
+      "modernLink": "Bridges Aristotelian syllogism, Popperian empirical verification, legal evidence rules, and structured root-cause engineering proofs.",
+      "rigorNote": "Well-documented historical system of formal Indian logic with direct lineage through Navya-Nyāya (13th c.).",
+      "takeaways": [
+        "State your hypothesis, causal link, and concrete counterexample check.",
+        "Reject circular or unfalsifiable appeals to authority.",
+        "Audit cognitive fallacies (*hetvābhāsa*) before concluding."
+      ],
+      "related": [
+        "cheat-nyaya-proof",
+        "turing-computable",
+        "brihadaranyaka"
+      ]
+    },
+    {
+      "id": "bhagavad-gita",
+      "title": "Bhagavad Gītā",
+      "script": "श्रीमद्भगवद्गीता · Decision Theory & Agency",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Systems & Strategy",
+      "author": "Mahābhārata Tradition (Vyāsa)",
+      "era": "c. 400 BCE – 200 CE",
+      "yearSort": -100,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "A 700-verse strategic dialogue on acting decisively under ambiguity, separating execution quality from noisy external outcomes, and maintaining cognitive equilibrium.",
+      "verse": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन (2.47)",
+      "verseTrans": "“Your domain of control is the action itself, never the guaranteed outcome.”",
+      "classicalInsight": "Diagnoses decision paralysis (Arjuna’s anxiety spiral) and rebuilds executive clarity through duty, probabilistic detachment, and self-mastery.",
+      "modernLink": "Aligns cleanly with modern decision theory (separating decision quality from outcome variance — “resulting” bias) and ACT/Stoic cognitive reframing.",
+      "rigorNote": "Ethical and psychological framework; empirical utility shows up in stress regulation and anti-paralysis execution.",
+      "takeaways": [
+        "Grade decisions by process quality, not luck.",
+        "Break overwhelm into one executable duty now.",
+        "Treat setbacks as signal updates, not identity threats."
+      ],
+      "related": [
+        "cheat-gita-bayesian",
+        "isha-upanishad",
+        "yoga-sutras"
+      ]
+    },
+    {
+      "id": "sulba-sutras",
+      "title": "Śulba Sūtras",
+      "script": "शुल्बसूत्र · Sacred Rope Geometry",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Mathematics & Computation",
+      "author": "Baudhāyana, Āpastamba & Kātyāyana",
+      "era": "c. 800–500 BCE",
+      "yearSort": -650,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Manuals of ritual altar geometry containing the earliest surviving Indian statement of the Pythagorean theorem and a stunning approximation of √2 to five decimal places.",
+      "verse": "दीर्घचतुरस्रस्याक्ष्णया रज्जुः पार्श्वमानी तिर्यङ्मानी च यत्पृथग्भूते कुरुतस्तदुभयं करोति",
+      "verseTrans": "“The diagonal rope of a rectangle produces the combined area of its length and breadth.”",
+      "classicalInsight": "Engineered exact area-preserving transformations (converting squares into circles, triangles, and trapezoids) using simple pegged cords.",
+      "modernLink": "Direct geometric ancestor of Euclidean transformations, vector norms, and CAD area-invariant morphing; √2 = 1 + 1/3 + 1/(3·4) − 1/(3·4·34) ≈ 1.4142156.",
+      "rigorNote": "Fully verified primary mathematical texts dated before Euclid’s *Elements*.",
+      "takeaways": [
+        "Constraints (rope + pegs) drive elegant constructive proofs.",
+        "Area conservation underpins visual geometry and integration.",
+        "Iterative rational series anticipate modern numerical methods."
+      ],
+      "related": [
+        "aryabhatiya",
+        "brahmasphuta",
+        "kerala-school"
+      ]
+    },
+    {
+      "id": "panini-ashtadhyayi",
+      "title": "Aṣṭādhyāyī of Pāṇini",
+      "script": "अष्टाध्यायी · The First Formal Grammar",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Linguistics & Logic",
+      "author": "Pāṇini",
+      "era": "c. 5th–4th c. BCE",
+      "yearSort": -400,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "A breathtaking 3,959-rule algorithmic engine generating all valid Sanskrit morphology using meta-rules, recursion, zero-elements (*lopa*), and inheritance markers.",
+      "verse": "अ इ उ ण् · ऋ ऌ क् · ए ओ ङ् · ऐ औ च् (Śiva Sūtras)",
+      "verseTrans": "Compact phonological bitmask indexing enabling O(1) natural-class selectors.",
+      "classicalInsight": "Invents algebraic variable symbols (*anubandha*), context-sensitive rewrite rules, and ordered precedence to compress an entire natural language into a portable code.",
+      "modernLink": "Directly admired by computer scientists as a structural precursor to Backus–Naur Form (BNF), Noam Chomsky’s generative grammars, and compiler AST rewrite passes.",
+      "rigorNote": "Unanimously recognized in history of linguistics and computer science as a landmark formal system.",
+      "takeaways": [
+        "Compress complexity with compositional meta-rules.",
+        "Context-sensitive ordering resolves rule collisions cleanly.",
+        "Representation determines algorithm elegance."
+      ],
+      "related": [
+        "case-panini-python",
+        "backus-naur",
+        "shannon-info",
+        "turing-computable"
+      ]
+    },
+    {
+      "id": "pingala-chandas",
+      "title": "Chandaḥśāstra of Piṅgala",
+      "script": "छन्दःशास्त्र · Binary Prosody & Combinatorics",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Mathematics & Computation",
+      "author": "Ācārya Piṅgala",
+      "era": "c. 3rd–2nd c. BCE",
+      "yearSort": -250,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Analyzes poetic meters as sequences of short (*laghu*) and long (*guru*) beats — encoding binary place-value lookup, fast exponentiation, and Pascal’s triangle (*Meru Prastāra*).",
+      "verse": "लघु (0) · गुरु (1) · मेरुप्रस्तार",
+      "verseTrans": "Every poetic rhythm maps bijectively to a binary integer and a binomial row.",
+      "classicalInsight": "Solved practical enumeration problems for poets: how many 8-syllable meters exist (2⁸ = 256), and which exact pattern sits at index *k*?",
+      "modernLink": "Exact structural identity with binary representation, binary-square exponentiation (`O(log n)`), binomial coefficients, and Fibonacci sequences (*mātrāmeru*).",
+      "rigorNote": "Verified historical mathematics — predating Leibniz’s binary treatise and Pascal’s triangle by centuries.",
+      "takeaways": [
+        "Every rhythmic or toggle sequence is an integer in binary.",
+        "Divide-and-conquer doubling powers fast computing.",
+        "Artistic constraints often birth core combinatorics."
+      ],
+      "related": [
+        "case-meru-pascal",
+        "cheat-pingala-lab",
+        "turing-computable"
+      ]
+    },
+    {
+      "id": "aryabhatiya",
+      "title": "Āryabhaṭīya",
+      "script": "आर्यभटीय · Astronomy & Sine Tables",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Mathematics & Computation",
+      "author": "Āryabhaṭa I (Kusumapura / Pāṭaliputra)",
+      "era": "499 CE",
+      "yearSort": 499,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "121 tight verses computing Earth’s axial rotation, explaining solar/lunar eclipses by shadows rather than myth, approximating π ≈ 3.1416, and publishing half-chord sine (*jyā*) tables.",
+      "verse": "अनुलोमगतिर्नौस्थः पश्यत्यचलं विलोमगं यद्वत् (Golapāda 9)",
+      "verseTrans": "“Just as a man in a moving boat sees fixed trees drifting backward, so the stars appear to drift west from a rotating Earth.”",
+      "classicalInsight": "Uses the boat-relativity analogy to dismantle geocentric intuition and gives a concise alphabetical numeral code to embed numeric tables in poetry.",
+      "modernLink": "Direct precursor to Galilean relative frames of reference, trigonometric lookup tables, and modular Diophantine (*kuṭṭaka*) solvers.",
+      "rigorNote": "Verified landmark text of classical astronomy and mathematics.",
+      "takeaways": [
+        "Always check whether motion belongs to the observer’s frame.",
+        "Replace mythic explanations with geometric shadow models.",
+        "Encoding data densely aids memorization and error checks."
+      ],
+      "related": [
+        "einstein-relativity",
+        "brahmasphuta",
+        "kerala-school"
+      ]
+    },
+    {
+      "id": "brahmasphuta",
+      "title": "Brāhmasphuṭasiddhānta",
+      "script": "ब्रह्मस्फुटसिद्धान्त · Zero & Negative Algebra",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Mathematics & Computation",
+      "author": "Brahmagupta (Bhillamāla)",
+      "era": "628 CE",
+      "yearSort": 628,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "The first known treatise to treat zero (*śūnya*) as a full arithmetic number alongside explicit rules for negative numbers (“debts”) and positive numbers (“fortunes”).",
+      "verse": "धनयोर्धनम् ऋणमृणयोर्धनर्णयोरन्तरम् · शून्यम्",
+      "verseTrans": "Positive × positive = positive; negative × negative = positive; subtracting a number from itself yields zero.",
+      "classicalInsight": "Turns absence from a blank placeholder into an operable mathematical citizen with algebraic symmetry, plus general solutions to quadratic equations.",
+      "modernLink": "Foundation of positional decimal arithmetic, banking ledgers, coordinate axes, and binary 0/1 logic gates powering modern computing.",
+      "rigorNote": "Documented historical origin transmitted via Arabic translations (al-Khwārizmī) into global mathematics.",
+      "takeaways": [
+        "Naming “nothing” as a valid symbol unlocks modern algebra.",
+        "Symmetric rules simplify complex edge cases.",
+        "Open transmission multiplies discovery across cultures."
+      ],
+      "related": [
+        "case-zero-silicon",
+        "aryabhatiya",
+        "sulba-sutras"
+      ]
+    },
+    {
+      "id": "kerala-school",
+      "title": "Yuktibhāṣā & Kerala Infinite Series",
+      "script": "युक्तिभाषा · Pre-Calculus Analysis",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Mathematics & Computation",
+      "author": "Mādhava of Saṅgamagrāma & Jyeṣṭhadeva",
+      "era": "c. 1380–1550 CE",
+      "yearSort": 1450,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Derived the infinite power series for π/4, sine, cosine, and arctangent — complete with correction terms for faster convergence — more than two centuries before Newton and Leibniz.",
+      "verse": "π/4 = 1 − 1/3 + 1/5 − 1/7 + … (Mādhava–Gregory–Leibniz)",
+      "verseTrans": "Infinite alternating summation derived geometrically with explicit remainder bounds.",
+      "classicalInsight": "Embraced limit processes (*saṅkalita* — repeated summation) and documented full step-by-step proofs in Malayalam prose inside *Yuktibhāṣā*.",
+      "modernLink": "Equivalent to Taylor/Maclaurin series expansions and modern numerical-analysis error-correction accelerators.",
+      "rigorNote": "Fully verified in peer-reviewed history of mathematics; transmission to Europe remains debated as possible vs. independent rediscovery.",
+      "takeaways": [
+        "Exact answers can be built from converging infinite approximations.",
+        "Tail-correction terms dramatically cut computational cost.",
+        "Proving *why* a formula works matters as much as the formula."
+      ],
+      "related": [
+        "brahmasphuta",
+        "sulba-sutras",
+        "godel-incompleteness"
+      ]
+    },
+    {
+      "id": "charaka-samhita",
+      "title": "Caraka Saṃhitā",
+      "script": "चरक संहिता · Systems Medicine & Phenotyping",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Medicine & Biology",
+      "author": "Caraka (redacting Agniveśa)",
+      "era": "c. 1st–2nd c. CE",
+      "yearSort": 150,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Foundational encyclopedia of internal medicine prioritizing prevention, personalized constitution (*prakṛti*), digestive-metabolic health (*agni*), and empirical physician ethics.",
+      "verse": "स्वस्थस्य स्वास्थ्यरक्षणम् आतुरस्य विकारप्रशमनं च",
+      "verseTrans": "“First protect the health of the healthy; second alleviate the suffering of the ill.”",
+      "classicalInsight": "Frames illness as systemic imbalance across environment, circadian routine, nutrition, and mind rather than isolated single-organ glitches.",
+      "modernLink": "Resonates with preventive lifestyle medicine, personalized nutrition/gut-microbiome studies, and systems-biology phenotyping (*Ayurgenomics* exploratory research).",
+      "rigorNote": "Philosophical prevention principles hold up well; specific classical formulations require modern randomized controlled trials and safety screening.",
+      "takeaways": [
+        "Invest first in baseline resilience before crisis triage.",
+        "Track food, sleep, stress, and season as one coupled system.",
+        "Individual response variance makes one-size-fits-all brittle."
+      ],
+      "related": [
+        "case-circadian",
+        "sushruta-samhita",
+        "walker-sleep"
+      ]
+    },
+    {
+      "id": "sushruta-samhita",
+      "title": "Suśruta Saṃhitā",
+      "script": "सुश्रुत संहिता · Classical Surgery & Pedagogy",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Medicine & Biology",
+      "author": "Suśruta (Vārāṇasī School)",
+      "era": "c. 6th c. BCE – 4th c. CE",
+      "yearSort": -200,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Catalogs over 120 surgical instruments, 300 procedures, simulation training on gourds/lotus stalks, and the famous forehead-flap reconstructive rhinoplasty.",
+      "verse": "शस्त्र-क्षार-अग्नि-कर्माणि · नासासंधानम्",
+      "verseTrans": "Deliberate surgical simulation before ever touching a living patient.",
+      "classicalInsight": "Pioneered anatomical dissection ethics, wound cleanliness, suture materials, and vascular-flap reconstruction to restore damaged noses and ears.",
+      "modernLink": "The “Indian flap” rhinoplasty traveled into 18th-century British journals (Gentleman’s Magazine, 1794) and directly shaped modern plastic & reconstructive surgery.",
+      "rigorNote": "Strongly documented historical surgical lineage — simulation training remains standard in modern surgery.",
+      "takeaways": [
+        "Master precision on safe simulators before live stakes.",
+        "Blood-supply preservation enables tissue reconstruction.",
+        "Rigorous tool taxonomy reduces operative error."
+      ],
+      "related": [
+        "charaka-samhita",
+        "atharvaveda"
+      ]
+    },
+    {
+      "id": "natyashastra",
+      "title": "Nāṭyaśāstra",
+      "script": "नाट्यशास्त्र · Affective Science & Acoustics",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Acoustics & Architecture",
+      "author": "Bharata Muni",
+      "era": "c. 200 BCE – 200 CE",
+      "yearSort": 50,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "An encyclopedic theory of performance uniting auditorium acoustics, geometric stage sightlines, gesture semantics, and an 8-emotion taxonomy (*rasa*).",
+      "verse": "विभावानुभावव्यभिचारिसंयोगाद्रसनिष्पत्तिः",
+      "verseTrans": "Aesthetic emotion (*rasa*) emerges from the integration of context, embodied cue, and transient state.",
+      "classicalInsight": "Maps facial micro-expressions, vocal timbre, rhythm, and spatial lighting into a predictable architecture of human empathy and shared focus.",
+      "modernLink": "Parallels Paul Ekman’s emotion-expression research, embodied cognition, architectural acoustics, and modern UX/storytelling immersion design.",
+      "rigorNote": "Strong structural parallel to affective psychology and acoustic design.",
+      "takeaways": [
+        "Emotion is engineered through context + subtle physical cues.",
+        "Room geometry dictates intelligibility as much as speech volume.",
+        "Treat narrative as structured state transition."
+      ],
+      "related": [
+        "samaveda",
+        "stepwells-case"
+      ]
+    },
+    {
+      "id": "arthashastra",
+      "title": "Arthaśāstra",
+      "script": "अर्थशास्त्र · Strategy, Economics & Networks",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Systems & Strategy",
+      "author": "Kauṭilya (Cāṇakya)",
+      "era": "c. 4th c. BCE – 2nd c. CE",
+      "yearSort": -300,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Pragmatic statecraft treatise integrating taxation incentives, supply-chain logistics, auditing against corruption, waterworks, and strategic equilibrium (*maṇḍala* theory).",
+      "verse": "प्रजासुखे सुखं राज्ञः प्रजानां च हिते हितम् (1.19.34)",
+      "verseTrans": "“In the well-being of the citizens lies the stability of the state.”",
+      "classicalInsight": "Recognizes asymmetric information, principal-agent drift, incentive design, and multi-actor coalition dynamics long before modern game theory.",
+      "modernLink": "Parallels game theory, mechanism design, institutional economics, and systems auditing.",
+      "rigorNote": "Verified historical political-economy treatise reflecting realpolitik alongside public-infrastructure ethics.",
+      "takeaways": [
+        "Audit incentives before blaming human character.",
+        "Information asymmetry shapes every strategic system.",
+        "Diversify supply chains and buffer shocks proactively."
+      ],
+      "related": [
+        "meadows-systems",
+        "bhagavad-gita",
+        "isha-upanishad"
+      ]
+    },
+    {
+      "id": "einstein-relativity",
+      "title": "Relativity: Special & General Theory",
+      "script": "E = mc² · Gμν = 8πG Tμν",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Cosmology & Physics",
+      "author": "Albert Einstein",
+      "era": "1916 CE",
+      "yearSort": 1916,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Unifies space and time into a dynamic four-dimensional fabric curved by mass-energy, overturning absolute Newtonian time and predicting black holes and gravitational waves.",
+      "verse": "Gμν + Λgμν = (8πG / c⁴) Tμν",
+      "verseTrans": "Matter tells spacetime how to curve; spacetime tells matter how to move.",
+      "classicalInsight": "Connects conceptually to Āryabhaṭa’s boat-frame relativity and ancient Purāṇic intuitions of observer-dependent time dilation (e.g. Kakudmi story as literary motif).",
+      "modernLink": "Experimentally confirmed to extreme precision via GPS clock corrections, Mercury’s perihelion, gravitational lensing, and LIGO wave detections.",
+      "rigorNote": "100% empirically verified modern physics; ancient time-dilation stories are poetic intuition, not relativistic equations.",
+      "takeaways": [
+        "Frame of reference changes measured time and order.",
+        "Invariants (speed of light c) anchor relative observations.",
+        "Mass and energy are convertible currencies of one substrate."
+      ],
+      "related": [
+        "aryabhatiya",
+        "rigveda-nasadiya",
+        "rovelli-helgoland"
+      ]
+    },
+    {
+      "id": "schrodinger-life",
+      "title": "What Is Life? & My View of the World",
+      "script": "Negative Entropy & Quantum Unity",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Cosmology & Physics",
+      "author": "Erwin Schrödinger",
+      "era": "1944 / 1961 CE",
+      "yearSort": 1944,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Predicted the molecular “aperiodic crystal” (DNA) that inspired Watson & Crick — while his philosophical essays openly engaged Advaita Vedānta’s unity of awareness.",
+      "verse": "“Consciousness is never experienced in the plural, only in the singular.”",
+      "classicalInsight": "Schrödinger explicitly cited the Upaniṣads (*tat tvam asi*) to frame the puzzle of why subjective awareness feels singular across many biological minds.",
+      "modernLink": "Introduced *negative entropy* (free-energy intake sustaining living order) into biophysics while carefully distinguishing his physics from his Vedāntic philosophy.",
+      "rigorNote": "Crucial honesty: Schrödinger drew personal philosophical inspiration from Vedānta, while keeping his wave equation strictly mathematical.",
+      "takeaways": [
+        "Living systems survive by importing order (low entropy).",
+        "Information molecules (DNA) stabilize biological memory.",
+        "Great scientists hold poetic wonder without blurring proofs."
+      ],
+      "related": [
+        "case-quantum-pioneers",
+        "chandogya-upanishad",
+        "heisenberg-philosophy",
+        "bohm-implicate"
+      ]
+    },
+    {
+      "id": "heisenberg-philosophy",
+      "title": "Physics and Philosophy",
+      "script": "Δx · Δp ≥ ħ/2",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Cosmology & Physics",
+      "author": "Werner Heisenberg",
+      "era": "1958 CE",
+      "yearSort": 1958,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Reflects on quantum uncertainty, complementarity, and how classical language strains when describing reality at the subatomic scale.",
+      "verse": "“What we observe is not nature itself, but nature exposed to our method of questioning.”",
+      "classicalInsight": "Mirrors the Upaniṣadic warning that naming and measurement carve conceptual boundaries onto an interconnected world.",
+      "modernLink": "Explains why quantum states remain probabilistic amplitudes until interaction/measurement produces discrete outcomes.",
+      "rigorNote": "Uncertainty is a physical wave-property limit — not “thoughts magically rewrite physics.”",
+      "takeaways": [
+        "Every measurement instrument filters the question you ask.",
+        "Ordinary nouns fail outside human-scale regimes.",
+        "Precision requires respecting fundamental epistemic limits."
+      ],
+      "related": [
+        "case-quantum-pioneers",
+        "vaisheshika-sutras",
+        "rovelli-helgoland"
+      ]
+    },
+    {
+      "id": "bohm-implicate",
+      "title": "Wholeness and the Implicate Order",
+      "script": "Enfolded & Unfolded Reality",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Cosmology & Physics",
+      "author": "David Bohm",
+      "era": "1980 CE",
+      "yearSort": 1980,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "Theoretical physicist David Bohm (famous for the Aharonov–Bohm effect) proposes viewing reality as a deeper enfolded whole from which manifest particles unfold.",
+      "verse": "Implicate (enfolded) → Explicate (unfolded) Order",
+      "classicalInsight": "Deeply conversational with *Advaita* and *Sāṃkhya* concepts of an unmanifest ground (*avyakta*) giving rise to manifest multiplicity (*vyakta*).",
+      "modernLink": "Inspired research in non-locality, holistic systems dialogue, and pilot-wave foundations of quantum mechanics.",
+      "rigorNote": "Philosophical interpretation of quantum theory; empirically equivalent to standard QM so far, not uniquely proven over it.",
+      "takeaways": [
+        "Fragmented thinking often causes ecological and social crises.",
+        "Local parts encode information about global context.",
+        "Explore alternative interpretations that preserve exact math."
+      ],
+      "related": [
+        "chandogya-upanishad",
+        "schrodinger-life",
+        "rovelli-helgoland"
+      ]
+    },
+    {
+      "id": "godel-incompleteness",
+      "title": "On Formally Undecidable Propositions",
+      "script": "Gödel’s Incompleteness Theorems",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Mathematics & Computation",
+      "author": "Kurt Gödel",
+      "era": "1931 CE",
+      "yearSort": 1931,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Proved that any consistent formal system expressive enough for basic arithmetic contains true statements that cannot be proved from inside that system alone.",
+      "verse": "G ⇔ “G is not provable in system F”",
+      "classicalInsight": "Echoes the *Nāsadīya* and *Neti Neti* insight that no finite verbal system can capture the totality of truth from strictly inside itself.",
+      "modernLink": "Transformed logic, mathematics, and theoretical computer science (linking directly to Turing’s Halting Problem).",
+      "rigorNote": "Ironclad mathematical theorem — applies strictly to formal axiomatic systems, not vague metaphors about human minds.",
+      "takeaways": [
+        "No finite rulebook is both completely consistent and omniscient.",
+        "Self-reference unlocks profound structural limits.",
+        "Stay humble inside any single conceptual framework."
+      ],
+      "related": [
+        "rigveda-nasadiya",
+        "turing-computable",
+        "brihadaranyaka"
+      ]
+    },
+    {
+      "id": "shannon-info",
+      "title": "A Mathematical Theory of Communication",
+      "script": "H(X) = −∑ p(x) log₂ p(x)",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Mathematics & Computation",
+      "author": "Claude E. Shannon",
+      "era": "1948 CE",
+      "yearSort": 1948,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Quantified information as surprise/entropy reduction in bits, establishing channel capacity, error-correcting codes, and the blueprint for the entire digital world.",
+      "verse": "C = B · log₂(1 + S/N)",
+      "verseTrans": "Channel capacity grows with bandwidth and signal-to-noise ratio.",
+      "classicalInsight": "Connects directly to Sanskrit *sūtra* compression (maximum meaning, zero wasted syllable) and Piṅgala’s binary encoding of meter.",
+      "modernLink": "Every fiber cable, smartphone packet, AI token compression, and DNA error check relies on Shannon entropy.",
+      "rigorNote": "Core empirical pillar of modern information engineering.",
+      "takeaways": [
+        "Surprising events carry more information than redundant chatter.",
+        "Compress noise before expanding bandwidth.",
+        "Protect fragile signals with lightweight redundancy."
+      ],
+      "related": [
+        "cheat-shannon-filter",
+        "panini-ashtadhyayi",
+        "pingala-chandas"
+      ]
+    },
+    {
+      "id": "turing-computable",
+      "title": "On Computable Numbers",
+      "script": "Universal Turing Machine",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Mathematics & Computation",
+      "author": "Alan Turing",
+      "era": "1936 CE",
+      "yearSort": 1936,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Formalized what it means to “compute” using a simple tape, head, and finite transition rules — demonstrating universality and the unsolvable Halting Problem.",
+      "verse": "δ(q, s) → (q′, s′, move)",
+      "classicalInsight": "Mirrors Pāṇini’s finite rule-rewrite machine operating deterministically over symbolic strings to generate vast valid expressions.",
+      "modernLink": "Conceptual blueprint for every programmable CPU, interpreter, and modern algorithmic workflow.",
+      "rigorNote": "Verified cornerstone of computer science.",
+      "takeaways": [
+        "Simple deterministic transition rules generate universal power.",
+        "Data and instructions live cleanly in the same symbol space.",
+        "Knowing what is undecidable saves wasted effort."
+      ],
+      "related": [
+        "panini-ashtadhyayi",
+        "backus-naur",
+        "godel-incompleteness"
+      ]
+    },
+    {
+      "id": "backus-naur",
+      "title": "Backus–Naur Form (BNF) & ALGOL 60",
+      "script": "⟨expr⟩ ::= ⟨term⟩ | ⟨expr⟩ + ⟨term⟩",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Linguistics & Logic",
+      "author": "John Backus & Peter Naur",
+      "era": "1960 CE",
+      "yearSort": 1960,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Standardized recursive context-free grammar notation so programming languages could be formally specified without human ambiguity.",
+      "verse": "⟨program⟩ ::= begin ⟨statements⟩ end",
+      "classicalInsight": "Computer scientists (including Backus-era linguists and Ingerman, 1967) explicitly proposed honoring Pāṇini as co-discoverer of formal rewrite notation (*Paṇini–Backus Form*).",
+      "modernLink": "Used today in Python, Rust, SQL, JSON, and HTTP syntax specifications.",
+      "rigorNote": "Direct verified structural correspondence between Pāṇini’s notation and BNF.",
+      "takeaways": [
+        "Write unambiguous grammars before building parsers.",
+        "Recursion lets tiny specs describe infinite valid programs.",
+        "Formal notation enables cross-team precision."
+      ],
+      "related": [
+        "case-panini-python",
+        "panini-ashtadhyayi",
+        "turing-computable"
+      ]
+    },
+    {
+      "id": "darwin-origin",
+      "title": "On the Origin of Species",
+      "script": "Variation · Selection · Heredity",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Medicine & Biology",
+      "author": "Charles Darwin",
+      "era": "1859 CE",
+      "yearSort": 1859,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Demonstrated how cumulative variation, inheritance, and differential survival generate the immense biodiversity of life from shared ancestry.",
+      "verse": "“Endless forms most beautiful and most wonderful have been, and are being, evolved.”",
+      "classicalInsight": "Highlights biological continuity — echoing Indian ecological kinship (*vasudhaiva kuṭumbakam*) while providing a concrete testable mechanism.",
+      "modernLink": "Merged with genetics, molecular clocks, and computational evolutionary algorithms powering modern medicine and AI optimization.",
+      "rigorNote": "Empirically verified foundation of modern biology; historical Daśāvatāra analogies are metaphorical, not scientific evolutionary theory.",
+      "takeaways": [
+        "Simple feedback loops over deep time produce astonishing adaptation.",
+        "Diversity acts as resilience insurance against shocks.",
+        "Test evolutionary claims with fossil and genomic evidence."
+      ],
+      "related": [
+        "atharvaveda",
+        "meadows-systems"
+      ]
+    },
+    {
+      "id": "meadows-systems",
+      "title": "Thinking in Systems",
+      "script": "Stocks · Flows · Feedback Loops",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Systems & Strategy",
+      "author": "Donella H. Meadows",
+      "era": "2008 CE",
+      "yearSort": 2008,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Teaches how interconnected stocks, flows, delays, and balancing/reinforcing feedback loops govern ecosystems, organizations, and human minds.",
+      "verse": "“The system causes its own behavior.”",
+      "classicalInsight": "Directly echoes *pratītyasamutpāda* (interdependent arising), *karma* as delayed feedback loops, and *Īśa Upaniṣad* regenerative balance.",
+      "modernLink": "Core toolkit for climate modeling, epidemiology, engineering resilience, and organizational design.",
+      "rigorNote": "Practical evidence-based systems science.",
+      "takeaways": [
+        "Intervene at leverage points (rules, delays, feedback) not symptoms.",
+        "Delays cause oscillation when over-corrected.",
+        "Mental models are the highest leverage point of all."
+      ],
+      "related": [
+        "isha-upanishad",
+        "samkhya-karika",
+        "arthashastra"
+      ]
+    },
+    {
+      "id": "rovelli-helgoland",
+      "title": "Helgoland (Relational Quantum Mechanics)",
+      "script": "Reality Exists in Interactions",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Cosmology & Physics",
+      "author": "Carlo Rovelli",
+      "era": "2021 CE",
+      "yearSort": 2021,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "Argues that physical properties exist only relationally — relative to interacting systems — rather than as isolated standalone absolutes.",
+      "verse": "“A system’s properties have meaning only in relation to another system.”",
+      "classicalInsight": "Rovelli explicitly engages Nāgārjuna’s *Mūlamadhyamakakārikā* (dependent emptiness — no independent essence) alongside classical Indian debate culture.",
+      "modernLink": "Contemporary interpretation of quantum mechanics simplifying paradoxes like Wigner’s friend through strict relational accounting.",
+      "rigorNote": "Legitimate modern interpretation of QM; philosophical dialogue with Nāgārjuna is acknowledged as inspiration, not identity.",
+      "takeaways": [
+        "Define objects by interactions, not isolated labels.",
+        "Context dependence eliminates many false paradoxes.",
+        "Cross-tradition philosophy sparks fresh scientific hypotheses."
+      ],
+      "related": [
+        "heisenberg-philosophy",
+        "rigveda-nasadiya",
+        "einstein-relativity"
+      ]
+    },
+    {
+      "id": "walker-sleep",
+      "title": "Why We Sleep",
+      "script": "Circadian Rhythm & REM/NREM Cycles",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Medicine & Biology",
+      "author": "Matthew Walker",
+      "era": "2017 CE",
+      "yearSort": 2017,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Synthesizes neuroscience demonstrating how sleep architecture repairs memory, clears metabolic waste (glymphatic system), balances emotion, and protects immunity.",
+      "verse": "NREM (consolidation & repair) ↔ REM (integration & emotional reset)",
+      "classicalInsight": "Echoes *Māṇḍūkya Upaniṣad* distinguishing waking, dreaming, and deep sleep, plus *Caraka* listing proper sleep (*nidrā*) as one of the three pillars of health.",
+      "modernLink": "Links directly to adenosine clearance, SCN light-entrainment, and metabolic disease epidemiology.",
+      "rigorNote": "Core scientific consensus on sleep necessity (while recognizing individual variation around 7–9h).",
+      "takeaways": [
+        "Protect consistent wake times to anchor circadian oscillators.",
+        "Morning daylight + dim evenings beat late caffeine hacks.",
+        "Deep sleep files memories; REM connects distant patterns."
+      ],
+      "related": [
+        "case-circadian",
+        "mandukya-upanishad",
+        "charaka-samhita"
+      ]
+    },
+    {
+      "id": "case-zero-silicon",
+      "title": "From Śūnya to Silicon",
+      "script": "Case Study · Zero & Digital Computing",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Mathematics & Computation",
+      "author": "Historical Transmission Dossier",
+      "era": "628 CE → 2026 CE",
+      "yearSort": 628,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Traces how Indian positional zero traveled through Baghdad and North Africa into European ledgers, eventually enabling binary logic and modern semiconductors.",
+      "verse": "Śūnya (0) → Sifr → Cipher / Zero → Logic Gate LOW (0V)",
+      "classicalInsight": "Brahmagupta (628 CE) formalized zero as an operational number alongside negative debts, while earlier inscriptions (Bakhshali manuscript, Gwalior) used the dot placeholder.",
+      "modernLink": "Al-Khwārizmī (9th c.) and Fibonacci’s *Liber Abaci* (1202) carried the 10-symbol engine to Europe; modern ALUs implement arithmetic using binary 0/1 voltage states.",
+      "rigorNote": "One of the most rigorously documented scientific transmissions in world history.",
+      "takeaways": [
+        "Cultural cross-pollination accelerates civilization leaps.",
+        "Notation changes what thoughts are computationally easy.",
+        "Zero transformed human commerce, calculus, and code."
+      ],
+      "related": [
+        "brahmasphuta",
+        "shannon-info",
+        "pingala-chandas"
+      ]
+    },
+    {
+      "id": "case-panini-python",
+      "title": "Pāṇini to Python & Compilers",
+      "script": "Case Study · Generative Grammar",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Linguistics & Logic",
+      "author": "Formal Language Analysis",
+      "era": "400 BCE → 1960 CE",
+      "yearSort": 1967,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Compares Pāṇini’s 3,959 morphological rewrite rules with modern Backus–Naur Form, AST transformations, and compiler rule-precedence resolution.",
+      "verse": "Sūtra Rule ↔ BNF Production · Anubandha ↔ Metadata Tag · Lopa ↔ Null Token",
+      "classicalInsight": "To keep Sanskrit phonetics invariant, Pāṇini invented zero-morphemes, meta-rules resolving conflicts (*vipratiṣedha*), and compressed phoneme arrays.",
+      "modernLink": "Ingerman (1967, *CACM*) argued BNF should be called “Pāṇini–Backus Form.” Modern parsers, regex engines, and compilers echo identical abstractions.",
+      "rigorNote": "Verified structural identity; modern computer scientists rediscovered equivalent abstractions independently before noting the historical parallel.",
+      "takeaways": [
+        "Formalizing exceptions via meta-rules scales cleanly.",
+        "Symbolic abstraction outlives physical media by 2,400+ years.",
+        "Good grammar specs eliminate guesswork for builders."
+      ],
+      "related": [
+        "panini-ashtadhyayi",
+        "backus-naur",
+        "turing-computable"
+      ]
+    },
+    {
+      "id": "case-meru-pascal",
+      "title": "Meru Prastāra to Pascal & Fibonacci",
+      "script": "Case Study · Combinatorics Timeline",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Mathematics & Computation",
+      "author": "Comparative Math Dossier",
+      "era": "250 BCE → 1654 CE",
+      "yearSort": 1150,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Examines how poetic syllable counting (*mātrā-vṛtta*) led Piṅgala, Virahaṅka, and Hemacandra to discover Fibonacci numbers and binomial arrays centuries before Europe.",
+      "verse": "1 · 1 · 2 · 3 · 5 · 8 · 13 · 21 (Hemacandra, c. 1150 CE)",
+      "classicalInsight": "Hemacandra explicitly proved: any meter of duration *n* ends in either a 1-beat short or 2-beat long syllable, so ways(n) = ways(n−1) + ways(n−2).",
+      "modernLink": "That recurrence is identically dynamic programming and the Fibonacci sequence used in search algorithms, phyllotaxis, and probability theory.",
+      "rigorNote": "Fully documented in primary Sanskrit manuscripts (Virahaṅka c. 700 CE, Gopāla c. 1135 CE, Hemacandra c. 1150 CE).",
+      "takeaways": [
+        "Recursive decomposition turns hard counting into addition.",
+        "Base cases + recurrence unlock instant dynamic programming.",
+        "Multiple cultures discover identical truths via different arts."
+      ],
+      "related": [
+        "pingala-chandas",
+        "cheat-pingala-lab",
+        "kerala-school"
+      ]
+    },
+    {
+      "id": "case-circadian",
+      "title": "Dinacharya vs. The Circadian Clock",
+      "script": "Case Study · 2017 Nobel Alignment",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Medicine & Biology",
+      "author": "Chronobiology Evidence Review",
+      "era": "100 CE → 2017 CE",
+      "yearSort": 2017,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Compares classical Āyurvedic daily routines (*Dinacharya*: sunrise wake, midday main meal, early light dinner) against molecular clock genes (*PER/CRY*) and metabolic timing.",
+      "verse": "SCN (Light) → Cortisol Peak → Midday Insulin Sensitivity → Melatonin Onset",
+      "classicalInsight": "Recommends syncing wakefulness, peak digestive work, movement, and evening wind-down directly with the solar cycle.",
+      "modernLink": "The 2017 Nobel Prize revealed transcription-translation feedback loops in nearly every cell; clinical trials show early time-restricted eating and morning light improve sleep and glucose metrics.",
+      "rigorNote": "Timing principles strongly align with modern chronobiology; individual schedules must adapt for shift workers and latitude.",
+      "takeaways": [
+        "Anchor wake time and sunlight within 30–60 min of dawn.",
+        "Place heaviest cognitive and caloric loads earlier in the day.",
+        "Dim overhead blue-rich light 2 hours before sleep."
+      ],
+      "related": [
+        "walker-sleep",
+        "charaka-samhita",
+        "cheat-tridosha-clock"
+      ]
+    },
+    {
+      "id": "case-breath-hrv",
+      "title": "Resonance Breathing & Vagal Tone",
+      "script": "Case Study · Prāṇāyāma Trials",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Medicine & Biology",
+      "author": "Autonomic Physiology Review",
+      "era": "500 BCE → 2024 CE",
+      "yearSort": 2023,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Reviews peer-reviewed trials measuring Heart Rate Variability (HRV), baroreflex sensitivity, and blood pressure during paced slow breathing (~5–6 breaths/minute).",
+      "verse": "f ≈ 0.1 Hz (≈ 5.5s inhale / 5.5s exhale) ↔ Maximum RSA",
+      "classicalInsight": "Classical *Prāṇāyāma* regulates breath ratio (*pūraka–kumbhaka–recaka*) deliberately to stabilize mental agitation (*prāṇa* ↔ *citta* coupling).",
+      "modernLink": "Slow exhalation activates parasympathetic vagal afferents, synchronizing respiration with heart-rate oscillation and lowering subjective anxiety within minutes.",
+      "rigorNote": "Paced slow breathing is strongly supported; aggressive breath-retention (*kumbhaka*) carries contraindications for cardiovascular/pregnancy contexts.",
+      "takeaways": [
+        "Extending exhale slightly longer than inhale downshifts arousal.",
+        "5 minutes at ~5.5 bpm noticeably calms acute stress spikes.",
+        "Breath is the fastest conscious handle into the autonomic system."
+      ],
+      "related": [
+        "cheat-resonance-breath",
+        "samaveda",
+        "yoga-sutras"
+      ]
+    },
+    {
+      "id": "case-dmn-meditation",
+      "title": "Dhyāna & the Default Mode Network",
+      "script": "Case Study · Neuroimaging Meta-Analysis",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Consciousness & Mind",
+      "author": "Contemplative Neuroscience Review",
+      "era": "200 BCE → 2025 CE",
+      "yearSort": 2022,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Evaluates fMRI and longitudinal studies of focused-attention and open-monitoring meditation on mind-wandering circuits (DMN), attention endurance, and stress markers.",
+      "verse": "DMN ↓ (rumination) ↔ Salience / Executive Network Control ↑",
+      "classicalInsight": "Distinguishes effortful concentration (*dhāraṇā*) from effortless sustained awareness (*dhyāna*) and detached noticing of arising thoughts.",
+      "modernLink": "Studies observe reduced self-referential DMN activity during practice and measurable benefits for anxiety, relapse prevention, and sustained attention.",
+      "rigorNote": "Honest science: effect sizes are moderate, comparable to exercise/sleep interventions for stress — not a miracle cure, and small older studies had replication limits.",
+      "takeaways": [
+        "Noticing distraction *is* the bicep curl of attention training.",
+        "Open monitoring reduces fusion with anxious self-narratives.",
+        "Pair contemplation with sleep, movement, and community."
+      ],
+      "related": [
+        "yoga-sutras",
+        "mandukya-upanishad",
+        "walker-sleep"
+      ]
+    },
+    {
+      "id": "stepwells-case",
+      "title": "Stepwells (Bāorī) & Passive Cooling",
+      "script": "Case Study · Hydro-Thermal Engineering",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Acoustics & Architecture",
+      "author": "Vernacular Architecture Dossier",
+      "era": "600 CE → 2026 CE",
+      "yearSort": 1050,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Analyzes subterranean Rajasthani and Gujarati stepwells (*Chand Baori, Rani ki Vav*) achieving 5–8 °C cooler ambient microclimates with zero electricity.",
+      "verse": "Thermal Mass + Shading Geometry + Evaporative Convection",
+      "classicalInsight": "Combined rainwater harvesting, groundwater recharge, seismic stepped geometry, and recessed social colonnades into civic climate sanctuaries.",
+      "modernLink": "Directly informs contemporary passive-cooling architecture, evaporative courtyards, and low-energy arid urban water resilience.",
+      "rigorNote": "Measured microclimate physics confirms significant passive cooling differentials in arid climates.",
+      "takeaways": [
+        "Work with physics (thermal mass, shade, wind) before adding energy.",
+        "Multi-use civic infrastructure outlasts single-purpose pipes.",
+        "Ancient arid architecture offers practical blueprints for warming cities."
+      ],
+      "related": [
+        "natyashastra",
+        "isha-upanishad"
+      ]
+    },
+    {
+      "id": "case-quantum-pioneers",
+      "title": "Quantum Pioneers & the Upaniṣads",
+      "script": "Case Study · Fact vs. Pop-Quantum Myth",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Cosmology & Physics",
+      "author": "History of Physics Audit",
+      "era": "1926 CE → Present",
+      "yearSort": 1965,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "Separates what Bohr, Schrödinger, and Heisenberg *actually* wrote about Eastern philosophy from viral internet exaggerations (“quantum proves telepathy / manifesting”).",
+      "verse": "Verified: Philosophical resonance ≠ Mathematical derivation",
+      "classicalInsight": "Early quantum pioneers genuinely read the Upaniṣads and Tao Te Ching to stretch classical European intuition past rigid subject-object binaries.",
+      "modernLink": "In quantum mechanics, “observer” means any physical interaction causing decoherence — *not* human willpower or wishing objects into existence.",
+      "rigorNote": "Vital intellectual hygiene: respecting both Vedic depth and quantum rigor requires refusing lazy conflations.",
+      "takeaways": [
+        "Read primary pioneer letters before trusting viral quotes.",
+        "“Observer” in physics ≠ conscious human wish.",
+        "True synthesis deepens both traditions instead of flattening them."
+      ],
+      "related": [
+        "schrodinger-life",
+        "heisenberg-philosophy",
+        "rovelli-helgoland"
+      ]
+    },
+    {
+      "id": "cheat-nikhilam-math",
+      "title": "Ekādhikena & Nikhilam Mental Math",
+      "script": "Cheat Code · Fast Calculation Sutras",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Mathematics & Computation",
+      "author": "Vedic Mathematics Pattern Suite (Tīrthajī, 1965)",
+      "era": "Modern Compilation",
+      "yearSort": 1965,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Two rapid base-deviation identities for squaring numbers ending in 5 and multiplying values near powers of 10 in your head in under 2 seconds.",
+      "verse": "(a5)² = a(a+1) | 25 · (B+d₁)(B+d₂) = (B+d₁+d₂)B + d₁d₂",
+      "verseTrans": "Example: 75² → 7×8 = 56 → 5625.  96×94 → (−4,−6) → 90 | 24 = 9024.",
+      "classicalInsight": "Turns arithmetic into playful algebraic pattern-recognition rather than rote column carry grinding.",
+      "modernLink": "Identical to binomial expansion identities `(10a+5)² = 100a(a+1)+25` and base-offset multiplication used in Karatsuba thinking.",
+      "rigorNote": "100% mathematically sound algebraic shortcuts. Note: historically compiled in the 20th c. by Bhāratī Kṛṣṇa Tīrthajī rather than literally quoted in ancient Vedas.",
+      "takeaways": [
+        "Squaring n5: multiply prefix by next integer, append 25.",
+        "Near 100: cross-add deviation, append product of deviations.",
+        "Try the interactive Nikhilam Lab in the Cheat Codes tab."
+      ],
+      "related": [
+        "brahmasphuta",
+        "sulba-sutras"
+      ],
+      "labType": "math"
+    },
+    {
+      "id": "cheat-nyaya-proof",
+      "title": "Nyāya 5-Step Proof Checklist",
+      "script": "Cheat Code · Bulletproof Reasoning",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Linguistics & Logic",
+      "author": "After Akṣapāda Gautama",
+      "era": "Classical → Timeless",
+      "yearSort": 10,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "A 60-second debugging scaffold for memos, pitches, scientific claims, and debates — forcing every argument to anchor to a real example.",
+      "verse": "1. Pratijñā (Claim) → 2. Hetu (Reason) → 3. Udāharaṇa (Real Example) → 4. Upanaya (Apply) → 5. Nigamana (Conclusion)",
+      "classicalInsight": "Prevents hand-waving by demanding both the universal rule (*vyāpti*) and a concrete grounded instance simultaneously.",
+      "modernLink": "Functions like an executive RFC / hypothesis-test rubric combining deductive validity with empirical grounding.",
+      "rigorNote": "Zero fluff; immediately improves writing and technical design reviews.",
+      "takeaways": [
+        "Never skip Step 3 (real precedent + counterexample check).",
+        "If you cannot name Hetu cleanly, you have a hunch, not a proof.",
+        "Re-test Step 4 when switching domains."
+      ],
+      "related": [
+        "nyaya-sutras",
+        "cheat-neti-occam"
+      ]
+    },
+    {
+      "id": "cheat-resonance-breath",
+      "title": "Coherent Resonance Breath (5.5 / 5.5)",
+      "script": "Cheat Code · Autonomic Reset",
+      "tradition": "Bridge",
+      "type": "Cheat Code",
+      "domain": "Medicine & Biology",
+      "author": "Prāṇāyāma × HRV Biofeedback",
+      "era": "Timeless Protocol",
+      "yearSort": 2020,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Fastest zero-equipment physiological reset: smooth nasal inhale for 5.5s, smooth nasal exhale for 5.5s, zero straining — for 3 to 5 minutes.",
+      "verse": "5.5s In · 5.5s Out · Nasal · Silent · 16–27 cycles",
+      "classicalInsight": "Balances solar (*piṅgalā*) and lunar (*iḍā*) pacing into calm attentive readiness (*sama-vṛtti*).",
+      "modernLink": "Synchronizes respiratory sinus arrhythmia and baroreceptor loops (~0.09–0.1 Hz), boosting HRV and down-regulating amygdala arousal.",
+      "rigorNote": "Safe, evidence-backed protocol for most healthy adults; stop if dizzy and breathe normally.",
+      "takeaways": [
+        "Nasal-only, soft belly expansion, shoulders relaxed.",
+        "Run 3 minutes before high-stakes conversations or sleep.",
+        "Use the live Breath Pacer inside the Cheat Codes tab."
+      ],
+      "related": [
+        "case-breath-hrv",
+        "yoga-sutras"
+      ],
+      "labType": "breath"
+    },
+    {
+      "id": "cheat-pingala-lab",
+      "title": "Piṅgala Binary ↔ Meter Decoder",
+      "script": "Cheat Code · Bits & Rhythm",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Mathematics & Computation",
+      "author": "After Ācārya Piṅgala",
+      "era": "250 BCE → Digital",
+      "yearSort": -249,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Mental bridge translating any binary bitstring into rhythmic syllables (`0` = Laghu short, `1` = Guru long) to intuit powers of two and combinatorics.",
+      "verse": "42₁₀ = 00101010₂ = L · L · G · L · G · L · G · L",
+      "classicalInsight": "Makes abstract bit arithmetic immediately embodied and musical.",
+      "modernLink": "Identical mapping to byte bitmasks, Morse code intuition, and combinatoric tree indexing.",
+      "rigorNote": "Exact mathematical isomorphism between poetic durations and binary strings.",
+      "takeaways": [
+        "Left-to-right or right-to-left convention matters (be explicit!).",
+        "Doubling a string length squares the number of possible rhythms.",
+        "Test integers live in the Piṅgala Lab above."
+      ],
+      "related": [
+        "pingala-chandas",
+        "case-meru-pascal",
+        "shannon-info"
+      ],
+      "labType": "pingala"
+    },
+    {
+      "id": "cheat-panchakosha",
+      "title": "Pañcakośa Debugging Stack",
+      "script": "Cheat Code · 5-Layer Human Diagnostic",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Consciousness & Mind",
+      "author": "After Taittirīya Upaniṣad",
+      "era": "c. 600 BCE",
+      "yearSort": -580,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Like the OSI 7-layer network stack — debug fatigue, burnout, or brain fog from bottom to top instead of blaming willpower first.",
+      "verse": "1. Anna (Body/Sleep) → 2. Prāṇa (Breath/Energy) → 3. Manas (Emotion/Noise) → 4. Vijñāna (Models/Judgment) → 5. Ānanda (Meaning/Flow)",
+      "classicalInsight": "Recognizes nested interdependent layers: neglecting food/sleep (*annamaya*) corrupts mental clarity (*vijñānamaya*).",
+      "modernLink": "Mirrors biopsychosocial & Maslow-style hierarchical troubleshooting: fix Layer 1–2 hardware before patching Layer 4 software.",
+      "rigorNote": "High-utility heuristic framework for personal energy audits.",
+      "takeaways": [
+        "Always check hydration, sleep, and movement before diagnosing existential dread.",
+        "Name which exact layer is noisy right now.",
+        "One small fix at the lowest broken layer cascades upward."
+      ],
+      "related": [
+        "walker-sleep",
+        "case-circadian",
+        "yoga-sutras"
+      ]
+    },
+    {
+      "id": "cheat-shravana-loop",
+      "title": "Śravaṇa · Manana · Nididhyāsana",
+      "script": "Cheat Code · Deep Mastery Loop",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Linguistics & Logic",
+      "author": "Upaniṣadic Pedagogy × Feynman Technique",
+      "era": "Classical → Timeless",
+      "yearSort": -550,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Three-phase compression loop turning passive reading into permanent, usable skill: absorb cleanly → stress-test by questioning → teach/embody from blank slate.",
+      "verse": "Listen (Śravaṇa) → Interrogate (Manana) → Embody/Teach (Nididhyāsana)",
+      "classicalInsight": "Prevents the illusion of knowing by forcing reflection and lived application after exposure.",
+      "modernLink": "Exact match with cognitive science’s retrieval practice, elaboration, and the Feynman teaching loop.",
+      "rigorNote": "Active recall and self-explanation are among the highest effect-size learning interventions ever measured.",
+      "takeaways": [
+        "Close the book after 15 min and recall 3 core ideas.",
+        "Write down every question that confuses you (Manana).",
+        "Explain the concept simply to a beginner to expose gaps."
+      ],
+      "related": [
+        "brihadaranyaka",
+        "nyaya-sutras"
+      ]
+    },
+    {
+      "id": "cheat-tridosha-clock",
+      "title": "Tridoṣa Circadian Time-Blocking",
+      "script": "Cheat Code · Solar Focus Rhythm",
+      "tradition": "Bridge",
+      "type": "Cheat Code",
+      "domain": "Medicine & Biology",
+      "author": "Dinacharya × Chronobiology",
+      "era": "Classical → Modern",
+      "yearSort": 2018,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Aligns deep work, primary meals, creative synthesis, and restorative sleep with solar biological phases rather than fighting hormonal rhythms.",
+      "verse": "06–10 Calm Build (Kapha) · 10–14 Peak Execution/Meal (Pitta) · 14–18 Creative Ideation (Vāta) · 22–02 Deep Repair",
+      "classicalInsight": "Assigns every 4-hour solar block a qualitative dominant mode for effortless momentum.",
+      "modernLink": "Aligns with average cortisol awakening response, midday metabolic peak, late-afternoon divergent thinking, and melatonin onset.",
+      "rigorNote": "Useful default template; adjust ±1–2 hours for genuine early/late chronotypes.",
+      "takeaways": [
+        "Batch analytical peak work mid-morning to early afternoon.",
+        "Move brainstorms & light admin to afternoon transitions.",
+        "Stop heavy meals ~3 hours before sleep onset."
+      ],
+      "related": [
+        "case-circadian",
+        "charaka-samhita",
+        "walker-sleep"
+      ],
+      "labType": "solar"
+    },
+    {
+      "id": "cheat-neti-occam",
+      "title": "Neti Neti × Occam’s Razor",
+      "script": "Cheat Code · Signal Extraction",
+      "tradition": "Bridge",
+      "type": "Cheat Code",
+      "domain": "Systems & Strategy",
+      "author": "Upaniṣads × Scientific Parsimony",
+      "era": "Timeless Heuristic",
+      "yearSort": -590,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "When overwhelmed by complex options or bloated explanations, iteratively delete what is *not* essential until the simplest working core stands alone.",
+      "verse": "Remove every entity whose deletion leaves explanatory power unchanged.",
+      "classicalInsight": "*Neti Neti* strips away misidentifications; *Occam’s Razor* strips away unnecessary hypotheses.",
+      "modernLink": "Powers Minimum Description Length (MDL), L1 regularization, MVP product design, and root-cause debugging.",
+      "rigorNote": "Keep the balance Einstein suggested: “as simple as possible, but not simpler.”",
+      "takeaways": [
+        "List 5 assumptions; delete the weakest 2 immediately.",
+        "Prefer hypotheses with fewer untestable free parameters.",
+        "Subtraction reveals clarity faster than addition."
+      ],
+      "related": [
+        "brihadaranyaka",
+        "shannon-info",
+        "meadows-systems"
+      ]
+    },
+    {
+      "id": "cheat-shannon-filter",
+      "title": "Shannon Signal-to-Noise Audit",
+      "script": "Cheat Code · Attention Protection",
+      "tradition": "Modern Science",
+      "type": "Cheat Code",
+      "domain": "Mathematics & Computation",
+      "author": "Information Theory Protocol",
+      "era": "1948 CE → Daily Use",
+      "yearSort": 1948,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Audit every daily input stream by asking: “Does this lower my uncertainty on something I can act on — or just raise emotional noise?”",
+      "verse": "Actionable Clarity = Mutual Information(Input, Decisions) / Time Spent",
+      "classicalInsight": "Complements *pratyahāra* (intentional sensory gating) in Patañjali’s Yoga Sūtras.",
+      "modernLink": "Applies Claude Shannon’s channel capacity directly to finite human working memory (~4 chunks).",
+      "rigorNote": "High-leverage practical synthesis of information theory and attentional discipline.",
+      "takeaways": [
+        "Mute feeds that repeat outrage without updating decisions.",
+        "Favor primary sources (books, papers) over 5th-hand summaries.",
+        "Batch low-entropy messages into two short daily windows."
+      ],
+      "related": [
+        "shannon-info",
+        "yoga-sutras",
+        "cheat-gita-bayesian"
+      ]
+    },
+    {
+      "id": "cheat-gita-bayesian",
+      "title": "Gītā × Bayesian Agency Rule",
+      "script": "Cheat Code · Decision Under Noise",
+      "tradition": "Bridge",
+      "type": "Cheat Code",
+      "domain": "Systems & Strategy",
+      "author": "Bhagavad Gītā × Decision Science",
+      "era": "Timeless Protocol",
+      "yearSort": -90,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Act with 100% rigor on controllable inputs, treat outcomes purely as Bayesian data updates — zero paralysis before acting, zero ego-collapse after.",
+      "verse": "Action = Controllable Policy · Outcome = Data Sample → Update Prior",
+      "classicalInsight": "Separates right effort (*karma*) from anxious attachment to noisy reward variance (*phala*).",
+      "modernLink": "Combines decision theory (avoiding “resulting” bias) with calm Bayesian belief updating.",
+      "rigorNote": "Clear psychological and analytical edge for founders, scientists, and creators.",
+      "takeaways": [
+        "Define your “good process” metric before launching.",
+        "Update beliefs proportionately when reality surprises you.",
+        "Detach self-worth from single noisy sample points."
+      ],
+      "related": [
+        "bhagavad-gita",
+        "meadows-systems",
+        "cheat-shannon-filter"
+      ]
+    },
+    {
+      "id": "rigveda-hiranyagarbha",
+      "title": "Rigveda — Hiraṇyagarbha Sūkta (10.121)",
+      "script": "हिरण्यगर्भ सूक्त · Cosmic Seed Hymn",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Cosmology & Physics",
+      "author": "Ṛṣi Hiraṇyagarbha Prājāpatya",
+      "era": "c. 1300–1100 BCE",
+      "yearSort": -1200,
+      "rigor": "Caution",
+      "featured": true,
+      "summary": "Envisions the universe emerging from a singular luminous primordial embryo (*hiraṇyagarbha*) holding heaven, earth, and rhythmic cosmic law together — ending each refrain with an open question.",
+      "verse": "हिरण्यगर्भः समवर्तताग्रे भूतस्य जातः पतिरेक आसीत् · कस्मै देवाय हविषा विधेम",
+      "verseTrans": "“In the beginning arose the golden germ, the one sovereign of all that exists… To which divinity shall we offer our reverence?”",
+      "classicalInsight": "Frames cosmic emergence as expansion from a dense luminous origin paired with humility — even the deity’s name remains a question (*Ka?* — Who?).",
+      "modernLink": "Resonates poetically with early hot-dense universe cosmology (rapid expansion from a high-energy initial state) without claiming modern inflationary equations.",
+      "rigorNote": "Literary cosmological metaphor honoring curiosity; not a quantitative derivation of cosmic microwave background physics.",
+      "takeaways": [
+        "Start big models from simplest initial conditions.",
+        "Notice how ancient hymns keep questioning open rather than rigid.",
+        "Separate poetic origin stories from testable metric equations."
+      ],
+      "related": [
+        "rigveda-nasadiya",
+        "einstein-relativity",
+        "noether-theorem"
+      ]
+    },
+    {
+      "id": "rigveda-purusha",
+      "title": "Rigveda — Puruṣa Sūkta (10.90)",
+      "script": "पुरुष सूक्त · Holographic Whole & Scale",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Cosmology & Physics",
+      "author": "Ṛṣi Nārāyaṇa",
+      "era": "c. 1200–1000 BCE",
+      "yearSort": -1120,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "Celebrates a cosmic totality so vast that all manifest space-time, stars, and living order represent merely a fraction (*one-fourth*) of the full substrate.",
+      "verse": "पादोऽस्य विश्वा भूतानि त्रिपादस्यामृतं दिवि (10.90.3)",
+      "verseTrans": "“A quarter of this totality comprises all manifested beings; three quarters transcend in luminous expanse.”",
+      "classicalInsight": "Uses fractional proportion to communicate that the visible, measurable world may be a subset of a far deeper unseen reality.",
+      "modernLink": "Striking conceptual analogy to modern astrophysics discovering that ordinary baryonic matter accounts for only ~5% of the cosmos, with ~95% dark matter and dark energy.",
+      "rigorNote": "Historical note: later verses are also debated regarding social stratification; read scientifically only for the philosophical visible-fraction motif.",
+      "takeaways": [
+        "Never equate what your current instrument sees with everything that exists.",
+        "Proportion and scale sharpen intellectual humility.",
+        "Keep ethical scrutiny active when reading ancient social passages."
+      ],
+      "related": [
+        "rigveda-nasadiya",
+        "bohm-implicate",
+        "chandogya-upanishad"
+      ]
+    },
+    {
+      "id": "katha-upanishad",
+      "title": "Kaṭha Upaniṣad — The Chariot Allegory",
+      "script": "कठोपनिषद् · Executive Control Architecture",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Consciousness & Mind",
+      "author": "Naciketā & Yama Dialogue",
+      "era": "c. 500–300 BCE",
+      "yearSort": -420,
+      "rigor": "Parallel",
+      "featured": true,
+      "summary": "A vivid systems model of human cognition: the body is a chariot, senses are horses, mind (*manas*) the reins, discernment (*buddhi*) the charioteer, and awareness the silent passenger.",
+      "verse": "आत्मानं रथिनं विद्धि शरीरं रथमेव तु · बुद्धिं तु सारथिं विद्धि मनः प्रग्रहमेव च",
+      "verseTrans": "“Know the self as rider, body as chariot, intellect as driver, and reactive mind as the reins.”",
+      "classicalInsight": "Teaches why willpower collapses when discernment sleeps — and introduces *śreya* (long-term wisdom) vs. *preya* (short-term impulse).",
+      "modernLink": "Maps directly to dual-process neuroscience: prefrontal executive function (*buddhi*) regulating limbic reward circuitry and sensory attentional capture.",
+      "rigorNote": "Strong conceptual model for behavioral psychology and habit design.",
+      "takeaways": [
+        "When tired, lower temptation noise — don’t trust weak reins.",
+        "Label choices explicitly: *preya* (dopamine spike) or *śreya* (compounding good).",
+        "Strong discernment trains habits so driving feels effortless."
+      ],
+      "related": [
+        "yoga-sutras",
+        "taittiriya-upanishad",
+        "predictive-brain"
+      ]
+    },
+    {
+      "id": "taittiriya-upanishad",
+      "title": "Taittirīya Upaniṣad — Pañcakośa Layers",
+      "script": "तैत्तिरीयोपनिषद् · Nested Biological Hierarchy",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Medicine & Biology",
+      "author": "Kṛṣṇa Yajurveda Lineage",
+      "era": "c. 600–500 BCE",
+      "yearSort": -560,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Models a living human being as five concentric nested sheaths progressing from material metabolism to breath energy, emotional processing, intellectual modeling, and deep coherence.",
+      "verse": "अन्नमयात् प्राणमयः · मनोमयः · विज्ञानमयः · आनन्दमयः",
+      "verseTrans": "Food → Vital Energy → Mind → Discernment → Integrative Joy.",
+      "classicalInsight": "Each inner layer permeates and depends on the stability of outer layers — rejecting rigid mind-body separation.",
+      "modernLink": "Aligns smoothly with systems biology, psychoneuroimmunology, and biopsychosocial clinical diagnostics.",
+      "rigorNote": "Use as a structured self-audit taxonomy rather than literal physical energy shells.",
+      "takeaways": [
+        "Fix sleep, nutrition, and movement first before debugging morale.",
+        "Every mental storm leaves a physiological signature.",
+        "Coherence across layers produces quiet vitality."
+      ],
+      "related": [
+        "cheat-panchakosha",
+        "charaka-samhita",
+        "walker-sleep"
+      ]
+    },
+    {
+      "id": "mundaka-upanishad",
+      "title": "Muṇḍaka Upaniṣad — Two Orders of Knowledge",
+      "script": "मुण्डकोपनिषद् · Parā & Aparā Vidyā",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Linguistics & Logic",
+      "author": "Atharvaveda Lineage",
+      "era": "c. 500–300 BCE",
+      "yearSort": -460,
+      "rigor": "Caution",
+      "featured": false,
+      "summary": "Distinguishes *Aparā Vidyā* (factual, instrumental, linguistic, empirical knowledge) from *Parā Vidyā* (direct first-person insight into the knower) — source of *Satyameva Jayate*.",
+      "verse": "सत्यमेव जयते नानृतम् (3.1.6) · द्वे विद्ये वेदितव्ये",
+      "verseTrans": "“Truth alone prevails, not falsehood.” Two complementary modes of knowing must both be mastered.",
+      "classicalInsight": "Refuses anti-intellectualism: empirical disciplines, grammar, astronomy, and metrics matter deeply, yet don’t by themselves answer lived meaning.",
+      "modernLink": "Parallel to third-person objective science (*measurements*) vs. first-person phenomenological awareness (*the hard problem of consciousness*).",
+      "rigorNote": "Philosophical epistemology celebrating evidence-based truth without dismissing human meaning.",
+      "takeaways": [
+        "Master technical facts (*aparā*) alongside reflective wisdom (*parā*).",
+        "Truth compounds; convenient narratives collapse under stress.",
+        "First-person experience and third-person data complement each other."
+      ],
+      "related": [
+        "godel-incompleteness",
+        "nyaya-sutras",
+        "schrodinger-life"
+      ]
+    },
+    {
+      "id": "vedanta-purvapaksha",
+      "title": "Brahma Sūtras & Pūrva-Pakṣa Debate Ethics",
+      "script": "पूर्वपक्ष · Classical Steelmanning Method",
+      "tradition": "Vedic",
+      "type": "Scripture",
+      "domain": "Linguistics & Logic",
+      "author": "Bādarāyaṇa, Śaṅkara & Debate Traditions",
+      "era": "c. 200 BCE – 800 CE",
+      "yearSort": 320,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "India’s classical scholarly requirement: before proposing your own thesis (*siddhānta*), you must state your opponent’s strongest argument (*pūrva-pakṣa*) so faithfully they would sign off on it.",
+      "verse": "पूर्वपक्ष → खण्डन / शङ्कासमाधान → सिद्धान्त",
+      "verseTrans": "Strongest Counter-Argument → Rigorous Scrutiny → Refined Thesis.",
+      "classicalInsight": "Prevented echo chambers and strawman rhetoric across centuries of Buddhist, Jain, Nyāya, Sāṃkhya, and Vedāntic public disputations.",
+      "modernLink": "Direct ancestor of peer review, Karl Popper’s critical rationalism, Anatol Rapoport’s steelmanning rules, and engineering red-team reviews.",
+      "rigorNote": "Verified historical scholarly protocol documented across hundreds of extant Sanskrit commentaries.",
+      "takeaways": [
+        "If you can’t state the opposing view better than its proponent, keep studying.",
+        "Invite hostile edge cases early before shipping ideas.",
+        "Refined disagreement strengthens truth for both sides."
+      ],
+      "related": [
+        "cheat-purvapaksha",
+        "nyaya-sutras",
+        "brihadaranyaka"
+      ]
+    },
+    {
+      "id": "bhaskara-lilavati",
+      "title": "Līlāvatī & Bījagaṇita (Bhāskarācārya II)",
+      "script": "लीलावती · Early Differential Intuition",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Mathematics & Computation",
+      "author": "Bhāskarācārya II (Ujjain)",
+      "era": "1150 CE",
+      "yearSort": 1150,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Combines enchanting poetic puzzles for his daughter Līlāvatī with profound algebra (*Bījagaṇita*), Rolle-like zero-derivative intuition, and instantaneous planetary speed (*tātkālika gati*).",
+      "verse": "d(sin θ) ≈ cos θ · dθ (tātkālika gati — instantaneous motion)",
+      "verseTrans": "At an extremum, instantaneous change vanishes — five centuries before formal calculus.",
+      "classicalInsight": "Pioneered the *cakravāla* cyclic algorithm solving Pell’s equation (x² − 61y² = 1) with astonishing precision.",
+      "modernLink": "Direct bridge to calculus derivatives, optimization stationary points (∇f = 0), and algebraic number theory.",
+      "rigorNote": "Verified historical mathematics; note Bhāskara worked geometrically with infinitesimals rather than modern ε–δ limit formalism.",
+      "takeaways": [
+        "Storytelling turns intimidating math into playful wonder.",
+        "Instantaneous rate unlocks optimization and physics.",
+        "Iterative cyclic solvers anticipate modern algorithms."
+      ],
+      "related": [
+        "kerala-school",
+        "brahmasphuta",
+        "bhaskara-siddhanta"
+      ]
+    },
+    {
+      "id": "bhaskara-siddhanta",
+      "title": "Siddhānta Śiromaṇi — Gravity & Spheres",
+      "script": "सिद्धान्तशिरोमणि · Ākarṣaṇa (Mutual Pull)",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Cosmology & Physics",
+      "author": "Bhāskarācārya II",
+      "era": "1150 CE",
+      "yearSort": 1151,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Explicitly teaches a spherical unsupported Earth pulling falling bodies toward itself via an attractive property (*ākarṣaṇa śakti*) — dispelling flat-earth and mythic support claims.",
+      "verse": "आकृष्टिशक्तिश्च महि तया यत् खस्थं गुरु स्वाभिमुखं स्वशक्त्या (Golādhyāya 6)",
+      "verseTrans": "“Earth has an attractive power by which heavy objects in air are drawn straight toward it.”",
+      "classicalInsight": "Calculates spherical trigonometry, eclipse parallax, and explains why people on opposite sides of the globe both perceive “down” toward Earth’s center.",
+      "modernLink": "Important historical precursor to gravitational intuition (qualitative attraction, without Newton’s inverse-square law F = Gm₁m₂/r²).",
+      "rigorNote": "Verified primary text! Accurately celebrates qualitative gravity while distinguishing it from Newtonian inverse-square calculus.",
+      "takeaways": [
+        "Distinguish qualitative physical discovery from exact force law.",
+        "Challenge local intuition (‘flat ground’) with spherical geometry.",
+        "Astronomical parallax reveals true cosmic scale."
+      ],
+      "related": [
+        "aryabhatiya",
+        "einstein-relativity",
+        "bhaskara-lilavati"
+      ]
+    },
+    {
+      "id": "ashtanga-hridayam",
+      "title": "Aṣṭāṅga Hṛdayam (Vāgbhaṭa)",
+      "script": "अष्टाङ्गहृदयम् · Heart of Preventive Medicine",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Medicine & Biology",
+      "author": "Vāgbhaṭa (Sindhu / Kerala Lineage)",
+      "era": "c. 6th–7th c. CE",
+      "yearSort": 620,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Distills the vast *Caraka* and *Suśruta* canons into poetic, memorizable clinical verses focusing on daily routine (*dinacharya*), seasonal adaptation (*ṛtucharya*), and metabolic resilience.",
+      "verse": "ब्राह्मे मुहूर्त उत्तिष्ठेत् स्वस्थो रक्षार्थमायुषः",
+      "verseTrans": "“To guard longevity, awaken cleanly before sunrise in calm synchrony with daylight.”",
+      "classicalInsight": "Treats hunger, sleep, circadian shifts, thermal seasons, and emotional calmness as primary daily levers.",
+      "modernLink": "Parallels lifestyle medicine, chrononutrition, thermal adaptation, and low-inflammation preventive cardiology.",
+      "rigorNote": "Classical lifestyle architecture aligns strongly with preventive health; herbal therapeutics require modern standardized trials.",
+      "takeaways": [
+        "Consistency beats heroic weekend resets.",
+        "Adapt food, sleep, and training as seasons shift.",
+        "Protect appetite signals and calm mealtime digestion."
+      ],
+      "related": [
+        "charaka-samhita",
+        "case-circadian",
+        "cheat-tridosha-clock"
+      ]
+    },
+    {
+      "id": "bhartrhari-vakyapadiya",
+      "title": "Vākyapadīya of Bhartṛhari",
+      "script": "वाक्यपदीय · Holistic Language & Sphoṭa",
+      "tradition": "Vedic",
+      "type": "Treatise",
+      "domain": "Linguistics & Logic",
+      "author": "Bhartṛhari",
+      "era": "c. 5th c. CE",
+      "yearSort": 450,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Argues that language shapes perception itself and that sentence meaning emerges instantaneously as a holistic relational burst (*sphoṭa*) rather than dead word-by-word concatenation.",
+      "verse": "न सोऽस्ति प्रत्ययो लोके यः शब्दानुगमादृते",
+      "verseTrans": "“There is scarcely a cognition in the world unshaped by linguistic structure.”",
+      "classicalInsight": "Resolves how listeners understand the first word of a sentence retroactively only once the final word arrives — anticipating bidirectional context.",
+      "modernLink": "Uncannily mirrors modern contextual NLP, transformer self-attention (`Attention Is All You Need`), and Wittgensteinian philosophy of language.",
+      "rigorNote": "Ahead-of-its-time cognitive linguistics; historical philosophy, not an algorithmic tensor blueprint.",
+      "takeaways": [
+        "Context rewrites the meaning of every isolated symbol.",
+        "Sharpen vocabulary to sharpen thinking resolution.",
+        "Look at whole-system meaning, not isolated fragments."
+      ],
+      "related": [
+        "attention-paper",
+        "panini-ashtadhyayi",
+        "shannon-info"
+      ]
+    },
+    {
+      "id": "noether-theorem",
+      "title": "Noether’s Theorem (Symmetry & Law)",
+      "script": "Invariante Variationsprobleme",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Cosmology & Physics",
+      "author": "Emmy Noether",
+      "era": "1918 CE",
+      "yearSort": 1918,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "One of the deepest theorems in mathematical physics: every continuous symmetry of nature produces an exact conservation law — unifying *Ṛta*-like invariance with rigorous calculus.",
+      "verse": "Time Symmetry → Energy · Space Symmetry → Momentum · Rotation → Angular Momentum",
+      "verseTrans": "Because physics works the same today as yesterday, energy must be conserved.",
+      "classicalInsight": "Transforms the ancient intuition of cosmic regularity (*Ṛta*) into an exact, testable mathematical equivalence.",
+      "modernLink": "Underpins the Standard Model of particle physics, gauge theory, General Relativity, and Hamiltonian mechanics.",
+      "rigorNote": "Exact, universally proven mathematical theorem of physics.",
+      "takeaways": [
+        "Look for what *doesn’t* change to discover what *must* persist.",
+        "Symmetry is not decoration — it is nature’s operating grammar.",
+        "Simple invariances beat messy case-by-case patches."
+      ],
+      "related": [
+        "einstein-relativity",
+        "rigveda-hiranyagarbha",
+        "samkhya-karika"
+      ]
+    },
+    {
+      "id": "hofstadter-geb",
+      "title": "Gödel, Escher, Bach (Strange Loops)",
+      "script": "Self-Reference · Recursion · Awareness",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Consciousness & Mind",
+      "author": "Douglas Hofstadter",
+      "era": "1979 CE",
+      "yearSort": 1979,
+      "rigor": "Parallel",
+      "featured": false,
+      "summary": "Weaves formal logic, Bach’s fugues, Escher’s recursive art, and cognitive science to propose that self-awareness emerges from self-referential tangled hierarchies (“strange loops”).",
+      "verse": "Level N observes Level N → creates symbol ‘I’",
+      "verseTrans": "Mind noticing itself noticing creates a luminous mirror-loop.",
+      "classicalInsight": "Resonates strongly with Upaniṣadic self-inquiry (*Ko’ham?* — Who am I?) and the recursive witness-observer architecture in *Māṇḍūkya* and *Yoga*.",
+      "modernLink": "Connects computational recursion, metacognition, and emergent consciousness debates in AI and neuroscience.",
+      "rigorNote": "Influential philosophical-cognitive hypothesis, not yet a settled neural theory of consciousness.",
+      "takeaways": [
+        "Self-modeling gives systems extraordinary flexibility.",
+        "Recursion bridges formal rules and living creativity.",
+        "Playful cross-domain analogies spark breakthrough insight."
+      ],
+      "related": [
+        "godel-incompleteness",
+        "mandukya-upanishad",
+        "turing-computable"
+      ]
+    },
+    {
+      "id": "predictive-brain",
+      "title": "The Predictive Brain & Free Energy",
+      "script": "Active Inference · Surprise Minimization",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Consciousness & Mind",
+      "author": "Karl Friston & Andy Clark",
+      "era": "2010–2023 CE",
+      "yearSort": 2013,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Shows that the brain is not a passive camera — it continuously *projects* compressed predictions and updates them only where sensory prediction error (“surprise”) demands it.",
+      "verse": "Perception = Top-Down Prior + Bottom-Up Prediction Error",
+      "verseTrans": "We experience our brain’s best compressed model, continuously error-checked by the world.",
+      "classicalInsight": "Offers a clean modern window onto *Māyā* (measured mental projection) and *saṃskāra* (strong prior weights bending perception).",
+      "modernLink": "Unifies sensory neuroscience, motor control, placebo effects, meditation, and Bayesian AI.",
+      "rigorNote": "Leading mainstream framework in computational neuroscience; global Free Energy universality remains actively debated.",
+      "takeaways": [
+        "Ask: am I seeing raw data, or my rigid prior expectation?",
+        "Curiosity literally lowers chronic prediction stress.",
+        "Calm attention resets over-weighted threat priors."
+      ],
+      "related": [
+        "katha-upanishad",
+        "case-dmn-meditation",
+        "shannon-info"
+      ]
+    },
+    {
+      "id": "attention-paper",
+      "title": "Attention Is All You Need",
+      "script": "Softmax(QKᵀ / √dₖ) · V",
+      "tradition": "Modern Science",
+      "type": "Book",
+      "domain": "Linguistics & Logic",
+      "author": "Vaswani et al.",
+      "era": "2017 CE",
+      "yearSort": 2017,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Replaced rigid sequential recurrence with parallel relational *self-attention* — allowing every token in a passage to weigh its meaning against every other token simultaneously.",
+      "verse": "Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V",
+      "verseTrans": "Meaning arises from relational context across the entire sequence at once.",
+      "classicalInsight": "Remarkable structural echo of Bhartṛhari’s *Sphoṭa* (whole-sentence relational meaning) and interdependent framing.",
+      "modernLink": "Powers modern LLMs, protein folding (AlphaFold), multimodal reasoning, and scientific synthesis.",
+      "rigorNote": "Foundational verified computer-science paper; *Sphoṭa* is a philosophical parallel, not a precursor to matrix calculus.",
+      "takeaways": [
+        "Parallel relational weighting beats brittle step-by-step memory.",
+        "Context turns ambiguous words into sharp knowledge.",
+        "Cross-epoch comparison makes AI architectures intuitively clear."
+      ],
+      "related": [
+        "bhartrhari-vakyapadiya",
+        "panini-ashtadhyayi",
+        "shannon-info"
+      ]
+    },
+    {
+      "id": "case-iron-pillar",
+      "title": "The Iron Pillar of Delhi",
+      "script": "Case Study · Ancient Materials Science",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Acoustics & Architecture",
+      "author": "Metallurgical Corrosion Analysis (IIT Kanpur)",
+      "era": "c. 400 CE → 2026 CE",
+      "yearSort": 405,
+      "rigor": "Verified",
+      "featured": true,
+      "summary": "Standing outdoors for over 1,600 years with minimal rust, this 6-ton forge-welded wrought-iron column preserves a crystalline passive film born of high-phosphorus smelting.",
+      "verse": "Fe + High P (0.1–0.25%) + Low S → δ-FeOOH Passive Misawite Shield",
+      "classicalInsight": "Gupta-era smiths charcoal-smelted iron ore with limestone-free flux, retaining phosphorus that reacts gently with monsoon air.",
+      "modernLink": "Electron-microscopy studies (Balasubramaniam, IIT Kanpur) proved the thin hydrogen-phosphate-rich passive coating self-heals minor surface scratches.",
+      "rigorNote": "Fully peer-reviewed modern metallurgy — brilliant ancient craft plus atmospheric chemistry.",
+      "takeaways": [
+        "Materials longevity comes from controlled trace chemistry.",
+        "Passive protective layers beat thick painted barriers.",
+        "Traditional craft often encodes tacit empirical science."
+      ],
+      "related": [
+        "case-wootz-steel",
+        "stepwells-case"
+      ]
+    },
+    {
+      "id": "case-wootz-steel",
+      "title": "Wootz Steel & Nanotube Blades",
+      "script": "Case Study · Crucible Nanostructures",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Acoustics & Architecture",
+      "author": "Materials Science Dossier (Reibold et al.)",
+      "era": "c. 300 BCE → 2006 CE",
+      "yearSort": -150,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "South Indian ultra-high-carbon crucible steel (*ukku* / Damascus steel) achieved legendary edge strength and wavy bands — revealed by TEM imaging to house carbon nanotubes.",
+      "verse": "1.5% C Crucible Steel + Trace V/Mo → Cementite Nanowires in Martensite",
+      "classicalInsight": "Artisans sealed iron, wood charcoal, and specific leaf matter inside clay crucibles under tight thermal cycling.",
+      "modernLink": "2006 *Nature* electron microscopy detected encapsulated carbon nanotubes and cementite nanowires contributing to signature banding and micro-serration.",
+      "rigorNote": "Verified materials science; ancient smiths achieved this through empirical mastery rather than nanoscale theory.",
+      "takeaways": [
+        "Thermal cycling + trace dopants unlock emergent microstructures.",
+        "Ancient trade networks carried Indian metallurgy worldwide.",
+        "Reverse-engineering heritage tech inspires modern alloys."
+      ],
+      "related": [
+        "case-iron-pillar",
+        "stepwells-case"
+      ]
+    },
+    {
+      "id": "case-jantar-mantar",
+      "title": "Konark & Jantar Mantar Precision",
+      "script": "Case Study · Masonry Astronomy",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Cosmology & Physics",
+      "author": "Archaeoastronomy Engineering Review",
+      "era": "1250 / 1734 CE → Present",
+      "yearSort": 1734,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "From Konark’s shadow-telling temple wheels (13th c.) to Jaipur’s giant 27-meter *Samrāṭ Yantra* sundial (1734), monumental Indian masonry achieved astonishing naked-eye timekeeping.",
+      "verse": "Samrāṭ Yantra · Scale ≈ 27m → ~2-Second Local Solar Time Resolution",
+      "classicalInsight": "Scaling instruments up to building size physically magnifies angular resolution — reducing parallax error without glass lenses.",
+      "modernLink": "Confirmed solar-noon calibrations validate ~2-second solar-time accuracy at Jaipur’s *Samrāṭ Yantra* (UNESCO World Heritage Site).",
+      "rigorNote": "Verified architectural astronomy measurable today by any visitor with a stopwatch.",
+      "takeaways": [
+        "Big physical scale beats tiny shaky dials for naked-eye precision.",
+        "Align civic spaces with solar geometry for intuitive learning.",
+        "Accurate data collection precedes theoretical breakthroughs."
+      ],
+      "related": [
+        "aryabhatiya",
+        "bhaskara-siddhanta",
+        "stepwells-case"
+      ]
+    },
+    {
+      "id": "case-sushruta-1794",
+      "title": "Suśruta’s Flap in 1794 Europe",
+      "script": "Case Study · Surgical History Transfer",
+      "tradition": "Bridge",
+      "type": "Case Study",
+      "domain": "Medicine & Biology",
+      "author": "Medical History Dossier",
+      "era": "c. 600 BCE → 1794 CE → Today",
+      "yearSort": 1794,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Traces how a 1794 *Gentleman’s Magazine* report of a traditional Poona forehead-flap nasal reconstruction inspired Joseph Carpue (1814) and founded modern plastic surgery.",
+      "verse": "Suśruta Saṃhitā → Poona Practitioners (1794) → Carpue (1814) → Modern Flaps",
+      "classicalInsight": "Indian surgeons preserved living vascular pedicle techniques across centuries, training apprentices first on melons and lotus stalks.",
+      "modernLink": "Today’s paramedian forehead flap remains the gold-standard reconstructive technique for major nasal defects worldwide.",
+      "rigorNote": "Thoroughly verified medical history linking ancient Indian craft directly to modern surgical textbooks.",
+      "takeaways": [
+        "Pedicle blood-supply preservation is timeless surgical biology.",
+        "Oral/guild traditions can preserve life-saving science for millennia.",
+        "Respectful global knowledge exchange upgrades human health."
+      ],
+      "related": [
+        "sushruta-samhita",
+        "charaka-samhita"
+      ]
+    },
+    {
+      "id": "cheat-sulba-sqrt2",
+      "title": "Śulba √2 Convergence Engine",
+      "script": "Cheat Code · Ancient Numerical Series",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Mathematics & Computation",
+      "author": "Baudhāyana Śulba Sūtra (c. 800 BCE)",
+      "era": "800 BCE → Timeless",
+      "yearSort": -780,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Constructs √2 to five decimal accuracy using nothing but simple unit fractions — a brilliant intuitive lesson in converging numerical approximation.",
+      "verse": "√2 ≈ 1 + 1/3 + 1/(3·4) − 1/(3·4·34) = 1.414215686…",
+      "verseTrans": "True value: 1.414213562… — error is just 0.0000021 (0.00015%)!",
+      "classicalInsight": "Each fraction iteratively shaves off excess area from a slightly oversized square using pegged linen cords.",
+      "modernLink": "Directly previews Newton–Raphson convergence and modern floating-point square-root routines.",
+      "rigorNote": "100% mathematically verified! Explore step-by-step error decay in the Śulba √2 Lab.",
+      "takeaways": [
+        "Big error first, fine correction terms second.",
+        "Track residual error explicitly after every iteration.",
+        "Unit-fraction thinking boosts mental estimation speed."
+      ],
+      "related": [
+        "sulba-sutras",
+        "kerala-school"
+      ],
+      "labType": "sqrt2"
+    },
+    {
+      "id": "cheat-purvapaksha",
+      "title": "Pūrva-Pakṣa Steelman Protocol",
+      "script": "Cheat Code · Anti-Echo-Chamber Rule",
+      "tradition": "Vedic",
+      "type": "Cheat Code",
+      "domain": "Linguistics & Logic",
+      "author": "Classical Indian Debate Method",
+      "era": "Timeless Protocol",
+      "yearSort": 325,
+      "rigor": "Verified",
+      "featured": false,
+      "summary": "Before rejecting a colleague’s design, paper, or belief, pass the 3-step *Pūrva-Pakṣa* gate — dramatically sharpening engineering reviews and critical thinking.",
+      "verse": "1. Steelman (state their strongest case) → 2. Get ‘Yes, that’s my view’ → 3. Stress-test & synthesize",
+      "classicalInsight": "Prevents ego debates and forces genuine epistemic contact before critique.",
+      "modernLink": "Matches Anatol Rapoport’s rules for constructive criticism and high-trust scientific peer review.",
+      "rigorNote": "Immediately applicable in research, product strategy, leadership, and learning.",
+      "takeaways": [
+        "Write the strongest counter-case inside every memo you author.",
+        "Attack weak assumptions only after proving you understood the strong ones.",
+        "Synthesis beats victory in high-stakes truth seeking."
+      ],
+      "related": [
+        "vedanta-purvapaksha",
+        "cheat-nyaya-proof",
+        "nyaya-sutras"
+      ]
+    }
+  ],
+  "bridges": [
+    {
+      "id": "rta",
+      "sanskrit": "ऋत",
+      "term": "Ṛta",
+      "gloss": "Cosmic Order & Invariant Law",
+      "modern": "Physical Laws & Conservation Symmetries",
+      "source": "Rigveda (1.164, 10.190)",
+      "rigor": "Parallel",
+      "vedicDesc": "In the earliest Vedic strata, Ṛta denotes the dynamic, self-consistent order governing celestial cycles, seasons, light, and moral reciprocity — preceding personal deities.",
+      "modernDesc": "Parallels the scientific postulate that nature obeys universal, time-invariant symmetries (Noether’s theorem linking symmetry to conservation of energy, momentum, and charge).",
+      "limit": "Ṛta blends physical regularity with ethical harmony, whereas modern physics deliberately separates descriptive laws from normative human ethics."
+    },
+    {
+      "id": "shunya",
+      "sanskrit": "शून्य",
+      "term": "Śūnya",
+      "gloss": "Zero / Relational Emptiness",
+      "modern": "Zero Integer, Ground State & Identity Element",
+      "source": "Piṅgala, Brahmagupta (628 CE), Nāgārjuna",
+      "rigor": "Verified",
+      "vedicDesc": "Means both the arithmetic number zero (an empty place generating positional power) and philosophical emptiness — absence of isolated fixed essence.",
+      "modernDesc": "Direct ancestor of the algebraic additive identity `0`, coordinate origins, quantum vacuum ground states, and the `0` state of every digital bit.",
+      "limit": "Do not confuse arithmetic zero with “nothingness in physics”; a quantum vacuum still contains fluctuating field properties."
+    },
+    {
+      "id": "akasha",
+      "sanskrit": "आकाश",
+      "term": "Ākāśa",
+      "gloss": "Space / Substrate for Wave Propagation",
+      "modern": "Spacetime Manifold & Quantum Fields",
+      "source": "Chāndogya Upaniṣad, Vaiśeṣika Sūtras",
+      "rigor": "Caution",
+      "vedicDesc": "The subtle, pervasive fifth element (*pañcamahābhūta*) accommodating all spatial extension and traditionally associated with sound (*śabda*).",
+      "modernDesc": "Serves as a poetic analogue to continuous spacetime geometry or underlying fields whose local excitations manifest as particles and waves.",
+      "limit": "Ākāśa is NOT the disproven 19th-century luminiferous aether, nor does physics endorse “Akashic records” as a literal cloud database."
+    },
+    {
+      "id": "prana",
+      "sanskrit": "प्राण",
+      "term": "Prāṇa",
+      "gloss": "Vital Flow / Breath-Energy Axis",
+      "modern": "Bioenergetics (ATP), Respiration & Autonomic Tone",
+      "source": "Praśna Upaniṣad, Yoga Sūtras, Caraka Saṃhitā",
+      "rigor": "Parallel",
+      "vedicDesc": "Describes five directional functional flows governing inhalation, elimination, digestion/distribution, circulation, and upward speech/arousal.",
+      "modernDesc": "Functionally maps onto physiological energy transfer: oxygen-driven cellular respiration, metabolic homeostasis, and vagus-mediated autonomic nervous regulation.",
+      "limit": "There is no detected mysterious “vital fluid” outside biochemistry and bioelectricity — Prāṇa is best understood as a functional systems umbrella."
+    },
+    {
+      "id": "maya",
+      "sanskrit": "माया",
+      "term": "Māyā",
+      "gloss": "Measured Appearance / Model Overlay",
+      "modern": "Predictive Processing & Sensory Interface",
+      "source": "Śvetāśvatara Upaniṣad, Advaita Vedānta",
+      "rigor": "Caution",
+      "vedicDesc": "From root *mā* (“to measure”): the perceptual framework that divides seamless reality into finite labeled objects, borders, and durations.",
+      "modernDesc": "Resonates with Donald Hoffman’s interface theory and mainstream neuroscience (predictive coding): our brain renders a useful *compression* of physics, not raw reality itself.",
+      "limit": "“Interface” does not mean gravity stops working — physical consequences stay rigorously real at our interaction scale."
+    },
+    {
+      "id": "sphota",
+      "sanskrit": "स्फोट",
+      "term": "Sphoṭa",
+      "gloss": "Holistic Meaning Burst",
+      "modern": "Semantic Embeddings & Gestalt Processing",
+      "source": "Bhartṛhari’s Vākyapadīya (c. 5th c. CE)",
+      "rigor": "Parallel",
+      "vedicDesc": "Argues that a sentence’s meaning flashes into comprehension as one unified whole rather than simply concatenating isolated dictionary atoms.",
+      "modernDesc": "Strongly parallels contextual representation in modern neurolinguistics and transformer attention layers where full-context embeddings determine word meaning.",
+      "limit": "Philosophical theory of linguistic comprehension — not a claim that Bhartṛhari invented matrix multiplication."
+    },
+    {
+      "id": "samskara",
+      "sanskrit": "संस्कार",
+      "term": "Saṃskāra",
+      "gloss": "Latent Memory / Habit Imprint",
+      "modern": "Synaptic Plasticity & Prior Weights",
+      "source": "Yoga Sūtras (3.9–18), Sāṃkhya",
+      "rigor": "Parallel",
+      "vedicDesc": "Every repeated thought or action leaves a subtle groove (*saṃskāra*) that lowers the threshold for repeating the same pattern automatically.",
+      "modernDesc": "Mirrors Hebbian learning (“neurons that fire together wire together”), procedural basal-ganglia habits, and Bayesian prior weights.",
+      "limit": "The behavioral plasticity analogy is remarkably tight; traditional reincarnation-carryover claims remain metaphysical beliefs."
+    },
+    {
+      "id": "dharma",
+      "sanskrit": "धर्म",
+      "term": "Dharma",
+      "gloss": "Coherent Function / Sustaining Property",
+      "modern": "Homeostasis, Teleonomy & Robust Equilibrium",
+      "source": "Vaiśeṣika, Mahābhārata, Gītā",
+      "rigor": "Caution",
+      "vedicDesc": "From root *dhṛ* (“to uphold”): the intrinsic role or sustaining principle that keeps an organism, ecosystem, or society coherent under stress.",
+      "modernDesc": "Connects conceptually to systems viability, biological homeostasis, and aligned incentive engineering inside complex institutions.",
+      "limit": "Ethical concept requiring context-sensitive human judgment, not a single scalar equation."
+    },
+    {
+      "id": "karma",
+      "sanskrit": "कर्म",
+      "term": "Karma",
+      "gloss": "Action & Delayed Feedback Loop",
+      "modern": "Causal Dynamics & Compounding Policies",
+      "source": "Bṛhadāraṇyaka, Bhagavad Gītā, Yoga Sūtras",
+      "rigor": "Parallel",
+      "vedicDesc": "Literally means ‘action’ — every deliberate act sets in motion nested systemic consequences shaping future capacity and tendencies.",
+      "modernDesc": "Directly mirrors causal feedback loops, reinforcement-learning rewards over delayed horizons, and compounding habits in systems science.",
+      "limit": "Focus on observable behavioral and ecological feedback loops rather than unfalsifiable metaphysical scorekeeping."
+    },
+    {
+      "id": "agni",
+      "sanskrit": "अग्नि",
+      "term": "Agni",
+      "gloss": "Transformative Fire / Metabolism",
+      "modern": "Bioenergetics, Enzymes & Thermoregulation",
+      "source": "Rigveda 1.1, Caraka Saṃhitā",
+      "rigor": "Parallel",
+      "vedicDesc": "Opening word of the Rigveda: the universal transformer turning raw fuel into usable light, heat, digestion, and cognitive clarity.",
+      "modernDesc": "Functionally mirrors cellular oxidation (mitochondrial ATP production), enzymatic digestion, and metabolic flexibility.",
+      "limit": "Poetic unifying concept for chemical energy conversion — not a literal internal flame."
+    }
+  ],
+  "paths": [
+    {
+      "id": "path-physicist",
+      "title": "The Physicist’s Vedic Path",
+      "duration": "4 Folios · ~25 min",
+      "desc": "From cosmic humility to relativity, Schrödinger’s Upaniṣads, and separating genuine resonance from pop-quantum myth.",
+      "ids": [
+        "rigveda-nasadiya",
+        "einstein-relativity",
+        "schrodinger-life",
+        "case-quantum-pioneers"
+      ]
+    },
+    {
+      "id": "path-builder",
+      "title": "The Builder’s Math & Code Path",
+      "duration": "4 Folios · ~25 min",
+      "desc": "Trace how Sanskrit grammar, poetic binary bits, zero, and infinite series laid the bedrock for software and silicon.",
+      "ids": [
+        "panini-ashtadhyayi",
+        "case-panini-python",
+        "pingala-chandas",
+        "case-zero-silicon"
+      ]
+    },
+    {
+      "id": "path-mind",
+      "title": "The Mind & Longevity Path",
+      "duration": "4 Folios · ~20 min",
+      "desc": "Pair the Māṇḍūkya & Yoga Sūtras with circadian Nobel chronobiology, HRV breath pacing, and sleep neuroscience.",
+      "ids": [
+        "mandukya-upanishad",
+        "case-circadian",
+        "case-breath-hrv",
+        "walker-sleep"
+      ]
+    },
+    {
+      "id": "path-strategist",
+      "title": "The First-Principles Strategist",
+      "duration": "4 Folios · ~20 min",
+      "desc": "Mental-model cheat codes uniting Nyāya proofs, Gītā agency, Shannon signal filters, and Donella Meadows’ systems.",
+      "ids": [
+        "cheat-nyaya-proof",
+        "cheat-neti-occam",
+        "cheat-shannon-filter",
+        "meadows-systems"
+      ]
+    },
+    {
+      "id": "path-materials",
+      "title": "Ancient Engineering & Precision",
+      "duration": "4 Folios · ~20 min",
+      "desc": "Explore rust-resistant Delhi iron, nanotube Wootz steel, 2-second masonry sundials, and passive stepwell cooling.",
+      "ids": [
+        "case-iron-pillar",
+        "case-wootz-steel",
+        "case-jantar-mantar",
+        "stepwells-case"
+      ]
+    }
+  ]
+}
