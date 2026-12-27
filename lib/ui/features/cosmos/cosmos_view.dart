@@ -5,6 +5,7 @@ import '../../../domain/models/knowledge_models.dart';
 import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
 import '../../core/widgets/celestial_painter.dart';
+import '../../core/widgets/fluid_motion.dart';
 import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
@@ -152,119 +153,126 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                   bottom: false,
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(hPad, 12, hPad, 22),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Image.asset(
-                                'assets/images/app_icon.jpg',
-                                width: 32,
-                                height: 32,
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            const Expanded(
-                              child: Text(
-                                'JÑĀNA · ज्ञान',
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontFamily: JnanaFonts.display,
-                                  fontFamilyFallback: JnanaFonts.displayFallback,
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w600,
-                                  letterSpacing: 1.2,
-                                  color: JnanaColors.textPrimary,
+                    child: FluidEntrance(
+                      offsetY: 12,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: Image.asset(
+                                  'assets/images/app_icon.jpg',
+                                  width: 32,
+                                  height: 32,
                                 ),
                               ),
-                            ),
-                            LanguagePillBar(store: store, compact: true),
-                            const SizedBox(width: 6),
-                            IconButton.filled(
-                              style: IconButton.styleFrom(
-                                backgroundColor: Colors.black.withValues(alpha: 0.45),
-                                minimumSize: const Size(36, 36),
-                                padding: EdgeInsets.zero,
-                              ),
-                              onPressed: _openSurprise,
-                              tooltip: JnanaStrings.t(lang, 'आकस्मिक अध्याय', 'Surprise Folio'),
-                              icon: const Icon(
-                                Icons.shuffle_rounded,
-                                size: 18,
-                                color: JnanaColors.gold,
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: compact ? 28 : 42),
-                        Text(
-                          JnanaStrings.cosmosOverline(lang),
-                          style: textTheme.labelSmall?.copyWith(
-                            color: JnanaColors.gold,
-                            letterSpacing: 1.6,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          JnanaStrings.heroHeadline(lang),
-                          style: compact
-                              ? textTheme.headlineMedium?.copyWith(
-                                  fontSize: lang == AppLanguage.bilingual ? 22.5 : 27,
-                                  height: 1.24,
-                                )
-                              : textTheme.displaySmall?.copyWith(
-                                  fontSize: lang == AppLanguage.bilingual ? 28 : 34,
-                                  height: 1.2,
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  JnanaStrings.brandHeader(lang),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontFamily: JnanaFonts.display,
+                                    fontFamilyFallback: JnanaFonts.displayFallback,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    letterSpacing: 1.2,
+                                    color: JnanaColors.textPrimary,
+                                  ),
                                 ),
-                        ),
-                        const SizedBox(height: 10),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 420),
-                          child: Text(
-                            JnanaStrings.cosmosSubtitle(lang),
-                            style: textTheme.bodyMedium?.copyWith(
-                              color: JnanaColors.textPrimary.withValues(alpha: 0.86),
+                              ),
+                              LanguagePillBar(store: store, compact: true),
+                              const SizedBox(width: 6),
+                              IconButton.filled(
+                                style: IconButton.styleFrom(
+                                  backgroundColor: Colors.black.withValues(alpha: 0.45),
+                                  minimumSize: const Size(36, 36),
+                                  padding: EdgeInsets.zero,
+                                ),
+                                onPressed: _openSurprise,
+                                tooltip: JnanaStrings.t(lang, 'आकस्मिक अध्याय', 'Surprise Folio'),
+                                icon: const Icon(
+                                  Icons.shuffle_rounded,
+                                  size: 18,
+                                  color: JnanaColors.gold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: compact ? 28 : 42),
+                          Text(
+                            JnanaStrings.cosmosOverline(lang),
+                            style: textTheme.labelSmall?.copyWith(
+                              color: JnanaColors.gold,
+                              letterSpacing: 1.6,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                        ),
-                        const SizedBox(height: 18),
-                        Wrap(
-                          spacing: 10,
-                          runSpacing: 8,
-                          children: [
-                            FilledButton.icon(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: JnanaColors.gold,
-                                foregroundColor: const Color(0xFF141008),
-                                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                              ),
-                              onPressed: () => widget.onJumpTab(1),
-                              icon: const Icon(Icons.menu_book_rounded, size: 18),
-                              label: Text(
-                                JnanaStrings.t(lang, 'ग्रंथालय खोलें', 'Enter Library'),
+                          const SizedBox(height: 8),
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 220),
+                            child: Text(
+                              JnanaStrings.heroHeadline(lang),
+                              key: ValueKey('hero-${lang.name}'),
+                              style: compact
+                                  ? textTheme.headlineMedium?.copyWith(
+                                      fontSize: lang == AppLanguage.bilingual ? 22.5 : 27,
+                                      height: 1.24,
+                                    )
+                                  : textTheme.displaySmall?.copyWith(
+                                      fontSize: lang == AppLanguage.bilingual ? 28 : 34,
+                                      height: 1.2,
+                                    ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 420),
+                            child: Text(
+                              JnanaStrings.cosmosSubtitle(lang),
+                              style: textTheme.bodyMedium?.copyWith(
+                                color: JnanaColors.textPrimary.withValues(alpha: 0.86),
                               ),
                             ),
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                foregroundColor: JnanaColors.textPrimary,
-                                side: const BorderSide(color: JnanaColors.goldLine),
-                                backgroundColor: Colors.black.withValues(alpha: 0.34),
-                                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                          ),
+                          const SizedBox(height: 18),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 8,
+                            children: [
+                              FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: JnanaColors.gold,
+                                  foregroundColor: const Color(0xFF141008),
+                                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                                ),
+                                onPressed: () => widget.onJumpTab(1),
+                                icon: const Icon(Icons.menu_book_rounded, size: 18),
+                                label: Text(
+                                  JnanaStrings.t(lang, 'ग्रंथालय खोलें', 'Enter Library'),
+                                ),
                               ),
-                              onPressed: () => widget.onJumpTab(2),
-                              icon: const Icon(Icons.science_rounded, size: 18),
-                              label: Text(
-                                JnanaStrings.t(lang, '6 प्रयोगशालाएँ', '6 Live Labs'),
+                              OutlinedButton.icon(
+                                style: OutlinedButton.styleFrom(
+                                  foregroundColor: JnanaColors.textPrimary,
+                                  side: const BorderSide(color: JnanaColors.goldLine),
+                                  backgroundColor: Colors.black.withValues(alpha: 0.34),
+                                  padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                                ),
+                                onPressed: () => widget.onJumpTab(2),
+                                icon: const Icon(Icons.science_rounded, size: 18),
+                                label: Text(
+                                  JnanaStrings.t(lang, '6 प्रयोगशालाएँ', '6 Live Labs'),
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ],
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -273,17 +281,20 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
           ),
         ),
 
-        // Compact Metrics Strip (Guaranteed zero truncation on 360dp phones)
+        // Compact Metrics Strip
         SliverToBoxAdapter(
           child: Padding(
             padding: EdgeInsets.fromLTRB(hPad, 4, hPad, 24),
-            child: Row(
-              children: [
-                _StatCell('$scriptureCount', JnanaStrings.t(lang, 'शास्त्र', 'Scriptures')),
-                _StatCell('$booksCount', JnanaStrings.t(lang, 'ग्रंथ/पुस्तकें', 'Books')),
-                _StatCell('${store.caseStudies.length}', JnanaStrings.statCases(lang)),
-                _StatCell('${store.allEntries.length}', JnanaStrings.statVerifiedSources(lang)),
-              ],
+            child: FluidEntrance(
+              delayIndex: 1,
+              child: Row(
+                children: [
+                  _StatCell('$scriptureCount', JnanaStrings.t(lang, 'शास्त्र', 'Scriptures')),
+                  _StatCell('$booksCount', JnanaStrings.t(lang, 'ग्रंथ/पुस्तकें', 'Books')),
+                  _StatCell('${store.caseStudies.length}', JnanaStrings.statCases(lang)),
+                  _StatCell('${store.allEntries.length}', JnanaStrings.statVerifiedSources(lang)),
+                ],
+              ),
             ),
           ),
         ),
@@ -314,7 +325,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: compact ? 290 : 272,
+            height: compact ? 294 : 276,
             child: PageView.builder(
               controller: _spotlightCtrl,
               itemCount: featured.length,
@@ -327,7 +338,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                   scale: scale,
                   child: Padding(
                     padding: const EdgeInsets.only(right: 12),
-                    child: InkWell(
+                    child: FluidTapScale(
                       borderRadius: BorderRadius.circular(22),
                       onTap: () => openFolioReader(
                         context,
@@ -388,11 +399,17 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                                         background: rigor.$1,
                                         foreground: rigor.$2,
                                       ),
+                                      if (e.pageCount > 1)
+                                        PillBadge(
+                                          label: JnanaStrings.pagesBadge(lang, e.pageCount),
+                                          background: Colors.black.withValues(alpha: 0.52),
+                                          foreground: JnanaColors.gold,
+                                        ),
                                     ],
                                   ),
                                   const Spacer(),
                                   Text(
-                                    e.era,
+                                    e.displayEra(lang),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
@@ -437,7 +454,8 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
               children: [
                 for (var i = 0; i < math.min(featured.length, 10); i++)
                   AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     height: 5,
                     width: (_spotlightPage.round() == i) ? 18 : 5,
@@ -484,7 +502,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                 final count = store.countForDomain(p.domain);
                 return SizedBox(
                   width: 164,
-                  child: InkWell(
+                  child: FluidTapScale(
                     borderRadius: BorderRadius.circular(18),
                     onTap: () => widget.onSelectDomain(p.domain),
                     child: ClipRRect(
@@ -605,7 +623,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
         ),
         SliverToBoxAdapter(
           child: SizedBox(
-            height: 184,
+            height: 186,
             child: ListView.separated(
               padding: EdgeInsets.symmetric(horizontal: hPad),
               scrollDirection: Axis.horizontal,
@@ -615,7 +633,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                 final e = timeline[i];
                 return SizedBox(
                   width: 236,
-                  child: InkWell(
+                  child: FluidTapScale(
                     borderRadius: BorderRadius.circular(16),
                     onTap: () => openFolioReader(
                       context,
@@ -637,7 +655,7 @@ class _CosmosViewState extends State<CosmosView> with SingleTickerProviderStateM
                             children: [
                               Expanded(
                                 child: Text(
-                                  e.era,
+                                  e.displayEra(lang),
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
                                     fontFamily: JnanaFonts.mono,

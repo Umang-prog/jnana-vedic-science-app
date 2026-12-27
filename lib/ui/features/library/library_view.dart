@@ -3,6 +3,7 @@ import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
 import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/fluid_motion.dart';
 import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
@@ -96,7 +97,7 @@ class _LibraryViewState extends State<LibraryView> {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  JnanaStrings.t(lang, 'क्रम (SORT)', 'SORT ORDER'),
+                  JnanaStrings.t(lang, 'अध्ययन क्रम', 'SORT ORDER'),
                   style: const TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1),
                 ),
                 const SizedBox(height: 8),
@@ -104,18 +105,13 @@ class _LibraryViewState extends State<LibraryView> {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
-                    for (final s in [
-                      ('featured', JnanaStrings.t(lang, 'चयनित', 'Curated')),
-                      ('bce', JnanaStrings.t(lang, 'प्राचीनतम पहले', 'Oldest First')),
-                      ('ce', JnanaStrings.t(lang, 'नवीनतम पहले', 'Newest First')),
-                      ('title', JnanaStrings.t(lang, 'नाम अनुसार', 'Title')),
-                    ])
+                    for (final s in ['featured', 'bce', 'ce', 'title'])
                       ChoiceChip(
-                        label: Text(s.$2, style: const TextStyle(fontSize: 12)),
-                        selected: _sort == s.$1,
+                        label: Text(JnanaStrings.sortLabel(lang, s), style: const TextStyle(fontSize: 12)),
+                        selected: _sort == s,
                         selectedColor: JnanaColors.goldSoft,
                         onSelected: (_) {
-                          setState(() => _sort = s.$1);
+                          setState(() => _sort = s);
                           setSheet(() {});
                         },
                       ),
@@ -123,7 +119,7 @@ class _LibraryViewState extends State<LibraryView> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  JnanaStrings.t(lang, 'ज्ञान क्षेत्र (DOMAIN)', 'DOMAIN'),
+                  JnanaStrings.t(lang, 'ज्ञान क्षेत्र', 'DOMAIN'),
                   style: const TextStyle(fontSize: 11, color: JnanaColors.gold, letterSpacing: 1),
                 ),
                 const SizedBox(height: 8),
@@ -150,7 +146,7 @@ class _LibraryViewState extends State<LibraryView> {
                 ),
                 const SizedBox(height: 16),
                 Text(
-                  JnanaStrings.t(lang, 'परंपरा (TRADITION)', 'TRADITION'),
+                  JnanaStrings.t(lang, 'परंपरा', 'TRADITION'),
                   style: const TextStyle(fontSize: 11, color: JnanaColors.teal, letterSpacing: 1),
                 ),
                 const SizedBox(height: 8),
@@ -210,7 +206,7 @@ class _LibraryViewState extends State<LibraryView> {
       if (_domain != 'All' && e.domain != _domain) return false;
       if (q.isNotEmpty) {
         final hay =
-            '${e.title} ${e.titleHi} ${e.script} ${e.author} ${e.summary} ${e.summaryHi} ${e.domain} ${e.domainHi} ${e.verse} ${e.modernLink} ${e.modernLinkHi} ${e.sourceRef}'
+            '${e.title} ${e.titleHi} ${e.script} ${e.scriptHi} ${e.author} ${e.authorHi} ${e.summary} ${e.summaryHi} ${e.domain} ${e.domainHi} ${e.verse} ${e.modernLink} ${e.modernLinkHi} ${e.sourceRef} ${e.sourceRefHi}'
                 .toLowerCase();
         if (!hay.contains(q)) return false;
       }
@@ -237,140 +233,143 @@ class _LibraryViewState extends State<LibraryView> {
           SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.fromLTRB(hPad, 14, hPad, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              JnanaStrings.t(lang, 'ग्रंथागार', 'MASTER CATALOG'),
-                              style: textTheme.labelSmall?.copyWith(
-                                color: JnanaColors.gold,
-                                letterSpacing: 1.4,
-                              ),
-                            ),
-                            Text(
-                              JnanaStrings.libraryTitle(lang),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: textTheme.headlineMedium?.copyWith(
-                                fontSize: lang == AppLanguage.bilingual ? 22 : 25,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      LanguagePillBar(store: store, compact: true),
-                    ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    JnanaStrings.entriesCount(lang, list.length),
-                    style: const TextStyle(
-                      fontFamily: JnanaFonts.mono,
-                      fontSize: 11.5,
-                      color: JnanaColors.textMuted,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _searchCtrl,
-                          onChanged: (v) => setState(() => _query = v),
-                          decoration: InputDecoration(
-                            hintText: JnanaStrings.searchHint(lang),
-                            prefixIcon: const Icon(Icons.search_rounded, size: 20),
-                            suffixIcon: _query.isNotEmpty
-                                ? IconButton(
-                                    onPressed: () {
-                                      _searchCtrl.clear();
-                                      setState(() => _query = '');
-                                    },
-                                    icon: const Icon(Icons.close_rounded, size: 18),
-                                  )
-                                : null,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      IconButton.filledTonal(
-                        style: IconButton.styleFrom(
-                          backgroundColor: hasExtraFilter ? JnanaColors.goldSoft : JnanaColors.surface,
-                          foregroundColor: hasExtraFilter ? JnanaColors.gold : JnanaColors.textPrimary,
-                          padding: const EdgeInsets.all(13),
-                          side: BorderSide(
-                            color: hasExtraFilter ? JnanaColors.gold : JnanaColors.border,
-                          ),
-                        ),
-                        onPressed: _openDomainFilter,
-                        icon: const Icon(Icons.tune_rounded, size: 20),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  SizedBox(
-                    height: 36,
-                    child: ListView(
-                      scrollDirection: Axis.horizontal,
+              child: FluidEntrance(
+                offsetY: 10,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       children: [
-                        for (final t in ['All', 'Scripture', 'Treatise', 'Book', 'Case Study', 'Cheat Code'])
-                          Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: ChoiceChip(
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                JnanaStrings.t(lang, 'ग्रंथागार', 'MASTER CATALOG'),
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: JnanaColors.gold,
+                                  letterSpacing: 1.4,
+                                ),
+                              ),
+                              Text(
+                                JnanaStrings.libraryTitle(lang),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: textTheme.headlineMedium?.copyWith(
+                                  fontSize: lang == AppLanguage.bilingual ? 22 : 25,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        LanguagePillBar(store: store, compact: true),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      JnanaStrings.entriesCount(lang, list.length),
+                      style: const TextStyle(
+                        fontFamily: JnanaFonts.mono,
+                        fontSize: 11.5,
+                        color: JnanaColors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _searchCtrl,
+                            onChanged: (v) => setState(() => _query = v),
+                            decoration: InputDecoration(
+                              hintText: JnanaStrings.searchHint(lang),
+                              prefixIcon: const Icon(Icons.search_rounded, size: 20),
+                              suffixIcon: _query.isNotEmpty
+                                  ? IconButton(
+                                      onPressed: () {
+                                        _searchCtrl.clear();
+                                        setState(() => _query = '');
+                                      },
+                                      icon: const Icon(Icons.close_rounded, size: 18),
+                                    )
+                                  : null,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        IconButton.filledTonal(
+                          style: IconButton.styleFrom(
+                            backgroundColor: hasExtraFilter ? JnanaColors.goldSoft : JnanaColors.surface,
+                            foregroundColor: hasExtraFilter ? JnanaColors.gold : JnanaColors.textPrimary,
+                            padding: const EdgeInsets.all(13),
+                            side: BorderSide(
+                              color: hasExtraFilter ? JnanaColors.gold : JnanaColors.border,
+                            ),
+                          ),
+                          onPressed: _openDomainFilter,
+                          icon: const Icon(Icons.tune_rounded, size: 20),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 36,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: [
+                          for (final t in ['All', 'Scripture', 'Treatise', 'Book', 'Case Study', 'Cheat Code'])
+                            Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: ChoiceChip(
+                                label: Text(
+                                  JnanaStrings.typeLabel(lang, t),
+                                  style: const TextStyle(fontSize: 12),
+                                ),
+                                selected: _type == t,
+                                selectedColor: JnanaColors.goldSoft,
+                                backgroundColor: JnanaColors.surface,
+                                side: BorderSide(
+                                  color: _type == t ? JnanaColors.gold : JnanaColors.border,
+                                ),
+                                onSelected: (_) => setState(() => _type = t),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (hasExtraFilter) ...[
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          if (_domain != 'All')
+                            InputChip(
                               label: Text(
-                                JnanaStrings.typeLabel(lang, t),
-                                style: const TextStyle(fontSize: 12),
+                                JnanaStrings.domainLabel(lang, _domain),
+                                style: const TextStyle(fontSize: 11.5),
                               ),
-                              selected: _type == t,
-                              selectedColor: JnanaColors.goldSoft,
-                              backgroundColor: JnanaColors.surface,
-                              side: BorderSide(
-                                color: _type == t ? JnanaColors.gold : JnanaColors.border,
+                              onDeleted: () => setState(() => _domain = 'All'),
+                            ),
+                          if (_tradition != 'All')
+                            InputChip(
+                              label: Text(
+                                JnanaStrings.traditionLabel(lang, _tradition),
+                                style: const TextStyle(fontSize: 11.5),
                               ),
-                              onSelected: (_) => setState(() => _type = t),
+                              onDeleted: () => setState(() => _tradition = 'All'),
                             ),
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (hasExtraFilter) ...[
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: [
-                        if (_domain != 'All')
-                          InputChip(
-                            label: Text(
-                              JnanaStrings.domainLabel(lang, _domain),
-                              style: const TextStyle(fontSize: 11.5),
+                          if (_sort != 'featured')
+                            InputChip(
+                              label: Text(JnanaStrings.sortLabel(lang, _sort), style: const TextStyle(fontSize: 11.5)),
+                              onDeleted: () => setState(() => _sort = 'featured'),
                             ),
-                            onDeleted: () => setState(() => _domain = 'All'),
-                          ),
-                        if (_tradition != 'All')
-                          InputChip(
-                            label: Text(
-                              JnanaStrings.traditionLabel(lang, _tradition),
-                              style: const TextStyle(fontSize: 11.5),
-                            ),
-                            onDeleted: () => setState(() => _tradition = 'All'),
-                          ),
-                        if (_sort != 'featured')
-                          InputChip(
-                            label: Text(_sort, style: const TextStyle(fontSize: 11.5)),
-                            onDeleted: () => setState(() => _sort = 'featured'),
-                          ),
-                      ],
-                    ),
+                        ],
+                      ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
@@ -423,7 +422,7 @@ class _LibraryViewState extends State<LibraryView> {
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  mainAxisExtent: 162,
+                  mainAxisExtent: 164,
                 ),
                 itemBuilder: (context, i) => _LibraryFolioTile(
                   entry: list[i],
@@ -485,7 +484,7 @@ class _LibraryFolioTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final rigor = JnanaColors.rigorStyle(entry.rigor);
-    return InkWell(
+    return FluidTapScale(
       borderRadius: BorderRadius.circular(18),
       onTap: onTap,
       child: Container(
@@ -519,6 +518,26 @@ class _LibraryFolioTile extends StatelessWidget {
                           ),
                         ),
                       ),
+                      if (entry.pageCount > 1)
+                        Positioned(
+                          left: 6,
+                          bottom: 6,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                            decoration: BoxDecoration(
+                              color: Colors.black.withValues(alpha: 0.72),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              JnanaStrings.pagesBadge(lang, entry.pageCount),
+                              style: const TextStyle(
+                                fontFamily: JnanaFonts.mono,
+                                fontSize: 9.5,
+                                color: JnanaColors.gold,
+                              ),
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
@@ -577,7 +596,7 @@ class _LibraryFolioTile extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Text(
-                              entry.era,
+                              entry.displayEra(lang),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(

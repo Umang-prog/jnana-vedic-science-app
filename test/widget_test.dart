@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Corpus loads 108 verified bilingual entries, 14 bridges, and 7 paths', () async {
+  test('Corpus & 108 deep monographs load with Hindi parity & verified sources', () async {
     SharedPreferences.setMockInitialValues({});
     final store = ArchiveStore();
     await store.init();
@@ -26,13 +26,23 @@ void main() {
     for (final e in store.allEntries) {
       expect(e.sourceRef.trim(), isNotEmpty, reason: 'Missing sourceRef on ${e.id}');
       expect(e.titleHi.trim(), isNotEmpty, reason: 'Missing titleHi on ${e.id}');
+      expect(e.eraHi.trim(), isNotEmpty, reason: 'Missing eraHi on ${e.id}');
+      expect(e.authorHi.trim(), isNotEmpty, reason: 'Missing authorHi on ${e.id}');
       expect(e.summaryHi.trim(), isNotEmpty, reason: 'Missing summaryHi on ${e.id}');
-      expect(e.classicalInsightHi.trim(), isNotEmpty, reason: 'Missing classicalInsightHi on ${e.id}');
-      expect(e.modernLinkHi.trim(), isNotEmpty, reason: 'Missing modernLinkHi on ${e.id}');
+      expect(e.pageCount, greaterThanOrEqualTo(15), reason: 'Too few pages on ${e.id}');
     }
+
+    // Verify lazy-loaded multi-page monograph loading
+    final sample = await store.loadMonograph('rigveda-nasadiya');
+    expect(sample, isNotNull);
+    expect(sample!.pages.length, greaterThanOrEqualTo(18));
+    expect(sample.chapters.length, greaterThanOrEqualTo(4));
+    expect(sample.pages.first.bodyHi.trim(), isNotEmpty);
+    expect(sample.sources, isNotEmpty);
 
     for (final b in store.bridges) {
       expect(b.termHi.trim(), isNotEmpty, reason: 'Missing termHi on ${b.id}');
+      expect(b.sourceHi.trim(), isNotEmpty, reason: 'Missing sourceHi on ${b.id}');
       expect(b.vedicDescHi.trim(), isNotEmpty, reason: 'Missing vedicDescHi on ${b.id}');
       expect(b.modernDescHi.trim(), isNotEmpty, reason: 'Missing modernDescHi on ${b.id}');
     }
@@ -43,7 +53,7 @@ void main() {
     }
   });
 
-  testWidgets('All 5 tabs & FolioReader fit 360x780 in Bilingual & Hindi modes without overflow', (tester) async {
+  testWidgets('All 5 tabs & paginated FolioReader fit 360x780 in Bilingual & Hindi modes', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final store = ArchiveStore();
     await tester.runAsync(store.init);
@@ -64,28 +74,27 @@ void main() {
         ),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 500));
     expect(tester.takeException(), isNull);
 
     // Tap through all 5 tabs in Bilingual (default) mode
     for (final label in ['ग्रंथालय', 'प्रयोग', 'सेतु', 'संग्रह', 'ब्रह्माण्ड']) {
       await tester.tap(find.text(label).last);
-      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 350));
       expect(tester.takeException(), isNull, reason: 'Bilingual overflow on tab: $label');
     }
 
     // Switch to pure Hindi mode and tap through all 5 tabs
     await tester.runAsync(() => store.setLanguage(AppLanguage.hindi));
-    await tester.pump(const Duration(milliseconds: 150));
+    await tester.pump(const Duration(milliseconds: 200));
     expect(store.language, AppLanguage.hindi);
     for (final label in ['ग्रंथालय', 'प्रयोग', 'सेतु', 'संग्रह', 'ब्रह्माण्ड']) {
       await tester.tap(find.text(label).last);
-      await tester.pump(const Duration(milliseconds: 250));
+      await tester.pump(const Duration(milliseconds: 350));
       expect(tester.takeException(), isNull, reason: 'Hindi overflow on tab: $label');
     }
 
-    // Open a FolioReaderScreen in Bilingual + Parchment mode
-    await tester.runAsync(() => store.setLanguage(AppLanguage.bilingual));
+    // Open a FolioReaderScreen, wait for monograph load, and toggle Parchment mode
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(
@@ -102,11 +111,12 @@ void main() {
         ),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 120)));
+    await tester.pump(const Duration(milliseconds: 400));
     expect(tester.takeException(), isNull);
 
     await tester.runAsync(store.toggleParchmentMode);
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 300));
     expect(store.parchmentMode, isTrue);
     expect(tester.takeException(), isNull);
   });

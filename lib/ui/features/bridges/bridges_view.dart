@@ -3,6 +3,7 @@ import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
 import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/fluid_motion.dart';
 import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
@@ -46,71 +47,82 @@ class _BridgesViewState extends State<BridgesView> {
         controller: widget.scrollController,
         padding: EdgeInsets.fromLTRB(hPad, 14, hPad, JnanaLayout.bottomNavClearance(context)),
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
+          FluidEntrance(
+            offsetY: 10,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      _mode == 0
-                          ? JnanaStrings.bridgesOverline(lang)
-                          : JnanaStrings.t(lang, 'प्रकरण अध्ययन डोज़ियर', 'EMPIRICAL DOSSIERS'),
-                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.3),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _mode == 0
+                                ? JnanaStrings.bridgesOverline(lang)
+                                : JnanaStrings.t(lang, 'प्रकरण अध्ययन डोज़ियर', 'EMPIRICAL DOSSIERS'),
+                            style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.3),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            _mode == 0
+                                ? JnanaStrings.bridgesTitle(lang)
+                                : JnanaStrings.t(lang, 'प्रमाणित प्रकरण अध्ययन', 'Verified Case Studies'),
+                            style: textTheme.headlineMedium?.copyWith(fontSize: 22),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      _mode == 0
-                          ? JnanaStrings.bridgesTitle(lang)
-                          : JnanaStrings.t(lang, 'प्रमाणित प्रकरण अध्ययन', 'Verified Case Studies'),
-                      style: textTheme.headlineMedium?.copyWith(fontSize: 22),
-                    ),
+                    const SizedBox(width: 8),
+                    LanguagePillBar(store: store, compact: true),
                   ],
                 ),
-              ),
-              const SizedBox(width: 8),
-              LanguagePillBar(store: store, compact: true),
-            ],
-          ),
-          const SizedBox(height: 12),
-          SegmentedButton<int>(
-            segments: [
-              ButtonSegment(
-                value: 0,
-                label: Text(
-                  '${JnanaStrings.t(lang, 'ज्ञान-सेतु', 'Bridges')} (${bridges.length})',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                const SizedBox(height: 12),
+                SegmentedButton<int>(
+                  segments: [
+                    ButtonSegment(
+                      value: 0,
+                      label: Text(
+                        '${JnanaStrings.t(lang, 'ज्ञान-सेतु', 'Bridges')} (${bridges.length})',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    ButtonSegment(
+                      value: 1,
+                      label: Text(
+                        '${JnanaStrings.t(lang, 'प्रकरण', 'Cases')} (${allCases.length})',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                  selected: {_mode},
+                  style: ButtonStyle(
+                    backgroundColor: WidgetStateProperty.resolveWith((states) {
+                      if (states.contains(WidgetState.selected)) return JnanaColors.goldSoft;
+                      return JnanaColors.surface;
+                    }),
+                    foregroundColor: WidgetStateProperty.resolveWith((states) {
+                      if (states.contains(WidgetState.selected)) return JnanaColors.gold;
+                      return JnanaColors.textMuted;
+                    }),
+                  ),
+                  onSelectionChanged: (s) => setState(() => _mode = s.first),
                 ),
-              ),
-              ButtonSegment(
-                value: 1,
-                label: Text(
-                  '${JnanaStrings.t(lang, 'प्रकरण', 'Cases')} (${allCases.length})',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-            ],
-            selected: {_mode},
-            style: ButtonStyle(
-              backgroundColor: WidgetStateProperty.resolveWith((states) {
-                if (states.contains(WidgetState.selected)) return JnanaColors.goldSoft;
-                return JnanaColors.surface;
-              }),
-              foregroundColor: WidgetStateProperty.resolveWith((states) {
-                if (states.contains(WidgetState.selected)) return JnanaColors.gold;
-                return JnanaColors.textMuted;
-              }),
+              ],
             ),
-            onSelectionChanged: (s) => setState(() => _mode = s.first),
           ),
           const SizedBox(height: 18),
-          if (_mode == 0 && bridges.isNotEmpty)
-            _buildBridgeExplorer(context, bridges, lang)
-          else
-            _buildCaseList(context, cases, lang),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 240),
+            switchInCurve: Curves.easeOutCubic,
+            child: (_mode == 0 && bridges.isNotEmpty)
+                ? _buildBridgeExplorer(context, bridges, lang)
+                : _buildCaseList(context, cases, lang),
+          ),
         ],
       ),
     );
@@ -122,6 +134,7 @@ class _BridgesViewState extends State<BridgesView> {
     final textTheme = Theme.of(context).textTheme;
 
     return Column(
+      key: const ValueKey('mode-bridges'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -155,6 +168,17 @@ class _BridgesViewState extends State<BridgesView> {
         const SizedBox(height: 16),
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 260),
+          switchInCurve: Curves.easeOutCubic,
+          transitionBuilder: (child, anim) => FadeTransition(
+            opacity: anim,
+            child: SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(0, 0.025),
+                end: Offset.zero,
+              ).animate(anim),
+              child: child,
+            ),
+          ),
           child: Container(
             key: ValueKey('${b.id}-${lang.name}'),
             padding: const EdgeInsets.all(20),
@@ -177,7 +201,7 @@ class _BridgesViewState extends State<BridgesView> {
                       foreground: rig.$2,
                     ),
                     Text(
-                      b.source.toUpperCase(),
+                      b.displaySource(lang).toUpperCase(),
                       style: const TextStyle(
                         fontSize: 10.5,
                         color: JnanaColors.gold,
@@ -225,6 +249,7 @@ class _BridgesViewState extends State<BridgesView> {
 
   Widget _buildCaseList(BuildContext context, List<KnowledgeEntry> cases, AppLanguage lang) {
     return Column(
+      key: const ValueKey('mode-cases'),
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
@@ -253,7 +278,7 @@ class _BridgesViewState extends State<BridgesView> {
         for (final c in cases)
           Padding(
             padding: const EdgeInsets.only(bottom: 14),
-            child: InkWell(
+            child: FluidTapScale(
               borderRadius: BorderRadius.circular(20),
               onTap: () => openFolioReader(
                 context,
@@ -306,7 +331,7 @@ class _BridgesViewState extends State<BridgesView> {
                                   const SizedBox(width: 8),
                                   Expanded(
                                     child: Text(
-                                      c.era,
+                                      c.displayEra(lang),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       textAlign: TextAlign.right,
@@ -344,10 +369,10 @@ class _BridgesViewState extends State<BridgesView> {
                               maxLines: 3,
                               style: const TextStyle(fontSize: 13, height: 1.48, color: JnanaColors.textMuted),
                             ),
-                            if (c.sourceRef.isNotEmpty) ...[
+                            if (c.displaySourceRef(lang).isNotEmpty) ...[
                               const SizedBox(height: 8),
                               Text(
-                                c.sourceRef,
+                                c.displaySourceRef(lang),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(

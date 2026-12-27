@@ -21,7 +21,7 @@ enum AppLanguage {
       case AppLanguage.bilingual:
         return 'हिन्दी / English';
       case AppLanguage.hindi:
-        return 'हिन्दी (Hindi)';
+        return 'हिन्दी';
       case AppLanguage.english:
         return 'English';
     }
@@ -68,6 +68,7 @@ class KnowledgeEntry {
     required this.title,
     this.titleHi = '',
     required this.script,
+    this.scriptHi = '',
     required this.tradition,
     this.traditionHi = '',
     required this.type,
@@ -75,9 +76,12 @@ class KnowledgeEntry {
     required this.domain,
     this.domainHi = '',
     required this.author,
+    this.authorHi = '',
     required this.era,
+    this.eraHi = '',
     required this.yearSort,
     this.sourceRef = '',
+    this.sourceRefHi = '',
     required this.rigor,
     required this.featured,
     required this.summary,
@@ -95,6 +99,8 @@ class KnowledgeEntry {
     this.takeawaysHi = const [],
     this.related = const [],
     this.labType,
+    this.pageCount = 1,
+    this.wordCount = 0,
     this.isCustom = false,
   });
 
@@ -102,6 +108,7 @@ class KnowledgeEntry {
   final String title;
   final String titleHi;
   final String script;
+  final String scriptHi;
   final String tradition;
   final String traditionHi;
   final String type;
@@ -109,9 +116,12 @@ class KnowledgeEntry {
   final String domain;
   final String domainHi;
   final String author;
+  final String authorHi;
   final String era;
+  final String eraHi;
   final int yearSort;
   final String sourceRef;
+  final String sourceRefHi;
   final String rigor;
   final bool featured;
   final String summary;
@@ -129,6 +139,8 @@ class KnowledgeEntry {
   final List<String> takeawaysHi;
   final List<String> related;
   final String? labType;
+  final int pageCount;
+  final int wordCount;
   final bool isCustom;
 
   String displayTitle(AppLanguage lang) =>
@@ -141,6 +153,12 @@ class KnowledgeEntry {
     if (titleHi.isEmpty || titleHi == title) return null;
     return title;
   }
+
+  String displayScript(AppLanguage lang) => _pickSingle(script, scriptHi, lang);
+  String displayAuthor(AppLanguage lang) => _pickSingle(author, authorHi, lang);
+  String displayEra(AppLanguage lang) => _pickSingle(era, eraHi, lang);
+  String displaySourceRef(AppLanguage lang) =>
+      _pickSingle(sourceRef, sourceRefHi, lang);
 
   String displaySummary(AppLanguage lang) => _joinProse(summary, summaryHi, lang);
 
@@ -217,6 +235,7 @@ class KnowledgeEntry {
       title: (json['title'] ?? '').toString(),
       titleHi: (json['titleHi'] ?? '').toString(),
       script: (json['script'] ?? '').toString(),
+      scriptHi: (json['scriptHi'] ?? '').toString(),
       tradition: (json['tradition'] ?? 'Bridge').toString(),
       traditionHi: (json['traditionHi'] ?? '').toString(),
       type: (json['type'] ?? 'Book').toString(),
@@ -224,9 +243,12 @@ class KnowledgeEntry {
       domain: (json['domain'] ?? 'Systems & Strategy').toString(),
       domainHi: (json['domainHi'] ?? '').toString(),
       author: (json['author'] ?? '').toString(),
+      authorHi: (json['authorHi'] ?? '').toString(),
       era: (json['era'] ?? '').toString(),
+      eraHi: (json['eraHi'] ?? '').toString(),
       yearSort: (json['yearSort'] is num) ? (json['yearSort'] as num).toInt() : 0,
       sourceRef: (json['sourceRef'] ?? '').toString(),
+      sourceRefHi: (json['sourceRefHi'] ?? '').toString(),
       rigor: (json['rigor'] ?? 'Parallel').toString(),
       featured: json['featured'] == true,
       summary: (json['summary'] ?? '').toString(),
@@ -250,6 +272,8 @@ class KnowledgeEntry {
           .map((e) => e.toString())
           .toList(),
       labType: json['labType']?.toString(),
+      pageCount: (json['pageCount'] is num) ? (json['pageCount'] as num).toInt() : 1,
+      wordCount: (json['wordCount'] is num) ? (json['wordCount'] as num).toInt() : 0,
       isCustom: isCustom || json['isCustom'] == true,
     );
   }
@@ -259,6 +283,7 @@ class KnowledgeEntry {
         'title': title,
         if (titleHi.isNotEmpty) 'titleHi': titleHi,
         'script': script,
+        if (scriptHi.isNotEmpty) 'scriptHi': scriptHi,
         'tradition': tradition,
         if (traditionHi.isNotEmpty) 'traditionHi': traditionHi,
         'type': type,
@@ -266,9 +291,12 @@ class KnowledgeEntry {
         'domain': domain,
         if (domainHi.isNotEmpty) 'domainHi': domainHi,
         'author': author,
+        if (authorHi.isNotEmpty) 'authorHi': authorHi,
         'era': era,
+        if (eraHi.isNotEmpty) 'eraHi': eraHi,
         'yearSort': yearSort,
         if (sourceRef.isNotEmpty) 'sourceRef': sourceRef,
+        if (sourceRefHi.isNotEmpty) 'sourceRefHi': sourceRefHi,
         'rigor': rigor,
         'featured': featured,
         'summary': summary,
@@ -287,8 +315,124 @@ class KnowledgeEntry {
         if (takeawaysHi.isNotEmpty) 'takeawaysHi': takeawaysHi,
         'related': related,
         'labType': labType,
+        'pageCount': pageCount,
+        'wordCount': wordCount,
         'isCustom': isCustom,
       };
+}
+
+class FolioChapterMeta {
+  const FolioChapterMeta({
+    required this.index,
+    required this.heading,
+    required this.headingHi,
+  });
+
+  final int index;
+  final String heading;
+  final String headingHi;
+
+  String displayHeading(AppLanguage lang) => _pickSingle(heading, headingHi, lang);
+
+  factory FolioChapterMeta.fromJson(Map<String, dynamic> json) => FolioChapterMeta(
+        index: (json['index'] is num) ? (json['index'] as num).toInt() : 0,
+        heading: (json['heading'] ?? '').toString(),
+        headingHi: (json['headingHi'] ?? '').toString(),
+      );
+}
+
+class FolioPageContent {
+  const FolioPageContent({
+    required this.chapterIndex,
+    required this.heading,
+    required this.headingHi,
+    required this.body,
+    required this.bodyHi,
+    this.verse = '',
+    this.verseTrans = '',
+    this.verseTransHi = '',
+  });
+
+  final int chapterIndex;
+  final String heading;
+  final String headingHi;
+  final String body;
+  final String bodyHi;
+  final String verse;
+  final String verseTrans;
+  final String verseTransHi;
+
+  String displayHeading(AppLanguage lang) =>
+      _joinInline(heading, headingHi, lang, sep: ' · ');
+
+  String displayBody(AppLanguage lang) => _joinProse(body, bodyHi, lang);
+
+  String displayVerseTrans(AppLanguage lang) =>
+      _joinProse(verseTrans, verseTransHi, lang);
+
+  factory FolioPageContent.fromJson(Map<String, dynamic> json) => FolioPageContent(
+        chapterIndex: (json['chapterIndex'] is num)
+            ? (json['chapterIndex'] as num).toInt()
+            : 0,
+        heading: (json['heading'] ?? '').toString(),
+        headingHi: (json['headingHi'] ?? '').toString(),
+        body: (json['body'] ?? '').toString(),
+        bodyHi: (json['bodyHi'] ?? '').toString(),
+        verse: (json['verse'] ?? '').toString(),
+        verseTrans: (json['verseTrans'] ?? '').toString(),
+        verseTransHi: (json['verseTransHi'] ?? '').toString(),
+      );
+}
+
+class FolioSourceRef {
+  const FolioSourceRef({required this.label, this.url = ''});
+  final String label;
+  final String url;
+
+  factory FolioSourceRef.fromJson(Map<String, dynamic> json) => FolioSourceRef(
+        label: (json['label'] ?? '').toString(),
+        url: (json['url'] ?? '').toString(),
+      );
+}
+
+class FolioMonograph {
+  const FolioMonograph({
+    required this.id,
+    required this.wordCount,
+    required this.pageCount,
+    required this.chapterCount,
+    required this.chapters,
+    required this.pages,
+    required this.sources,
+  });
+
+  final String id;
+  final int wordCount;
+  final int pageCount;
+  final int chapterCount;
+  final List<FolioChapterMeta> chapters;
+  final List<FolioPageContent> pages;
+  final List<FolioSourceRef> sources;
+
+  factory FolioMonograph.fromRawJson(String raw) {
+    final map = jsonDecode(raw) as Map<String, dynamic>;
+    return FolioMonograph(
+      id: (map['id'] ?? '').toString(),
+      wordCount: (map['wordCount'] is num) ? (map['wordCount'] as num).toInt() : 0,
+      pageCount: (map['pageCount'] is num) ? (map['pageCount'] as num).toInt() : 0,
+      chapterCount:
+          (map['chapterCount'] is num) ? (map['chapterCount'] as num).toInt() : 0,
+      chapters: (map['chapters'] as List<dynamic>? ?? [])
+          .map((e) => FolioChapterMeta.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      pages: (map['pages'] as List<dynamic>? ?? [])
+          .map((e) => FolioPageContent.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      sources: (map['sources'] as List<dynamic>? ?? [])
+          .map((e) => FolioSourceRef.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
+  }
 }
 
 class ConceptBridge {
@@ -302,6 +446,7 @@ class ConceptBridge {
     required this.modern,
     this.modernHi = '',
     required this.source,
+    this.sourceHi = '',
     required this.rigor,
     required this.vedicDesc,
     this.vedicDescHi = '',
@@ -320,6 +465,7 @@ class ConceptBridge {
   final String modern;
   final String modernHi;
   final String source;
+  final String sourceHi;
   final String rigor;
   final String vedicDesc;
   final String vedicDescHi;
@@ -331,6 +477,7 @@ class ConceptBridge {
   String displayTerm(AppLanguage lang) => _joinInline(term, termHi, lang, sep: ' · ');
   String displayGloss(AppLanguage lang) => _joinInline(gloss, glossHi, lang, sep: ' · ');
   String displayModern(AppLanguage lang) => _joinInline(modern, modernHi, lang, sep: ' · ');
+  String displaySource(AppLanguage lang) => _pickSingle(source, sourceHi, lang);
   String displayVedicDesc(AppLanguage lang) => _joinProse(vedicDesc, vedicDescHi, lang);
   String displayModernDesc(AppLanguage lang) => _joinProse(modernDesc, modernDescHi, lang);
   String displayLimit(AppLanguage lang) => _joinProse(limit, limitHi, lang);
@@ -346,6 +493,7 @@ class ConceptBridge {
       modern: (json['modern'] ?? '').toString(),
       modernHi: (json['modernHi'] ?? '').toString(),
       source: (json['source'] ?? '').toString(),
+      sourceHi: (json['sourceHi'] ?? '').toString(),
       rigor: (json['rigor'] ?? 'Parallel').toString(),
       vedicDesc: (json['vedicDesc'] ?? '').toString(),
       vedicDescHi: (json['vedicDescHi'] ?? '').toString(),

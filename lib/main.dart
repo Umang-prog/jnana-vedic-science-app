@@ -66,7 +66,9 @@ class _JnanaAppState extends State<JnanaApp> {
         );
       },
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 560),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
         child: _showSplash || _store.isLoading
             ? const _CinematicSplash(key: ValueKey('splash'))
             : MainShell(key: const ValueKey('shell'), store: _store),
@@ -95,51 +97,57 @@ class _CinematicSplash extends StatelessWidget {
             child: Center(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 96,
-                      height: 96,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: JnanaColors.gold.withValues(alpha: 0.28),
-                            blurRadius: 34,
-                            spreadRadius: 2,
-                          ),
-                        ],
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween<double>(begin: 0.92, end: 1.0),
+                  duration: const Duration(milliseconds: 700),
+                  curve: Curves.easeOutQuart,
+                  builder: (_, val, child) => Transform.scale(scale: val, child: child),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 96,
+                        height: 96,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                              color: JnanaColors.gold.withValues(alpha: 0.28),
+                              blurRadius: 34,
+                              spreadRadius: 2,
+                            ),
+                          ],
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.asset('assets/images/app_icon.jpg', fit: BoxFit.cover),
                       ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Image.asset('assets/images/app_icon.jpg', fit: BoxFit.cover),
-                    ),
-                    const SizedBox(height: 22),
-                    const Text(
-                      'JÑĀNA  ·  ज्ञान',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: JnanaFonts.display,
-                        fontFamilyFallback: JnanaFonts.displayFallback,
-                        fontSize: 30,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 3.2,
-                        color: JnanaColors.textPrimary,
+                      const SizedBox(height: 22),
+                      const Text(
+                        'JÑĀNA  ·  ज्ञान',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: JnanaFonts.display,
+                          fontFamilyFallback: JnanaFonts.displayFallback,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 3.2,
+                          color: JnanaColors.textPrimary,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'वैदिक एवं आधुनिक विज्ञान कोश · VEDIC & MODERN SCIENCE ARCHIVE',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: JnanaFonts.devanagari,
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1.4,
-                        color: JnanaColors.gold,
+                      const SizedBox(height: 8),
+                      const Text(
+                        'वैदिक एवं आधुनिक विज्ञान कोश · VEDIC & MODERN SCIENCE ARCHIVE',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: JnanaFonts.devanagari,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 1.4,
+                          color: JnanaColors.gold,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -176,7 +184,7 @@ class _MainShellState extends State<MainShell> {
     if (_tabIndex == idx && _scrollCtrls[idx].hasClients) {
       _scrollCtrls[idx].animateTo(
         0,
-        duration: const Duration(milliseconds: 380),
+        duration: const Duration(milliseconds: 420),
         curve: Curves.easeOutCubic,
       );
       return;
@@ -201,39 +209,67 @@ class _MainShellState extends State<MainShell> {
       listenable: widget.store,
       builder: (context, _) {
         final lang = widget.store.language;
-        final pages = [
-          CosmosView(
-            store: widget.store,
-            onSelectDomain: _openDomain,
-            onJumpTab: _jumpToTab,
-            scrollController: _scrollCtrls[0],
-          ),
-          LibraryView(
-            store: widget.store,
-            initialDomain: _selectedDomain,
-            onOpenLabs: () => _jumpToTab(2),
-            scrollController: _scrollCtrls[1],
-          ),
-          LabsView(
-            store: widget.store,
-            scrollController: _scrollCtrls[2],
-          ),
-          BridgesView(
-            store: widget.store,
-            onOpenLabs: () => _jumpToTab(2),
-            scrollController: _scrollCtrls[3],
-          ),
-          SanctuaryView(
-            store: widget.store,
-            onOpenLabs: () => _jumpToTab(2),
-            scrollController: _scrollCtrls[4],
-          ),
-        ];
+
+        Widget buildActivePage() {
+          switch (_tabIndex) {
+            case 0:
+              return CosmosView(
+                key: const ValueKey('tab-cosmos'),
+                store: widget.store,
+                onSelectDomain: _openDomain,
+                onJumpTab: _jumpToTab,
+                scrollController: _scrollCtrls[0],
+              );
+            case 1:
+              return LibraryView(
+                key: ValueKey('tab-library-$_selectedDomain'),
+                store: widget.store,
+                initialDomain: _selectedDomain,
+                onOpenLabs: () => _jumpToTab(2),
+                scrollController: _scrollCtrls[1],
+              );
+            case 2:
+              return LabsView(
+                key: const ValueKey('tab-labs'),
+                store: widget.store,
+                scrollController: _scrollCtrls[2],
+              );
+            case 3:
+              return BridgesView(
+                key: const ValueKey('tab-bridges'),
+                store: widget.store,
+                onOpenLabs: () => _jumpToTab(2),
+                scrollController: _scrollCtrls[3],
+              );
+            default:
+              return SanctuaryView(
+                key: const ValueKey('tab-sanctuary'),
+                store: widget.store,
+                onOpenLabs: () => _jumpToTab(2),
+                scrollController: _scrollCtrls[4],
+              );
+          }
+        }
 
         return Scaffold(
           extendBody: true,
           backgroundColor: JnanaColors.obsidian,
-          body: IndexedStack(index: _tabIndex, children: pages),
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 280),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, anim) {
+              final slide = Tween<Offset>(
+                begin: const Offset(0, 0.018),
+                end: Offset.zero,
+              ).animate(anim);
+              return FadeTransition(
+                opacity: anim,
+                child: SlideTransition(position: slide, child: child),
+              );
+            },
+            child: buildActivePage(),
+          ),
           bottomNavigationBar: SafeArea(
             top: false,
             child: Padding(
@@ -246,7 +282,9 @@ class _MainShellState extends State<MainShell> {
                     borderRadius: BorderRadius.circular(26),
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-                      child: Container(
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 240),
+                        curve: Curves.easeOutCubic,
                         height: lang == AppLanguage.bilingual ? 72 : 68,
                         decoration: BoxDecoration(
                           color: JnanaColors.surfaceGlass,
@@ -330,7 +368,8 @@ class _NavPill extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(18),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
           margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
           decoration: BoxDecoration(
@@ -343,7 +382,12 @@ class _NavPill extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 19, color: fg),
+                AnimatedScale(
+                  scale: active ? 1.12 : 1.0,
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.easeOutBack,
+                  child: Icon(icon, size: 19, color: fg),
+                ),
                 const SizedBox(height: 2),
                 Text(
                   label,

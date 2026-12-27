@@ -18,6 +18,7 @@ class ArchiveStore extends ChangeNotifier {
   List<KnowledgeEntry> _customEntries = [];
   List<ConceptBridge> bridges = [];
   List<GuidedPath> paths = [];
+  final Map<String, FolioMonograph> _monographCache = {};
   Set<String> bookmarks = {
     'rigveda-nasadiya',
     'panini-ashtadhyayi',
@@ -74,6 +75,19 @@ class ArchiveStore extends ChangeNotifier {
 
     isLoading = false;
     notifyListeners();
+  }
+
+  Future<FolioMonograph?> loadMonograph(String id) async {
+    final cached = _monographCache[id];
+    if (cached != null) return cached;
+    try {
+      final raw = await rootBundle.loadString('assets/data/folios/$id.json');
+      final monograph = FolioMonograph.fromRawJson(raw);
+      _monographCache[id] = monograph;
+      return monograph;
+    } catch (_) {
+      return null;
+    }
   }
 
   KnowledgeEntry? byId(String id) {
@@ -155,9 +169,12 @@ class ArchiveStore extends ChangeNotifier {
       type: type,
       domain: domain,
       author: author.trim().isEmpty ? 'Personal Archive' : author.trim(),
+      authorHi: author.trim().isEmpty ? 'व्यक्तिगत संग्रह' : author.trim(),
       era: era.trim().isEmpty ? 'Custom' : era.trim(),
+      eraHi: era.trim().isEmpty ? 'निजी' : era.trim(),
       yearSort: DateTime.now().year,
       sourceRef: sourceRef.trim().isEmpty ? 'User Personal Entry' : sourceRef.trim(),
+      sourceRefHi: sourceRef.trim().isEmpty ? 'व्यक्तिगत प्रविष्टि' : sourceRef.trim(),
       rigor: 'Parallel',
       featured: false,
       summary: summary.trim(),

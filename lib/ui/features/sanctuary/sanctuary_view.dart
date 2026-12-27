@@ -4,6 +4,7 @@ import '../../../data/repositories/archive_repository.dart';
 import '../../../domain/models/knowledge_models.dart';
 import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
+import '../../core/widgets/fluid_motion.dart';
 import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
@@ -73,7 +74,7 @@ class SanctuaryView extends StatelessWidget {
                   TextField(
                     controller: titleCtrl,
                     decoration: InputDecoration(
-                      labelText: JnanaStrings.t(lang, 'शीर्षक (English/Primary) *', 'Title *'),
+                      labelText: JnanaStrings.t(lang, 'शीर्षक *', 'Title *'),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -161,7 +162,7 @@ class SanctuaryView extends StatelessWidget {
                   TextField(
                     controller: sourceCtrl,
                     decoration: InputDecoration(
-                      labelText: JnanaStrings.t(lang, 'प्रामाणिक स्रोत (DOI/पुस्तक/मण्डल)', 'Verified Citation / Reference'),
+                      labelText: JnanaStrings.t(lang, 'प्रामाणिक स्रोत (पुस्तक / मण्डल / शोध पत्र)', 'Verified Citation / Reference'),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -243,160 +244,174 @@ class SanctuaryView extends StatelessWidget {
         controller: scrollController,
         padding: EdgeInsets.fromLTRB(hPad, 14, hPad, JnanaLayout.bottomNavClearance(context)),
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      JnanaStrings.sanctuaryOverline(lang),
-                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.4),
-                    ),
-                    Text(
-                      JnanaStrings.navSanctuary(lang),
-                      style: textTheme.headlineMedium,
-                    ),
-                  ],
-                ),
-              ),
-              IconButton.outlined(
-                tooltip: JnanaStrings.exportJsonBtn(lang),
-                style: IconButton.styleFrom(side: const BorderSide(color: JnanaColors.border)),
-                onPressed: () {
-                  Clipboard.setData(ClipboardData(text: store.exportPersonalJson()));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        JnanaStrings.t(lang, 'व्यक्तिगत संग्रह JSON कॉपी हो गया', 'Personal Sanctuary JSON copied'),
+          FluidEntrance(
+            offsetY: 10,
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        JnanaStrings.sanctuaryOverline(lang),
+                        style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.4),
                       ),
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.ios_share_rounded, size: 18),
-              ),
-              const SizedBox(width: 8),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: JnanaColors.goldSoft,
-                  foregroundColor: JnanaColors.gold,
-                  side: const BorderSide(color: JnanaColors.goldLine),
+                      Text(
+                        JnanaStrings.navSanctuary(lang),
+                        style: textTheme.headlineMedium,
+                      ),
+                    ],
+                  ),
                 ),
-                onPressed: () => _openAddCustomSheet(context),
-                icon: const Icon(Icons.add_rounded, size: 18),
-                label: Text(JnanaStrings.t(lang, 'जोड़ें', 'Add')),
-              ),
-            ],
+                IconButton.outlined(
+                  tooltip: JnanaStrings.exportJsonBtn(lang),
+                  style: IconButton.styleFrom(side: const BorderSide(color: JnanaColors.border)),
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: store.exportPersonalJson()));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(
+                          JnanaStrings.t(lang, 'व्यक्तिगत संग्रह कॉपी हो गया', 'Personal Sanctuary JSON copied'),
+                        ),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.ios_share_rounded, size: 18),
+                ),
+                const SizedBox(width: 8),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: JnanaColors.goldSoft,
+                    foregroundColor: JnanaColors.gold,
+                    side: const BorderSide(color: JnanaColors.goldLine),
+                  ),
+                  onPressed: () => _openAddCustomSheet(context),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(JnanaStrings.t(lang, 'जोड़ें', 'Add')),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
 
           // Primary Language & Reading Preferences Card
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: JnanaColors.surface,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: JnanaColors.goldLine),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  JnanaStrings.appLanguageHeading(lang),
-                  style: textTheme.titleMedium?.copyWith(color: JnanaColors.gold),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  JnanaStrings.t(
-                    lang,
-                    'द्विभाषी (हिन्दी + English) डिफ़ॉल्ट मुख्य भाषा है। आप केवल हिन्दी या केवल English भी चुन सकते हैं।',
-                    'Bilingual (हिन्दी / EN) is active as primary default. Switch anytime to pure हिन्दी or English.',
+          FluidEntrance(
+            delayIndex: 1,
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: JnanaColors.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: JnanaColors.goldLine),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    JnanaStrings.appLanguageHeading(lang),
+                    style: textTheme.titleMedium?.copyWith(color: JnanaColors.gold),
                   ),
-                  style: textTheme.bodyMedium?.copyWith(fontSize: 12),
-                ),
-                const SizedBox(height: 12),
-                LanguagePillBar(store: store, compact: false),
-                const Divider(height: 24),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            JnanaStrings.manuscriptTheme(lang),
-                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            JnanaStrings.manuscriptThemeSub(lang),
-                            style: const TextStyle(fontSize: 11.5, color: JnanaColors.textMuted),
-                          ),
-                        ],
+                  const SizedBox(height: 4),
+                  Text(
+                    JnanaStrings.t(
+                      lang,
+                      'द्विभाषी (हिन्दी + English) मुख्य भाषा है। पूर्ण हिन्दी मोड चुनने पर संपूर्ण ऐप एवं अध्याय केवल हिन्दी में खुलेंगे।',
+                      'Bilingual (हिन्दी / EN) is active as primary default. Switch anytime to pure हिन्दी or English.',
+                    ),
+                    style: textTheme.bodyMedium?.copyWith(fontSize: 12),
+                  ),
+                  const SizedBox(height: 12),
+                  LanguagePillBar(store: store, compact: false),
+                  const Divider(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              JnanaStrings.manuscriptTheme(lang),
+                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              JnanaStrings.manuscriptThemeSub(lang),
+                              style: const TextStyle(fontSize: 11.5, color: JnanaColors.textMuted),
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    Switch(
-                      value: store.parchmentMode,
-                      activeThumbColor: JnanaColors.gold,
-                      onChanged: (_) => store.toggleParchmentMode(),
-                    ),
-                  ],
-                ),
-              ],
+                      Switch(
+                        value: store.parchmentMode,
+                        activeThumbColor: JnanaColors.gold,
+                        onChanged: (_) => store.toggleParchmentMode(),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 14),
 
-          // Progress Summary Card with Circular Coverage Indicator
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: JnanaColors.surface,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: JnanaColors.border),
-            ),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 70,
-                  height: 70,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      CircularProgressIndicator(
-                        value: store.coverageFraction,
-                        strokeWidth: 6,
-                        backgroundColor: JnanaColors.surfaceRaised,
-                        valueColor: const AlwaysStoppedAnimation(JnanaColors.gold),
-                      ),
-                      Center(
-                        child: Text(
-                          '$pct%',
-                          style: const TextStyle(
-                            fontFamily: JnanaFonts.mono,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: JnanaColors.gold,
+          // Progress Summary Card with Animated Coverage Ring
+          FluidEntrance(
+            delayIndex: 2,
+            child: Container(
+              padding: const EdgeInsets.all(18),
+              decoration: BoxDecoration(
+                color: JnanaColors.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: JnanaColors.border),
+              ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 70,
+                    height: 70,
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween<double>(begin: 0, end: store.coverageFraction),
+                      duration: const Duration(milliseconds: 650),
+                      curve: Curves.easeOutQuart,
+                      builder: (_, val, _) => Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          CircularProgressIndicator(
+                            value: val,
+                            strokeWidth: 6,
+                            backgroundColor: JnanaColors.surfaceRaised,
+                            valueColor: const AlwaysStoppedAnimation(JnanaColors.gold),
                           ),
-                        ),
+                          Center(
+                            child: Text(
+                              '$pct%',
+                              style: const TextStyle(
+                                fontFamily: JnanaFonts.mono,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: JnanaColors.gold,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-                const SizedBox(width: 18),
-                Expanded(
-                  child: Wrap(
-                    spacing: 18,
-                    runSpacing: 10,
-                    children: [
-                      _MiniMetric('${saved.length}', JnanaStrings.filterSaved(lang)),
-                      _MiniMetric('${store.readIds.length}', JnanaStrings.t(lang, 'पठित', 'Studied')),
-                      _MiniMetric('${store.customEntries.length}', JnanaStrings.t(lang, 'निजी', 'Custom')),
-                      _MiniMetric('${store.allEntries.length}', JnanaStrings.t(lang, 'कुल', 'Total')),
-                    ],
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Wrap(
+                      spacing: 18,
+                      runSpacing: 10,
+                      children: [
+                        _MiniMetric('${saved.length}', JnanaStrings.filterSaved(lang)),
+                        _MiniMetric('${store.readIds.length}', JnanaStrings.t(lang, 'पठित', 'Studied')),
+                        _MiniMetric('${store.customEntries.length}', JnanaStrings.t(lang, 'निजी', 'Custom')),
+                        _MiniMetric('${store.allEntries.length}', JnanaStrings.t(lang, 'कुल', 'Total')),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
 
@@ -535,7 +550,7 @@ class SanctuaryView extends StatelessWidget {
                     ),
                   ),
                   subtitle: Text(
-                    '${e.displayType(lang)} · ${e.era}',
+                    '${e.displayType(lang)} · ${e.displayEra(lang)}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(fontSize: 12, color: JnanaColors.textMuted),

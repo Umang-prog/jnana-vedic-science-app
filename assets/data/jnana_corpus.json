@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "entries": [
     {
       "id": "rigveda-nasadiya",
@@ -44,7 +44,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1500–1200 ई.पू.",
+      "authorHi": "ऋषि पैरामेशथिन प्रजापति",
+      "scriptHi": "नासदीय सूक्त · निर्माण का भजन",
+      "sourceRefHi": "रीगवेडा संहिता, मंडला 10, सुकता 129, रिक 1-7 (जैमिसन एंड ब्रेरेटन, ओयूपी 2014)",
+      "pageCount": 29,
+      "wordCount": 4605
     },
     {
       "id": "samaveda",
@@ -78,17 +84,23 @@
       "titleHi": "सामवेद — स्वर एवं नाद विज्ञान",
       "summaryHi": "ऋग्वैदिक मंत्रों को सात संगीतमय स्वरों (सामन) में ढालता है, जिससे भारतीय स्वर-गणित और श्रुति-स्मरण परंपरा की नींव पड़ी।",
       "verseTransHi": "वैदिक सस्वर पाठ के सात अवरोही स्वर: क्रुष्ट, प्रथम, द्वितीय, तृतीय, चतुर्थ, मन्द्र, अतिस्वार्य।",
-      "classicalInsightHi": "Used precise tonal contours, micro-pauses, and rhythmic chanting to preserve exact phonemic sequences across millennia without writing.",
-      "modernLinkHi": "Connects to acoustics (harmonic overtone series), musical psychoacoustics, and auditory-memory consolidation where prosodic structure dramatically reduces recall error.",
-      "rigorNoteHi": "Historical foundation of Indian classical music theory; modern “healing frequency” marketing claims often go beyond clinical evidence.",
+      "classicalInsightHi": "सटीक tonal contours, सूक्ष्म-शांति और लयबद्ध chanting लेखन के बिना मिलेंनिया भर में सही फोनिक अनुक्रमों को संरक्षित करने के लिए इस्तेमाल किया।",
+      "modernLinkHi": "ध्वनिकी (हार्मोनिक ओवरटोन श्रृंखला), संगीत मनोध्वनि और श्रवण-मेमोरी समेकन से जुड़ता है जहां प्रोसोडिक संरचना नाटकीय रूप से याद त्रुटि को कम करती है।",
+      "rigorNoteHi": "भारतीय शास्त्रीय संगीत सिद्धांत की ऐतिहासिक नींव; आधुनिक \"चिकित्सा आवृत्ति\" विपणन दावे अक्सर नैदानिक सबूत से परे जाते हैं।",
       "takeawaysHi": [
-        "Prosody and rhythm encode high-fidelity memory.",
-        "Vocal resonance modulates autonomic breathing cadence.",
-        "Early acoustic notation precedes modern solfège."
+        "Prosody और लय उच्च निष्ठा स्मृति को एन्कोड करते हैं।",
+        "स्वर अनुनाद स्वायत्त साँस लेने की क्षमता को संशोधित करता है।",
+        "प्रारंभिक ध्वनिक धारणा आधुनिक सोफेज से पहले होती है।"
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1200–1000 ई.पू.",
+      "authorHi": "वैदिक चंत रेखाओं (काउथमा, रानिया, जयमिनिया)",
+      "scriptHi": "सामवेद · Veda of Melody and Harmonics",
+      "sourceRefHi": "सामवेद Samhita (Kauthuma Shakha) and Naradiya Shiksha",
+      "pageCount": 28,
+      "wordCount": 4337
     },
     {
       "id": "atharvaveda",
@@ -122,17 +134,23 @@
       "titleHi": "अथर्ववेद — वनस्पति, चिकित्सा एवं पृथ्वी सूक्त",
       "summaryHi": "प्रारंभिक भारतीय वनस्पति-विज्ञान, ज्वर वर्गीकरण, शल्य-उपचार और गहन पारिस्थितिक चेतना (माता भूमिः पुत्रो अहं पृथिव्याः) का संगम।",
       "verseTransHi": "“पृथ्वी मेरी माता है और मैं पृथ्वी का पुत्र हूँ।”",
-      "classicalInsightHi": "Recognizes seasonal disease patterns, medicinal plant taxonomy, hygiene rituals, and interdependence between human health and surrounding ecology.",
-      "modernLinkHi": "Parallels contemporary One Health ecology, pharmacognosy (screening botanical compounds), and social-determinants models of preventive health.",
-      "rigorNoteHi": "Contains both empirical herbal observations and ritual hymns; read historically as a precursor to systematic Āyurveda.",
+      "classicalInsightHi": "मौसमी रोग के पैटर्न, औषधीय पौधे वर्गीकरण, स्वच्छता अनुष्ठान और मानव स्वास्थ्य और आसपास की पारिस्थितिकी के बीच अंतरनिर्भरता को पहचानते हैं।",
+      "modernLinkHi": "समानांतर समकालीन वन स्वास्थ्य पारिस्थितिकी, फार्माकोग्नोसी (स्क्रीनिंग बॉटनिकल यौगिकों), और निवारक स्वास्थ्य के सामाजिक-निर्धारक मॉडल।",
+      "rigorNoteHi": "दोनों अनुभवजन्य हर्बल अवलोकन और अनुष्ठान भजन शामिल हैं; ऐतिहासिक रूप से व्यवस्थित आयुर्वेद के लिए एक अग्रदूत के रूप में पढ़ा।",
       "takeawaysHi": [
-        "Ecological stability underpins public health.",
-        "Seasonality shapes disease risk and immunity.",
-        "Systematic observation gradually emerged alongside ritual."
+        "पारिस्थितिक स्थिरता सार्वजनिक स्वास्थ्य को कम करती है।",
+        "मौसमीता रोग जोखिम और प्रतिरक्षा को आकार देती है।",
+        "व्यवस्थित अवलोकन धीरे-धीरे अनुष्ठान के साथ उभरा।"
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1200–900 ई.पू.",
+      "authorHi": "अथर्वन् एवं आंगिरस परंपरा",
+      "scriptHi": "अथर्ववेद · दैनिक जीवन और हीलिंग का ज्ञान",
+      "sourceRefHi": "अथर्ववेद Samhita (Shaunaka), Bhumi Sukta 12.1.12 और Bhaishajya Suktas",
+      "pageCount": 29,
+      "wordCount": 4380
     },
     {
       "id": "mandukya-upanishad",
@@ -167,17 +185,23 @@
       "titleHi": "माण्डूक्योपनिषद् — चेतना की चार अवस्थाएँ",
       "summaryHi": "केवल 12 मंत्रों में मानव चेतना को जाग्रत, स्वप्न, सुषुप्ति (गहन निद्रा) और तुरीय (साक्षी भाव) में वर्गीकृत करता है।",
       "verseTransHi": "बहिर्मुखी जाग्रत, अंतर्मुखी स्वप्न, एकीभूत प्रज्ञान सुषुप्ति — और इन तीनों का साक्षी तुरीय।",
-      "classicalInsightHi": "Treats consciousness not as a single flat state, but as nested informational regimes distinguished by sensory coupling, mental simulation, and quiet integration.",
-      "modernLinkHi": "Remarkably aligns with EEG/sleep-architecture staging (beta/gamma waking, REM dreaming, delta slow-wave sleep) and modern predictive-processing models of awareness.",
-      "rigorNoteHi": "EEG stages map the first three states directly; *turīya* remains a first-person contemplative construct studied in neurophenomenology.",
+      "classicalInsightHi": "चेतना को एक फ्लैट राज्य के रूप में नहीं बल्कि संवेदी युग्मन, मानसिक सिमुलेशन और शांत एकीकरण द्वारा प्रतिष्ठित घोंसला सूचनात्मक व्यवस्था का इलाज करता है।",
+      "modernLinkHi": "उल्लेखनीय रूप से EEG / स्लीप-architecture स्टेजिंग (beta/gamma waking, REM dreaming, delta धीमी लहर नींद) और जागरूकता के आधुनिक भविष्यवक्ता प्रसंस्करण मॉडल के साथ संरेखित।",
+      "rigorNoteHi": "EEG चरणों में सीधे पहले तीन राज्यों का मानचित्रण किया जाता है; * Turia* न्यूरोफेनोमेनोलॉजी में अध्ययन करने वाले प्रथम व्यक्ति के समकालीन निर्माण को बनाती हैं।",
       "takeawaysHi": [
-        "Track cognitive state (waking/REM/deep/still) like a system mode.",
-        "Mental simulation (dreaming) runs decoupled from sensory input.",
-        "Metacognition observes the state rather than fusing with it."
+        "सिस्टम मोड की तरह संज्ञानात्मक अवस्था (waking/REM / डीप / still) को ट्रैक करें।",
+        "मानसिक सिमुलेशन (ड्रीमिंग) संवेदी इनपुट से अलग हो जाता है।",
+        "मेटाकॉग्निशन इसके साथ फ्यूज करने के बजाय राज्य का निरीक्षण करता है।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 500–200 ई.पू.",
+      "authorHi": "वेदांत परंपरा (गौड़पाद भाष्य, लगभग 6वीं शताब्दी ई.)",
+      "scriptHi": "माण्डूक्योपनिषद् · चार राज्यों की जागरूकता",
+      "sourceRefHi": "माण्डूक्य उपनिषद 1-12 और गौड़पाद Karika (अथर्ववेद)",
+      "pageCount": 29,
+      "wordCount": 4349
     },
     {
       "id": "chandogya-upanishad",
@@ -210,18 +234,24 @@
       "sourceRef": "Chāndogya Upaniṣad 6.1–6.16 (Uddālaka Āruṇi – Śvetaketu Saṃvāda)",
       "titleHi": "छान्दोग्योपनिषद् — सूक्ष्म तत्व एवं अद्वैत",
       "summaryHi": "जल में घुलते नमक और वटवृक्ष के सूक्ष्म बीज के प्रयोगों से दर्शाता है कि अदृश्य आधार ही समस्त दृश्य रूपों को धारण करता है।",
-      "verseTransHi": "“That subtlety which you cannot see is the essence of all — you are That.”",
-      "classicalInsightHi": "Uses empirical-style kitchen analogies (salt diffusion, clay-to-pot transformations) to teach conservation of underlying substrate across changing forms.",
-      "modernLinkHi": "Resonates with systems biology, field theory (particles as excitations of continuous underlying fields), and David Bohm’s wholeness framework.",
-      "rigorNoteHi": "Powerful pedagogical analogy for conservation and emergence; not a direct empirical derivation of quantum field equations.",
+      "verseTransHi": "“क्या आप नहीं देख सकते हैं, यह सब का सार है - तुम ही हो।”",
+      "classicalInsightHi": "बदलते रूपों में अंतर्निहित सब्सट्रेट के संरक्षण को सिखाने के लिए अनुभवजन्य शैली की रसोई अनुरूपता (salt diffusion, मिट्टी से पॉट परिवर्तन) का उपयोग करता है।",
+      "modernLinkHi": "सिस्टम बायोलॉजी, फील्ड थ्योरी (particles as एक्सिटेशन ऑफ निरंतर अंतर्निहित फ़ील्ड्स), और डेविड Bohm के संपूर्णता ढांचे का अनुनादित करता है।",
+      "rigorNoteHi": "संरक्षण और उद्भव के लिए शक्तिशाली शैक्षणिक अनुरूपता; क्वांटम फील्ड समीकरणों का प्रत्यक्ष अनुभवजन्य विचलन नहीं।",
       "takeawaysHi": [
-        "Distinguish underlying substrate from temporary form.",
-        "Invisible structural rules often produce visible complexity.",
-        "Use concrete experiments to explain abstract invariants."
+        "अस्थायी रूप से अंतर्निहित सब्सट्रेट को अलग करें।",
+        "अदृश्य संरचनात्मक नियम अक्सर दृश्य जटिलता का उत्पादन करते हैं।",
+        "अमूर्त आविष्कारकों को समझाने के लिए कंक्रीट प्रयोगों का उपयोग करें।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 800–600 ई.पू.",
+      "authorHi": "आरुणि उद्दालक, श्वेतकेतु, सत्यकाम जाबाल एवं शाण्डिल्य",
+      "scriptHi": "छान्दोग्योपनिषद् · स्केल एंड नॉन-डुअल यूनिटी",
+      "sourceRefHi": "चंदोग्या उपनिषद 6.1-6.16 (उद्दलका अरौनी - श्रावष्टु समावाडा)",
+      "pageCount": 28,
+      "wordCount": 5284
     },
     {
       "id": "isha-upanishad",
@@ -254,18 +284,24 @@
       "sourceRef": "Īśāvāsya Upaniṣad 1–18 (Śukla Yajurveda Saṃhitā Ch. 40)",
       "titleHi": "ईशोपनिषद् — संतुलन एवं समग्र तंत्र नीति",
       "summaryHi": "18 मंत्रों में गतिशील संतुलन, संरक्षण (पूर्णमदः पूर्णमिदम्) और अपरिग्रह-युक्त सह-उपभोग का सूत्र प्रस्तुत करता है।",
-      "verseTransHi": "“Enjoy through renunciation; do not covet what belongs to the shared whole.”",
-      "classicalInsightHi": "Refuses false binaries between action and knowledge, or finite and infinite — holding paradox together in a single operating ethic.",
-      "modernLinkHi": "Parallels ecological steady-state economics, commons stewardship (Elinor Ostrom), and zero-sum vs. positive-sum equilibrium thinking.",
-      "rigorNoteHi": "Philosophical and ethical blueprint rather than a quantitative economic model.",
+      "verseTransHi": "“पुनर्विवाद के माध्यम से आनंद लें; साझा पूरे होने का क्या मतलब है, यह नहीं पता लगाना चाहिए।",
+      "classicalInsightHi": "कार्रवाई और ज्ञान, या परिमित के बीच झूठे बायरी को खारिज कर देता है - एक ही ऑपरेटिंग नैतिक में पैराडोक्स धारण करना।",
+      "modernLinkHi": "समानताएं पारिस्थितिक स्थिर-राज्य अर्थशास्त्र, आम तौर पर स्टेवर्डशिप (एलिनोर ओस्ट्रोम), और शून्य-सुन बनाम। सकारात्मक-सम संतुलन सोच।",
+      "rigorNoteHi": "एक मात्रात्मक आर्थिक मॉडल के बजाय दार्शनिक और नैतिक ब्लूप्रिंट।",
       "takeawaysHi": [
-        "Optimize for regenerative flow, not hoarding.",
-        "Combine execution (karma) with reflection (vidyā).",
-        "Whole-system stability beats local over-extraction."
+        "पुनर्योजी प्रवाह के लिए ऑप्टिमाइज़ करें, भले ही होर्डिंग न हों।",
+        "प्रतिबिंब (विद्या) के साथ निष्पादन को मिलाएं।",
+        "पूरे सिस्टम स्थिरता स्थानीय ओवर-एक्सट्रैक्शन को हराया।"
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 600–400 ई.पू.",
+      "authorHi": "शुक्ल यजुर्वेद लाइनेज",
+      "scriptHi": "ईशोपनिषद् · संतुलन और सिस्टम नैतिकता",
+      "sourceRefHi": "इशावास्या उपनिषद 1-18 (शुक्ल यजुर्वेद संहिता Ch) 40)",
+      "pageCount": 28,
+      "wordCount": 4721
     },
     {
       "id": "brihadaranyaka",
@@ -298,18 +334,24 @@
       "sourceRef": "Bṛhadāraṇyaka Upaniṣad 2.3.6 & 3.6–3.8 (Yājñavalkya–Gārgī Saṃvāda)",
       "titleHi": "बृहदारण्यकोपनिषद् — नेति-नेति एवं तर्क संवाद",
       "summaryHi": "गार्गी और याज्ञवल्क्य के प्रसिद्ध दार्शनिक संवाद, जो अनंत प्रतिगमन (Infinite Regress) की सीमा और ‘नेति-नेति’ निषेध पद्धति सिखाते हैं।",
-      "verseTransHi": "Eliminate every incomplete model until only the irreducible remains.",
-      "classicalInsightHi": "Gārgī pushes cosmology into an infinite-regress test: if space rests on X, what does X rest on? Yājñavalkya stops the regress at the foundational axiomatic ground.",
-      "modernLinkHi": "Directly parallels Karl Popper’s falsification (ruling out what a claim is *not*), Occam’s Razor, and the Münchhausen trilemma in epistemology.",
-      "rigorNoteHi": "Remarkably modern dialectical method; the metaphysical conclusion differs from empirical naturalism.",
+      "verseTransHi": "प्रत्येक अधूरे मॉडल को तब तक खत्म कर दें जब तक कि केवल अयोग्य अवशेष न हों।",
+      "classicalInsightHi": "गर्गी एक अनंत प्रतिगमन परीक्षण में कॉस्मोलॉजी को धक्का देता है: यदि अंतरिक्ष एक्स पर आराम करता है, तो X किस प्रकार का विश्राम करता है? Yajnavalkya नींव के अक्षीय मैदान पर प्रतिगम को रोकता है।",
+      "modernLinkHi": "कार्ल पॉपर के झूठीकरण को सीधे समानांतर करता है (यहां तक कि एक दावा क्या * नहीं*), ओकैम का रेजर और मिस्टेमोलॉजी में Münchhausen Trilemma।",
+      "rigorNoteHi": "उल्लेखनीय रूप से आधुनिक डायलेक्टिकल विधि; मेटाफिजिक्स निष्कर्ष अनुभवजन्य प्रकृतिवाद से भिन्न होता है।",
       "takeawaysHi": [
-        "Falsify weak assumptions before building new theory.",
-        "Audit infinite-regress explanations early.",
-        "Dialogue sharpens precision across disagreement."
+        "नए सिद्धांत के निर्माण से पहले कमजोर धारणाओं को झूठा ठहराना।",
+        "प्रारंभिक परीक्षा के लिए अनंत प्रतिगम स्पष्टीकरण।",
+        "वार्ता असहमति के दौरान परिशुद्धता को तेज करती है।"
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 700–500 ई.पू.",
+      "authorHi": "यज्ञवल्क्य, गार्गी और मैत्रिई वार्ता",
+      "scriptHi": "बृहदारण्यकोपनिषद् · नेगेशन की विधि",
+      "sourceRefHi": "बृहदारण्यक उपनिषद 2.3.6 और 3.6-3.8 (Yajnavalkya–Gargi Samvada)",
+      "pageCount": 29,
+      "wordCount": 4771
     },
     {
       "id": "yoga-sutras",
@@ -342,18 +384,24 @@
       "sourceRef": "Pātañjala Yoga Sūtra 1.2, 1.12–14, 2.33, 2.54 (Bryant, 2009)",
       "titleHi": "पतंजलि योगसूत्र — चित्तवृत्ति और ध्यान अभियांत्रिकी",
       "summaryHi": "196 संक्षिप्त सूत्रों में मन की चंचल वृत्तियों, संस्कारों और अष्टांग ध्यान-नियंत्रण की वैज्ञानिक कार्यप्रणाली।",
-      "verseTransHi": "“Yoga is the calming of the mind’s oscillatory loops — achieved through sustained practice and non-reactivity.”",
-      "classicalInsightHi": "Classifies five cognitive operations (valid perception, misperception, verbal fabrication, sleep, memory) and offers systematic protocols to reduce involuntary rumination.",
-      "modernLinkHi": "Maps closely onto modern cognitive neuroscience: attentional control networks, executive inhibition, extinction learning, and reducing Default Mode Network chatter.",
-      "rigorNoteHi": "The attentional training steps are well-supported by clinical psychology; late-chapter *siddhi* verses are traditional/contemplative, not lab-verified.",
+      "verseTransHi": "\"योगा मन के दोलनात्मक छोरों की शांतता है - निरंतर अभ्यास और गैर प्रतिक्रियाशीलता के माध्यम से हासिल किया।",
+      "classicalInsightHi": "पांच संज्ञानात्मक कार्यों (वैलिड धारणा, गलतफहमी, मौखिक निर्माण, नींद, स्मृति) को वर्गीकृत करता है और अनैच्छिक शासन को कम करने के लिए व्यवस्थित प्रोटोकॉल प्रदान करता है।",
+      "modernLinkHi": "आधुनिक संज्ञानात्मक तंत्रिका विज्ञान पर बारीकी से नक्शे: ध्यान केंद्रित नियंत्रण नेटवर्क, कार्यकारी अवरोधन, विलुप्त होने की शिक्षा और डिफ़ॉल्ट मोड नेटवर्क चैटर को कम करना।",
+      "rigorNoteHi": "ध्यान देने योग्य प्रशिक्षण चरणों को नैदानिक मनोविज्ञान द्वारा अच्छी तरह से समर्थन दिया जाता है; लाटेकर * सिद्धि* छंद पारंपरिक / समकालीन हैं, प्रयोगशाला-सत्यापित नहीं।",
       "takeawaysHi": [
-        "Separate raw perception from narrative fabrication.",
-        "Consistency (abhyāsa) + detachment (vairāgya) rewires habits.",
-        "Name mental loops early before they hijack action."
+        "कथा निर्माण से कच्चे धारणा को अलग करें।",
+        "संगतता (abhyasa) + detachment (vairagya) rewires आदतें।",
+        "नाम मानसिक छोरों से पहले वे हेजैक कार्रवाई करते हैं।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 200 ई.पू. – 400 ई.",
+      "authorHi": "पठानजाली",
+      "scriptHi": "योगसूत्र · ध्यान इंजीनियरिंग के मैनुअल",
+      "sourceRefHi": "पटनाजाला योग सूत्र 1.2, 1.12-14, 2.33, 2.54 (Bryant, 2009)",
+      "pageCount": 27,
+      "wordCount": 5131
     },
     {
       "id": "samkhya-karika",
@@ -386,18 +434,24 @@
       "sourceRef": "Sāṃkhya Kārikā of Īśvarakṛṣṇa 3, 9, 12–13 (Larson, 1979)",
       "titleHi": "सांख्यकारिका — त्रिगुण एवं सत्कार्यवाद",
       "summaryHi": "25 तत्वों, सत्कार्यवाद (कार्य कारण में पूर्व-निहित है) और सत्त्व-रजस्-तमस् की गतिशील अंतःक्रिया का तार्किक मॉडल।",
-      "verseTransHi": "Three interacting modes: clarity/order (*sattva*), kinetic activation (*rajas*), and inertia/damping (*tamas*).",
-      "classicalInsightHi": "Introduces *satkāryavāda* — the doctrine that every effect pre-exists latently in its material cause, transformed rather than created from nothing.",
-      "modernLinkHi": "Strongly parallels conservation laws (energy/matter transformation), thermodynamic equilibrium/entropy dynamics, and state-space descriptions of complex systems.",
-      "rigorNoteHi": "A philosophical taxonomy of emergence, not an experimentally calibrated physics theory.",
+      "verseTransHi": "तीन इंटरैक्टिंग मोड: स्पष्टता / आदेश (* साधना *), गतिज सक्रियण (*राजास **) और जड़त्व/डैम्पिंग (* तामाज़*).",
+      "classicalInsightHi": "परिचय * Satkaryavada* - सिद्धांत है कि हर प्रभाव पूर्व मौजूदा अपनी सामग्री के कारण में, कुछ भी नहीं से बनाया गया बल्कि बदल दिया।",
+      "modernLinkHi": "सशक्त रूप से संरक्षण कानूनों (ऊर्जा / मीटर परिवर्तन), थर्मोडायनामिक संतुलन/एंट्रोपी गतिशीलता, और जटिल प्रणालियों के राज्य-स्पेस विवरणों को समांतरित करता है।",
+      "rigorNoteHi": "उद्भव की एक दार्शनिक वर्गीकरण, प्रायोगिक रूप से कैलिब्रेटेड भौतिकी सिद्धांत नहीं।",
       "takeawaysHi": [
-        "Model systems via activation, damping, and coherence.",
-        "Effects transform conserved substrates rather than appearing magically.",
-        "Separate observer from observed mechanism."
+        "सक्रियण, डंपिंग और सुसंगतता के माध्यम से मॉडल सिस्टम।",
+        "प्रभाव जादुई रूप से दिखाई देने के बजाय संरक्षित सब्सट्रेट को बदल देता है।",
+        "अवलोकन तंत्र से अलग पर्यवेक्षक।"
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 350–450 ई.",
+      "authorHi": "इश्वरकृष्ण (कापिला के बाद)",
+      "scriptHi": "सांख्यकारिका · Emergent Dual-Domain Ontology",
+      "sourceRefHi": "इश्वारकृष्ण के सामख्या करिका 3, 9, 12-13 (लार्सन, 1979)",
+      "pageCount": 29,
+      "wordCount": 4290
     },
     {
       "id": "vaisheshika-sutras",
@@ -430,18 +484,24 @@
       "sourceRef": "Kaṇāda Vaiśeṣika Sūtras 1.1.4, 5.1.17–18 & 7.1 (atomic/vega passages)",
       "titleHi": "वैशेषिक सूत्र — परमाणुवाद एवं प्रारंभिक भौतिकी",
       "summaryHi": "कणाद द्वारा द्रव्य, गुण, कर्म, गुरुत्व, वेग (संवेग) और अविभाज्य अणु (परमाणु) की छह-स्तरीय भौतिक मीमांसा।",
-      "verseTransHi": "Fundamental constituents persist without destruction; motion arises from specific impulses and decays under friction.",
-      "classicalInsightHi": "Articulates early concepts of momentum (*vega*), gravity as downward tendency (*gurutva*), chemical change by heat (*pīlupāka*), and finite discrete particles.",
-      "modernLinkHi": "Historical parallel to Democritean atomism and early classical mechanics categorizing state, force, and discrete matter.",
-      "rigorNoteHi": "Philosophical proto-physics arrived at through logical reasoning rather than particle instrumentation.",
+      "verseTransHi": "मौलिक घटक विनाश के बिना बने रहते हैं; प्रस्ताव विशिष्ट आवेगों से उत्पन्न होता है और घर्षण के तहत क्षय करता है।",
+      "classicalInsightHi": "आन्दोलन (* वीगा *) की प्रारंभिक अवधारणाओं को व्यक्त करता है, गुरुत्वाकर्षण नीचे प्रवृत्ति के रूप में (*गुरुत्वा **), गर्मी द्वारा रासायनिक परिवर्तन (*पुलपाका*), और परिमित असत कणों।",
+      "modernLinkHi": "ऐतिहासिक समानांतर डेमोक्राइटन परमाणुवाद और प्रारंभिक शास्त्रीय यांत्रिकी राज्य, बल और असत मुद्दे को वर्गीकृत करते हैं।",
+      "rigorNoteHi": "दार्शनिक प्रोटो-फिजिक्स कण इंस्ट्रूमेंटेशन के बजाय तार्किक तर्क से पहुंचे।",
       "takeawaysHi": [
-        "Factor complex phenomena into minimal orthogonal categories.",
-        "Track state, attribute, and motion separately.",
-        "Reasoning toward discrete limits builds strong mental models."
+        "कम से कम रूढ़िवादी श्रेणियों में फैक्टर कॉम्प्लेक्स इवेंट।",
+        "राज्य, विशेषता और गति को अलग से ट्रैक करें।",
+        "असत सीमाओं की ओर कारण मजबूत मानसिक मॉडल का निर्माण होता है।"
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 2वीं लगभग ई.पू. – 2वीं लगभग ई.",
+      "authorHi": "कानाडा (उलूका)",
+      "scriptHi": "वैशेषिकसूत्र · प्रारंभिक प्राकृतिकता और परमाणुवाद",
+      "sourceRefHi": "कानाडा वैशासिक सूत्र 1.1.4, 5.1.17-18 और 7.1 ( परमाणु / वीगा मार्ग)",
+      "pageCount": 30,
+      "wordCount": 4355
     },
     {
       "id": "nyaya-sutras",
@@ -474,18 +534,24 @@
       "sourceRef": "Gautama Nyāya Sūtras 1.1.1–39 (Pramāṇa & Pañcāvayava)",
       "titleHi": "न्यायसूत्र — प्रमाण-शास्त्र एवं पांच-चरणीय तर्क",
       "summaryHi": "प्रत्यक्ष, अनुमान, उपमान और शब्द — चार प्रमाणों तथा प्रतिज्ञा-हेतु-उदाहरण-उपनय-निगमन की 5-चरणीय सिद्ध-विधि का ग्रंथ।",
-      "verseTransHi": "Four valid epistemic sources and the five-step verifiable proof structure.",
-      "classicalInsightHi": "Demands an empirical example (*udāharaṇa*) alongside deductive rule so arguments remain anchored in reality rather than spinning in pure abstraction.",
-      "modernLinkHi": "Bridges Aristotelian syllogism, Popperian empirical verification, legal evidence rules, and structured root-cause engineering proofs.",
-      "rigorNoteHi": "Well-documented historical system of formal Indian logic with direct lineage through Navya-Nyāya (13th c.).",
+      "verseTransHi": "चार वैध महामारी स्रोतों और पांच-चरण सत्यापनीय सबूत संरचना।",
+      "classicalInsightHi": "एक अनुभवजन्य उदाहरण (*udaharana *) की डिमांड करता है, जिसमें अपवर्तक नियम होता है इसलिए तर्क शुद्ध अमूर्तता में कताई के बजाय वास्तविकता में लंगर बनाए रहते हैं।",
+      "modernLinkHi": "ब्रिज्स एरिस्टोटलियन सिललॉगिज्म, पोपरियाई अनुभवजन्य सत्यापन, कानूनी सबूत नियम और संरचित रूट-काउसे इंजीनियरिंग प्रमाण।",
+      "rigorNoteHi": "नेविया-न्याय (13 वीं सी) के माध्यम से प्रत्यक्ष वंशज के साथ औपचारिक भारतीय तर्क की अच्छी तरह से डोकुमेंटेड ऐतिहासिक प्रणाली।",
       "takeawaysHi": [
-        "State your hypothesis, causal link, and concrete counterexample check.",
-        "Reject circular or unfalsifiable appeals to authority.",
-        "Audit cognitive fallacies (*hetvābhāsa*) before concluding."
+        "अपने परिकल्पना, कारण लिंक और कंक्रीट counterexample चेक स्टेट करें।",
+        "प्राधिकरण के लिए परिपत्र या अयोग्य अपील को अस्वीकार करें।",
+        "अभिवादन से पहले लेखा परीक्षा संज्ञानात्मक गिरावट (*थाविभासा *)।"
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 2वीं लगभग ई.पू. – 2वीं लगभग ई.",
+      "authorHi": "अक्षपाद गौतम",
+      "scriptHi": "न्यायसूत्र · औपचारिक तर्कशास्त्र & Epistemology",
+      "sourceRefHi": "गौतम नायया सूत्र 1.1.1-39 (प्रमाना और पंचावयावा)",
+      "pageCount": 29,
+      "wordCount": 4423
     },
     {
       "id": "bhagavad-gita",
@@ -518,18 +584,24 @@
       "sourceRef": "Śrīmad Bhagavad Gītā 2.47–48, 3.27, 6.35 (Mahābhārata Bhīṣma Parva)",
       "titleHi": "श्रीमद्भगवद्गीता — निर्णय-सिद्धांत एवं कर्मयोग",
       "summaryHi": "अनिश्चितता में निर्णायक कर्म, प्रक्रिया पर नियंत्रण (मा फलेषु कदाचन) और मानसिक समत्व का व्यावहारिक दर्शन।",
-      "verseTransHi": "“Your domain of control is the action itself, never the guaranteed outcome.”",
-      "classicalInsightHi": "Diagnoses decision paralysis (Arjuna’s anxiety spiral) and rebuilds executive clarity through duty, probabilistic detachment, and self-mastery.",
-      "modernLinkHi": "Aligns cleanly with modern decision theory (separating decision quality from outcome variance — “resulting” bias) and ACT/Stoic cognitive reframing.",
-      "rigorNoteHi": "Ethical and psychological framework; empirical utility shows up in stress regulation and anti-paralysis execution.",
+      "verseTransHi": "\"आपका नियंत्रण डोमेन ही कार्रवाई है, कभी गारंटीकृत परिणाम नहीं।",
+      "classicalInsightHi": "निर्णय पैरालिसिस (Arjuna की चिंता सर्पिल) का निदान करता है और कर्तव्य, probabilistic detachment और आत्म-मास्टरी के माध्यम से कार्यकारी स्पष्टता को फिर से बनाता है।",
+      "modernLinkHi": "आधुनिक निर्णय सिद्धांत के साथ स्वच्छ रूप से संरेखित (विनिश्चय परिवर्तन - \"अनुवाद\" पूर्वाग्रह) और ACT/Stoic संज्ञानात्मक reframing से फैसले की गुणवत्ता को अलग करना।",
+      "rigorNoteHi": "नैतिक और मनोवैज्ञानिक ढांचा; अनुभवजन्य उपयोगिता तनाव विनियमन और विरोधी पैरालिसिस निष्पादन में दिखाई देती है।",
       "takeawaysHi": [
-        "Grade decisions by process quality, not luck.",
-        "Break overwhelm into one executable duty now.",
-        "Treat setbacks as signal updates, not identity threats."
+        "प्रक्रिया की गुणवत्ता से ग्रेड निर्णय, भाग्य नहीं।",
+        "अब एक निष्पादन योग्य कर्तव्य में भारी पड़ना।",
+        "संकेत अद्यतन के रूप में सेटबैक का इलाज करें, पहचान की धमकी नहीं।"
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 400 ई.पू. – 200 ई.",
+      "authorHi": "महर्षि व्यास (महाभारत परंपरा)",
+      "scriptHi": "श्रीमद्भगवद्गीता · निर्णय सिद्धांत & एजेंसी",
+      "sourceRefHi": "श्रीमद् भगवद् गीता 2.47-48, 3.27, 6.35 (महाभराटा भिशमा परवा)",
+      "pageCount": 30,
+      "wordCount": 5140
     },
     {
       "id": "sulba-sutras",
@@ -563,17 +635,23 @@
       "titleHi": "शुल्बसूत्र — रज्जु ज्यामिति एवं √2 का मान",
       "summaryHi": "बौधायन द्वारा समकोण त्रिभुज प्रमेय (1.48) तथा √2 का 5 दशमलव स्थान तक सटीक मान (1.61–62: 1.4142156…) देने वाला प्राचीनतम भारतीय ग्रंथ।",
       "verseTransHi": "“आयत के विकर्ण की रज्जु उतना ही क्षेत्र बनाती है जितना लंबाई और चौड़ाई अलग-अलग बनाती हैं।” (√2 ≈ 577/408)",
-      "classicalInsightHi": "Engineered exact area-preserving transformations (converting squares into circles, triangles, and trapezoids) using simple pegged cords.",
-      "modernLinkHi": "Direct geometric ancestor of Euclidean transformations, vector norms, and CAD area-invariant morphing; √2 = 1 + 1/3 + 1/(3·4) − 1/(3·4·34) ≈ 1.4142156.",
-      "rigorNoteHi": "Fully verified primary mathematical texts dated before Euclid’s *Elements*.",
+      "classicalInsightHi": "इंजीनियर सटीक क्षेत्र-प्ररक्षित परिवर्तन (परिवर्तित वर्गों को हलकों, त्रिकोण और ट्रेपेज़ॉइड में परिवर्तित) सरल पेग्ड कॉर्ड का उपयोग करते हुए।",
+      "modernLinkHi": "यूक्लिडियन परिवर्तन, वेक्टर मानदंडों और सीएडी क्षेत्र-invariant रूपांतरण के प्रत्यक्ष ज्यामितीय पूर्वज; √2 = 1 + 3 + 1/(3·4) ≈ 1.4142156.",
+      "rigorNoteHi": "पूरी तरह से सत्यापित प्राथमिक गणितीय ग्रंथों के पहले Euclid's *Elements*.",
       "takeawaysHi": [
-        "Constraints (rope + pegs) drive elegant constructive proofs.",
-        "Area conservation underpins visual geometry and integration.",
-        "Iterative rational series anticipate modern numerical methods."
+        "कंस्ट्रक्शन (rope + pegs) ने सुरुचिपूर्ण रचनात्मक सबूतों को ड्राइव किया।",
+        "क्षेत्र संरक्षण दृश्य ज्यामिति और एकीकरण को रेखांकित करता है।",
+        "Iterative तर्कसंगत श्रृंखला आधुनिक संख्यात्मक तरीकों का अनुमान लगाते हैं।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 800–500 ई.पू.",
+      "authorHi": "बौधायन, आपस्तम्ब एवं कात्यायन",
+      "scriptHi": "शुल्बसूत्र · Sacred रस्सी ज्यामिति",
+      "sourceRefHi": "बौधायन शुल्ब सूत्र 1.48 (Pythagorean संपत्ति) और 1.61–62 (₹2 = 577/408)",
+      "pageCount": 27,
+      "wordCount": 4753
     },
     {
       "id": "panini-ashtadhyayi",
@@ -607,18 +685,24 @@
       "sourceRef": "Aṣṭādhyāyī of Pāṇini (3,959 sūtras, Śiva Sūtras 1–14, Kiparsky / Cardona)",
       "titleHi": "अष्टाध्यायी (पाणिनि) — विश्व का प्रथम औपचारिक व्याकरण",
       "summaryHi": "3,959 सूत्रों का एक अद्भुत एल्गोरिदमिक व्याकरण जो मेटा-नियमों, प्रत्याहारों और शून्य-लोप (lopa) से संपूर्ण संस्कृत रचता है।",
-      "verseTransHi": "Compact phonological bitmask indexing enabling O(1) natural-class selectors.",
-      "classicalInsightHi": "Invents algebraic variable symbols (*anubandha*), context-sensitive rewrite rules, and ordered precedence to compress an entire natural language into a portable code.",
-      "modernLinkHi": "Directly admired by computer scientists as a structural precursor to Backus–Naur Form (BNF), Noam Chomsky’s generative grammars, and compiler AST rewrite passes.",
-      "rigorNoteHi": "Unanimously recognized in history of linguistics and computer science as a landmark formal system.",
+      "verseTransHi": "कॉम्पैक्ट phonological bitmask अनुक्रमण O (1) प्राकृतिक वर्ग चयनकर्ताओं को सक्षम बनाता है।",
+      "classicalInsightHi": "बीजगणितीय परिवर्तनीय प्रतीकों (*anubandha *), संदर्भ-संवेदनशील फिर से लिखने के नियमों का आविष्कार करता है, और एक पोर्टेबल कोड में पूरी प्राकृतिक भाषा को संपीड़ित करने की पूर्ववर्तीता का आदेश दिया।",
+      "modernLinkHi": "कंप्यूटर वैज्ञानिकों द्वारा बैकस-नौर फॉर्म (BNF), नोम चॉमस्की के वंशज व्याकरण और कम्पाइलर AST रीराइट पास की संरचनात्मक अग्रदूत के रूप में प्रत्यक्ष तौर पर प्रशंसा की गई।",
+      "rigorNoteHi": "सर्वसम्मति से भाषाविज्ञान और कंप्यूटर विज्ञान के इतिहास में एक ऐतिहासिक औपचारिक प्रणाली के रूप में मान्यता प्राप्त है।",
       "takeawaysHi": [
-        "Compress complexity with compositional meta-rules.",
-        "Context-sensitive ordering resolves rule collisions cleanly.",
-        "Representation determines algorithm elegance."
+        "संरचनात्मक मेटा-नियमों के साथ संपीड़न जटिलता।",
+        "संदर्भ के प्रति संवेदनशील आदेश नियम टकराव को स्पष्ट रूप से हल करता है।",
+        "प्रतिनिधित्व एल्गोरिथ्म लालित्य को निर्धारित करता है।"
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 5th–4वीं लगभग ई.पू.",
+      "authorHi": "पैनिनी",
+      "scriptHi": "अष्टाध्यायी · पहला औपचारिक व्याकरण",
+      "sourceRefHi": "अष्टद्यायी ऑफ पैनिनी (3,959 सूत्र, शिव सूत्र 1-14, कीपर्सकी / कार्डोना)",
+      "pageCount": 30,
+      "wordCount": 4431
     },
     {
       "id": "pingala-chandas",
@@ -649,20 +733,26 @@
         "turing-computable"
       ],
       "sourceRef": "Chandaḥśāstra of Piṅgala, Adhyāya 8 (Pratyaya: Prastāra, Meru, Naṣṭa, Uddiṣṭa)",
-      "titleHi": "पिंगल छन्दःशास्त्र — द्विआधारी (Binary) गणित एवं मेरुप्रस्तार",
+      "titleHi": "पिंगल छन्दःशास्त्र — द्विआधारी (द्विआधारी) गणित एवं मेरुप्रस्तार",
       "summaryHi": "लघु (0) और गुरु (1) मात्राओं के माध्यम से बाइनरी संख्या, तीव्र घातांक और मेरुप्रस्तार (पास्कल त्रिभुज) की प्राचीनतम खोज।",
-      "verseTransHi": "Every poetic rhythm maps bijectively to a binary integer and a binomial row.",
-      "classicalInsightHi": "Solved practical enumeration problems for poets: how many 8-syllable meters exist (2⁸ = 256), and which exact pattern sits at index *k*?",
-      "modernLinkHi": "Exact structural identity with binary representation, binary-square exponentiation (`O(log n)`), binomial coefficients, and Fibonacci sequences (*mātrāmeru*).",
-      "rigorNoteHi": "Verified historical mathematics — predating Leibniz’s binary treatise and Pascal’s triangle by centuries.",
+      "verseTransHi": "हर कविवादी लय के नक्शे bijectly एक द्विआधारी पूर्णांक और एक द्विपदीय पंक्ति में।",
+      "classicalInsightHi": "हल कवियों के लिए व्यावहारिक वातावरण की समस्याएं: कितने 8-सैलेबल मीटर मौजूद हैं (28 = 256), और कौन सा सटीक पैटर्न सूचकांक *k* पर बैठता है?",
+      "modernLinkHi": "द्विआधारी प्रतिनिधित्व, बाइनरी-वर्गीय एक्सोनेंटिएशन (`O(log n)'), बिनोमील गुणांक और फिबोनैकी अनुक्रमों के साथ सटीक संरचनात्मक पहचान (*माटर्रू *).",
+      "rigorNoteHi": "सत्यापित ऐतिहासिक गणित - सदियों से लीबनिज़ के द्विआधारी संधि और पास्कल का त्रिभुज की भविष्यवाणी करना।",
       "takeawaysHi": [
-        "Every rhythmic or toggle sequence is an integer in binary.",
-        "Divide-and-conquer doubling powers fast computing.",
-        "Artistic constraints often birth core combinatorics."
+        "हर लयबद्ध या टॉगल अनुक्रम द्विआधारी में एक पूर्णांक है।",
+        "विभक्त-and-conquer दोहरीकरण शक्ति तेजी से कंप्यूटिंग।",
+        "कलात्मक बाधाएं अक्सर जन्म कोर combinatorics।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 3rd–2वीं लगभग ई.पू.",
+      "authorHi": "आचार्य पिंगल",
+      "scriptHi": "छन्दःशास्त्र · द्विआधारी Prosody और Combinatorics",
+      "sourceRefHi": "पिंगला, अध्याय 8 (Pratyaya: Prastara, Meru, Nashta, Uddishta) के चंदाशास्त्र",
+      "pageCount": 30,
+      "wordCount": 3551
     },
     {
       "id": "aryabhatiya",
@@ -695,18 +785,24 @@
       "sourceRef": "Āryabhaṭīya (499 CE): Gaṇitapāda 10 (π ≈ 3.1416), Golapāda 9 (Earth rotation)",
       "titleHi": "आर्यभटीय — पृथ्वी घूर्णन, ग्रहण एवं ज्या सारणी",
       "summaryHi": "499 ई. में आर्यभट ने नाव-सापेक्षता के उदाहरण से पृथ्वी का अपनी धुरी पर घूमना, ग्रहणों का छाया-सिद्धांत और π ≈ 3.1416 सिद्ध किया।",
-      "verseTransHi": "“Just as a man in a moving boat sees fixed trees drifting backward, so the stars appear to drift west from a rotating Earth.”",
-      "classicalInsightHi": "Uses the boat-relativity analogy to dismantle geocentric intuition and gives a concise alphabetical numeral code to embed numeric tables in poetry.",
-      "modernLinkHi": "Direct precursor to Galilean relative frames of reference, trigonometric lookup tables, and modular Diophantine (*kuṭṭaka*) solvers.",
-      "rigorNoteHi": "Verified landmark text of classical astronomy and mathematics.",
+      "verseTransHi": "“एक चलती नाव में एक आदमी के रूप में बसने वाले पेड़ों को पीछे की ओर भटकते हुए देखते हैं, इसलिए सितारे घूर्णन पृथ्वी से पश्चिम तक बहती दिखाई देते हैं।",
+      "classicalInsightHi": "जियोसेंट्रिक अंतर्ज्ञान को नष्ट करने के लिए नाव-रिलाविटी अनुरूपता का उपयोग करता है और कविता में संख्यात्मक तालिकाओं को एम्बेड करने के लिये एक संक्षिप्त वर्णमाला न्यूमेरल कोड देता है।",
+      "modernLinkHi": "गैलिलियन सापेक्ष फ्रेम के संदर्भ में प्रत्यक्ष अग्रदूत, त्रिकोणमितीय लुकअप टेबल और मॉड्यूलर डिओफ़ान्टिन (*कुटाका *) सॉलर्स।",
+      "rigorNoteHi": "शास्त्रीय खगोल विज्ञान और गणित के सत्यापित ऐतिहासिक पाठ।",
       "takeawaysHi": [
-        "Always check whether motion belongs to the observer’s frame.",
-        "Replace mythic explanations with geometric shadow models.",
-        "Encoding data densely aids memorization and error checks."
+        "हमेशा जांचें कि क्या गति पर्यवेक्षक के फ्रेम से संबंधित है।",
+        "ज्यामितीय छाया मॉडल के साथ पौराणिक व्याख्याओं को बदलें।",
+        "डेटा घनी तरह से स्मृतिकरण और त्रुटि जांच को एन्कोड करना।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "499 ई.",
+      "authorHi": "आर्यभट प्रथम (कुसुमपुर / पाटलिपुत्र)",
+      "scriptHi": "आर्यभटीय · खगोल विज्ञान और साइन टेबल",
+      "sourceRefHi": "Aryabhatia (499 सीई): Ganitapada 10 (π ≈ 3.1416), Golapda 9 (Earth रोटेशन)",
+      "pageCount": 29,
+      "wordCount": 4341
     },
     {
       "id": "brahmasphuta",
@@ -739,18 +835,24 @@
       "sourceRef": "Brāhmasphuṭasiddhānta (628 CE), Ch. 18 vv. 18.30–35 (Kuṭṭakādhyāya, Plofker 2007)",
       "titleHi": "ब्रह्मस्फुटसिद्धान्त — शून्य एवं ऋण संख्याओं का बीजगणित",
       "summaryHi": "628 ई. में ब्रह्मगुप्त ने अध्याय 18 (श्लोक 30–35) में शून्य को एक पूर्ण गणितीय अंक माना और धनात्मक-ऋणात्मक (धन-ऋण) संख्याओं के नियम लिखे।",
-      "verseTransHi": "Positive × positive = positive; negative × negative = positive; subtracting a number from itself yields zero.",
-      "classicalInsightHi": "Turns absence from a blank placeholder into an operable mathematical citizen with algebraic symmetry, plus general solutions to quadratic equations.",
-      "modernLinkHi": "Foundation of positional decimal arithmetic, banking ledgers, coordinate axes, and binary 0/1 logic gates powering modern computing.",
-      "rigorNoteHi": "Documented historical origin transmitted via Arabic translations (al-Khwārizmī) into global mathematics.",
+      "verseTransHi": "सकारात्मक × सकारात्मक = पॉजिटिव; नकारात्मक × नेगेटिव = पॉज़िटिव; खुद से कई को घटाना शून्य पैदा करता है।",
+      "classicalInsightHi": "एक खाली प्लेसहोल्डर से अनुपस्थिति को अल्जेब्रिक समरूपता के साथ एक ओपेराबल गणितीय नागरिक में बदल देता है, इसके अलावा क्वाड्रैटिक समीकरणों का सामान्य समाधान भी होता है।",
+      "modernLinkHi": "पोजीशनल दशमलव अंकगणित, बैंकिंग के नेतृत्वकर्ता, निर्देशांक अक्ष और द्विआधारी 0/1 तर्क द्वार आधुनिक कंप्यूटिंग को शक्ति देते हैं।",
+      "rigorNoteHi": "वृत्तचित्रित ऐतिहासिक मूल अरबी अनुवाद (al-Khwarizmi) के माध्यम से वैश्विक गणित में प्रसारित होता है।",
       "takeawaysHi": [
-        "Naming “nothing” as a valid symbol unlocks modern algebra.",
-        "Symmetric rules simplify complex edge cases.",
-        "Open transmission multiplies discovery across cultures."
+        "एक वैध प्रतीक के रूप में नामिंग \"nothing\" आधुनिक बीजगणित को अनलॉक करता है।",
+        "सममित नियम जटिल किनारे के मामलों को सरल बनाते हैं।",
+        "खुली पारेषण संस्कृतियों में खोज गुणा करता है।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "628 ई.",
+      "authorHi": "ब्रह्मगुप्ता (भिलामाला)",
+      "scriptHi": "ब्रह्मस्फुटसिद्धान्त · शून्य और नकारात्मक बीजगणित",
+      "sourceRefHi": "ब्रह्मस्पतिष्टादिष्टा (628 सीई), Ch। 18 वी.वी. 18.30-35 (कुट्टकाध्याय, प्लाफकर 2007)",
+      "pageCount": 28,
+      "wordCount": 4322
     },
     {
       "id": "kerala-school",
@@ -783,18 +885,24 @@
       "sourceRef": "Yuktibhāṣā of Jyeṣṭhadeva (c. 1530 CE) & Mādhava’s Āryabhaṭīya/Sine Series (Sarma, 2008)",
       "titleHi": "युक्तिभाषा एवं केरल गणित परंपरा — अनंत श्रेणियाँ",
       "summaryHi": "न्यूटन और लाइबनिज़ से 200+ वर्ष पूर्व माधव और ज्येष्ठदेव ने π/4, sin θ और cos θ की अनंत श्रेणियाँ तथा त्रुटि-सुधार पद प्रमाणित किए।",
-      "verseTransHi": "Infinite alternating summation derived geometrically with explicit remainder bounds.",
-      "classicalInsightHi": "Embraced limit processes (*saṅkalita* — repeated summation) and documented full step-by-step proofs in Malayalam prose inside *Yuktibhāṣā*.",
-      "modernLinkHi": "Equivalent to Taylor/Maclaurin series expansions and modern numerical-analysis error-correction accelerators.",
-      "rigorNoteHi": "Fully verified in peer-reviewed history of mathematics; transmission to Europe remains debated as possible vs. independent rediscovery.",
+      "verseTransHi": "अनंत बारी-बारी से समीकरण ज्यामितीय रूप से स्पष्ट शेष सीमाओं के साथ उत्पन्न हुआ।",
+      "classicalInsightHi": "Embraced लिमिट प्रक्रियाएं (*sankalita ** - दोहराया सारांश) और *Yuktibhasha* के अंदर मलयालम गद्य में पूर्ण चरण-दर-चरण प्रमाणों का दस्तावेजीकरण किया।",
+      "modernLinkHi": "टेलर/मैक्लोरिन श्रृंखला विस्तार और आधुनिक संख्यात्मक विश्लेषण त्रुटि सुधार त्वरक के बराबर है।",
+      "rigorNoteHi": "पूरी तरह से गणित के सहकर्मी-निर्धारित इतिहास में सत्यापित; यूरोप को संचरण संभव बनाम बहस बनी हुई है। स्वतंत्र पुनर्विकास।",
       "takeawaysHi": [
-        "Exact answers can be built from converging infinite approximations.",
-        "Tail-correction terms dramatically cut computational cost.",
-        "Proving *why* a formula works matters as much as the formula."
+        "Exact उत्तर अनंत अनुमानों को समझने से बनाया जा सकता है।",
+        "टेल-कोरेक्शन की शर्तें नाटकीय रूप से कम्प्यूटेशनल लागत में कटौती करती हैं।",
+        "Proving * why* एक सूत्र फार्मूला के रूप में ज्यादा मायने रखता है।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1380–1550 ई.",
+      "authorHi": "संगमाग्रामा और ज्याशथादेवा का माधव",
+      "scriptHi": "युक्तिभाषा · प्री-कैल्कुलस विश्लेषण",
+      "sourceRefHi": "यशथदेव (c) के Yuktibhasha 1530 सीई) और माधव के अरिआभतिया / साइन सीरीज़ (सर्मा, 2008)",
+      "pageCount": 26,
+      "wordCount": 3459
     },
     {
       "id": "charaka-samhita",
@@ -827,18 +935,24 @@
       "sourceRef": "Caraka Saṃhitā, Sūtrasthāna 1.41, 30.26 & Vimānasthāna 8",
       "titleHi": "चरक संहिता — निवारक आयुर्वेद एवं प्रकृति-विज्ञान",
       "summaryHi": "आंतरिक चिकित्सा का विश्वकोश, जो रोगोपचार से पहले स्वस्थ व्यक्ति के स्वास्थ्य की रक्षा (स्वस्थस्य स्वास्थ्यरक्षणम्) को सर्वोपरि मानता है।",
-      "verseTransHi": "“First protect the health of the healthy; second alleviate the suffering of the ill.”",
-      "classicalInsightHi": "Frames illness as systemic imbalance across environment, circadian routine, nutrition, and mind rather than isolated single-organ glitches.",
-      "modernLinkHi": "Resonates with preventive lifestyle medicine, personalized nutrition/gut-microbiome studies, and systems-biology phenotyping (*Ayurgenomics* exploratory research).",
-      "rigorNoteHi": "Philosophical prevention principles hold up well; specific classical formulations require modern randomized controlled trials and safety screening.",
+      "verseTransHi": "\"प्रथम स्वस्थ स्वास्थ्य की रक्षा करें; दूसरा बीमारों के पीड़ा को कम करता है।",
+      "classicalInsightHi": "फ्रेम्स बीमारी पर्यावरण, सर्कैडियन दिनचर्या, पोषण और मन के बजाय पृथक एकल-ऑर्गन glitches पार प्रणालीगत असंतुलन के रूप में।",
+      "modernLinkHi": "निवारक जीवनशैली चिकित्सा, व्यक्तिगत पोषण / gut-microbiome अध्ययन और सिस्टम जीवविज्ञान phenotyping (*Ayurgenomics * एक्सप्लोरेटरी अनुसंधान) के साथ अनुनादित।",
+      "rigorNoteHi": "दार्शनिक रोकथाम सिद्धांतों को अच्छी तरह से पकड़ो; विशिष्ट शास्त्रीय योगों के लिए आधुनिक यादृच्छिक नियंत्रित परीक्षणों और सुरक्षा स्क्रीनिंग की आवश्यकता होती है।",
       "takeawaysHi": [
-        "Invest first in baseline resilience before crisis triage.",
-        "Track food, sleep, stress, and season as one coupled system.",
-        "Individual response variance makes one-size-fits-all brittle."
+        "संकट की कमी से पहले बेसलाइन लचीलापन में निवेश करें।",
+        "भोजन, नींद, तनाव और मौसम को एक युग्मित प्रणाली के रूप में ट्रैक करें।",
+        "व्यक्तिगत प्रतिक्रिया भिन्नता एक आकार के फिट बनाता है-सभी भंगुर।"
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1st–2वीं लगभग ई.",
+      "authorHi": "काराका (रेडैक्टिंग अग्निवशा)",
+      "scriptHi": "चरक संहिता · सिस्टम मेडिसिन & Phenotyping",
+      "sourceRefHi": "काराका संहिता, सुत्रस्थाना 1.41, 30.26 और विमनस्थाना 8",
+      "pageCount": 29,
+      "wordCount": 4345
     },
     {
       "id": "sushruta-samhita",
@@ -870,18 +984,24 @@
       "sourceRef": "Suśruta Saṃhitā, Sūtrasthāna Ch. 7–9 (Simulation) & Ch. 16.27–31 (Nāsāsandhāna)",
       "titleHi": "सुश्रुत संहिता — प्राचीन शल्य-चिकित्सा एवं पुनर्निर्माण",
       "summaryHi": "120+ शल्य उपकरणों, लौकी/कमल-नाल पर सिमुलेशन अभ्यास और नासिका-पुनर्निर्माण (राइनोप्लास्टी) फ्लैप तकनीक का ऐतिहासिक ग्रंथ।",
-      "verseTransHi": "Deliberate surgical simulation before ever touching a living patient.",
-      "classicalInsightHi": "Pioneered anatomical dissection ethics, wound cleanliness, suture materials, and vascular-flap reconstruction to restore damaged noses and ears.",
-      "modernLinkHi": "The “Indian flap” rhinoplasty traveled into 18th-century British journals (Gentleman’s Magazine, 1794) and directly shaped modern plastic & reconstructive surgery.",
-      "rigorNoteHi": "Strongly documented historical surgical lineage — simulation training remains standard in modern surgery.",
+      "verseTransHi": "कभी एक जीवित रोगी को छूने से पहले शल्य चिकित्सा सिमुलेशन को निष्क्रिय करें।",
+      "classicalInsightHi": "क्षतिग्रस्त नाक और कानों को बहाल करने के लिए पियोनेरेड एनोटोमिक विघटन नैतिकता, घाव की सफाई, सिवनी सामग्री और संवहनी-फ्लैप पुनर्निर्माण।",
+      "modernLinkHi": "\"इंडियन फ्लैप\" rhinoplasty 18 वीं सदी के ब्रिटिश पत्रिकाओं (Gentleman's Magazine, 1794) में यात्रा की और सीधे आधुनिक प्लास्टिक और पुनर्निर्माण सर्जरी का आकार दिया।",
+      "rigorNoteHi": "मजबूत रूप से दस्तावेज ऐतिहासिक शल्य चिकित्सा lineage — सिमुलेशन प्रशिक्षण आधुनिक सर्जरी में मानक रहता है।",
       "takeawaysHi": [
-        "Master precision on safe simulators before live stakes.",
-        "Blood-supply preservation enables tissue reconstruction.",
-        "Rigorous tool taxonomy reduces operative error."
+        "लाइव दांव से पहले सुरक्षित सिम्युलेटर पर मास्टर परिशुद्धता।",
+        "रक्त आपूर्ति संरक्षण ऊतक पुनर्निर्माण को सक्षम बनाता है।",
+        "कठोरतापूर्ण उपकरण वर्गीकरण ऑपरेटिव त्रुटि को कम करता है।"
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 6वीं लगभग ई.पू. – 4वीं लगभग ई.",
+      "authorHi": "सुरुता (वाराणसी स्कूल)",
+      "scriptHi": "सुश्रुत संहिता · शास्त्रीय सर्जरी & Pedagogy",
+      "sourceRefHi": "सुरुता संहिता, सुत्रस्थाण Ch। 7-9 (परिसंचरण) और Ch. 16.27–31 (नासांदहाना)",
+      "pageCount": 29,
+      "wordCount": 3176
     },
     {
       "id": "natyashastra",
@@ -913,18 +1033,24 @@
       "sourceRef": "Nāṭyaśāstra of Bharata Muni, Adhyāya 2 (Maṇḍapa Acoustics) & Adhyāya 6 (Rasa Sūtra)",
       "titleHi": "नाट्यशास्त्र — रस-मनोविज्ञान एवं रंगमंच ध्वनि-विज्ञान",
       "summaryHi": "सभागार ध्वनि-अभियांत्रिकी, दृश्य-ज्यामिति और अष्ट-रस संवेगात्मक विज्ञान का विश्वप्रसिद्ध शास्त्र।",
-      "verseTransHi": "Aesthetic emotion (*rasa*) emerges from the integration of context, embodied cue, and transient state.",
-      "classicalInsightHi": "Maps facial micro-expressions, vocal timbre, rhythm, and spatial lighting into a predictable architecture of human empathy and shared focus.",
-      "modernLinkHi": "Parallels Paul Ekman’s emotion-expression research, embodied cognition, architectural acoustics, and modern UX/storytelling immersion design.",
-      "rigorNoteHi": "Strong structural parallel to affective psychology and acoustic design.",
+      "verseTransHi": "संवेदनात्मक भावना (* rasa *) संदर्भ, एम्बेडेड क्यू और क्षणिक स्थिति के एकीकरण से उभरती है।",
+      "classicalInsightHi": "नक्शे चेहरे सूक्ष्म अभिव्यक्तियों, स्वर timbre, लय और स्थानिक प्रकाश मानव सहानुभूति की एक भविष्यवाणी वास्तुकला में और साझा ध्यान केंद्रित।",
+      "modernLinkHi": "समानांतर पॉल एकमन के भावना-अभिव्यक्ति अनुसंधान, एम्बेडेड अनुभूति, वास्तुशिल्प ध्वनिकी और आधुनिक UX/storytelling विसर्जन डिजाइन।",
+      "rigorNoteHi": "प्रभावशाली मनोविज्ञान और ध्वनिक डिजाइन के समानांतर मजबूत संरचनात्मक।",
       "takeawaysHi": [
-        "Emotion is engineered through context + subtle physical cues.",
-        "Room geometry dictates intelligibility as much as speech volume.",
-        "Treat narrative as structured state transition."
+        "भावना को संदर्भ + सूक्ष्म भौतिक संकेतों के माध्यम से इंजीनियर किया जाता है।",
+        "कक्ष ज्यामिति के रूप में ज्यादा भाषण की मात्रा को बेतरतीब ढंग से निर्धारित करता है।",
+        "संरचित राज्य संक्रमण के रूप में वर्णनात्मक व्यवहार करें।"
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 200 ई.पू. – 200 ई.",
+      "authorHi": "भारत म्यूनि",
+      "scriptHi": "नाट्यशास्त्र · Affective Science and Acoustics.",
+      "sourceRefHi": "नातिशास्त्रा ऑफ़ भरता मुनी, अध्याय 2 (मांडापा ध्वनिकी) और अध्याय 6 (रासा सूत्र)",
+      "pageCount": 30,
+      "wordCount": 4576
     },
     {
       "id": "arthashastra",
@@ -957,18 +1083,24 @@
       "sourceRef": "Kauṭilīya Arthaśāstra 1.19.34 & Maṇḍala Book 6–7 (Kangle critical ed.)",
       "titleHi": "अर्थशास्त्र (कौटिल्य) — राज्य-तंत्र, अर्थनीति एवं खेल-सिद्धांत",
       "summaryHi": "कर-व्यवस्था, आपूर्ति-शृंखला, भ्रष्टाचार-नियंत्रण, जल-प्रबंधन और मंडल कूटनीति का यथार्थवादी नीतिशास्त्र।",
-      "verseTransHi": "“In the well-being of the citizens lies the stability of the state.”",
-      "classicalInsightHi": "Recognizes asymmetric information, principal-agent drift, incentive design, and multi-actor coalition dynamics long before modern game theory.",
-      "modernLinkHi": "Parallels game theory, mechanism design, institutional economics, and systems auditing.",
-      "rigorNoteHi": "Verified historical political-economy treatise reflecting realpolitik alongside public-infrastructure ethics.",
+      "verseTransHi": "\" नागरिकों की भलाई राज्य की स्थिरता है।",
+      "classicalInsightHi": "आधुनिक खेल सिद्धांत से पहले लंबे समय तक असममित जानकारी, प्रिंसिपल एजेंट बहाव, प्रोत्साहन डिजाइन और बहु-अभिलेख गठबंधन गतिशीलता को पहचानता है।",
+      "modernLinkHi": "समानांतर खेल सिद्धांत, तंत्र डिजाइन, संस्थागत अर्थशास्त्र और सिस्टम ऑडिटिंग।",
+      "rigorNoteHi": "सत्यापित ऐतिहासिक राजनीतिक-पारिस्थितिकी संधि सार्वजनिक अवसंरचना नैतिकता के साथ रियलपॉलिटिक परिलक्षित होती है।",
       "takeawaysHi": [
-        "Audit incentives before blaming human character.",
-        "Information asymmetry shapes every strategic system.",
-        "Diversify supply chains and buffer shocks proactively."
+        "मानव चरित्र को नष्ट करने से पहले लेखा परीक्षा प्रोत्साहन।",
+        "सूचना समरूपता हर रणनीतिक प्रणाली को आकार देती है।",
+        "आपूर्ति श्रृंखला और बफर झटके को सक्रिय रूप से विविधता प्रदान करते हैं।"
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 4वीं लगभग ई.पू. – 2वीं लगभग ई.",
+      "authorHi": "काउतिलिया (कनाक्य)",
+      "scriptHi": "अर्थशास्त्र · रणनीति, अर्थशास्त्र और नेटवर्क",
+      "sourceRefHi": "कौटिलिया अर्थशास्त्र 1.19.34 और मंडला बुक 6-7 (कोंगल क्रिटिकल ed)।",
+      "pageCount": 26,
+      "wordCount": 5281
     },
     {
       "id": "einstein-relativity",
@@ -1001,7 +1133,7 @@
       "sourceRef": "A. Einstein, Annalen der Physik 17 (1905) & Sitzungsberichte Preuss. Akad. Wiss. (1915)",
       "titleHi": "सापेक्षता सिद्धांत — दिक्-काल की वक्रता (आइंस्टीन)",
       "summaryHi": "दिक् और काल को एक गतिशील चतुर्विमीय वस्त्र में पिरोता है जो द्रव्यमान-ऊर्जा से मुड़ता है — ब्लैक होल और गुरुत्वीय तरंगों की भविष्यवाणी करते हुए।",
-      "verseTransHi": "Matter tells spacetime how to curve; spacetime tells matter how to move.",
+      "verseTransHi": "मैटर अंतरिक्ष समय को कैसे वक्र के लिए बताता है; स्पेसटाइम इस बात से कहता है कि किस तरह आगे बढ़ना है।",
       "classicalInsightHi": "आर्यभट के नाव-सापेक्षता उदाहरण और काल-सापेक्षता के प्राचीन दर्शन से वैचारिक रूप से जुड़ता है।",
       "modernLinkHi": "GPS घड़ी सुधार, बुध ग्रह की कक्षा, गुरुत्वीय लेंसिंग और LIGO तरंग पहचान द्वारा अत्यंत सटीकता से प्रमाणित।",
       "rigorNoteHi": "100% प्रयोगात्मक आधुनिक भौतिकी; प्राचीन कथाएँ काव्यात्मक रूपक हैं, सापेक्षता के समीकरण नहीं।",
@@ -1012,7 +1144,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1916 ई.",
+      "authorHi": "अल्बर्ट आइंस्टीन",
+      "scriptHi": "E = mc2 · Gμn = 8πG TμN",
+      "sourceRefHi": "A. आइंस्टीन, अन्नालेन डेर फिरिक 17 (1905) और सित्झंग्सबेरिच प्रीस। अकाद Wisss. (1915)",
+      "pageCount": 27,
+      "wordCount": 4386
     },
     {
       "id": "schrodinger-life",
@@ -1056,7 +1194,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1944 / 1961 ई.",
+      "authorHi": "एरविन श्रोडिंगर",
+      "scriptHi": "Negative Entropy & Quantum Unity",
+      "sourceRefHi": "एरविन श्रोडीडर, क्या जीवन है? (Cambridge, 1944) और मीना वेल्टांशॉट (1961)",
+      "pageCount": 26,
+      "wordCount": 4436
     },
     {
       "id": "heisenberg-philosophy",
@@ -1099,7 +1243,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1958 ई.",
+      "authorHi": "वर्नर हेइस्नबर्ग",
+      "scriptHi": "Δp ≥2 / 2",
+      "sourceRefHi": "वर्नर हेइस्नबर्ग, भौतिकी और दर्शन (हार्पर एंड रो, 1958) और जेइट्सक्रिफ्ट फुर फिजिक 43 (1927)",
+      "pageCount": 30,
+      "wordCount": 5224
     },
     {
       "id": "bohm-implicate",
@@ -1142,7 +1292,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1980 ई.",
+      "authorHi": "डेविड बोहम",
+      "scriptHi": "Enfolded & Unfolded Reality",
+      "sourceRefHi": "डेविड Bohm, होलनेस और इम्प्लिकेट ऑर्डर (रूटलेज, 1980)",
+      "pageCount": 29,
+      "wordCount": 4455
     },
     {
       "id": "godel-incompleteness",
@@ -1185,7 +1341,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1931 ई.",
+      "authorHi": "कुर्त गोडेल",
+      "scriptHi": "Gödel’s Incompleteness Theorems",
+      "sourceRefHi": "कुर्ट गोडेल, मोनात्शेफ्फे फ्यूर मैथेमेटिक एंड फिजिक 38: 173-1931)",
+      "pageCount": 28,
+      "wordCount": 5158
     },
     {
       "id": "shannon-info",
@@ -1218,7 +1380,7 @@
       "sourceRef": "C.E. Shannon, Bell System Technical Journal 27(3–4): 379–423 & 623–656 (1948)",
       "titleHi": "संचार का गणितीय सिद्धांत — सूचना एन्ट्रॉपी (शैनन)",
       "summaryHi": "सूचना को बिट्स में अनिश्चितता-कमी (एन्ट्रॉपी) के रूप में मापा और चैनल क्षमता तथा त्रुटि-सुधार कोड से डिजिटल युग की नींव रखी।",
-      "verseTransHi": "Channel capacity grows with bandwidth and signal-to-noise ratio.",
+      "verseTransHi": "चैनल की क्षमता बैंडविड्थ और संकेत-टू-शोर अनुपात के साथ बढ़ती है।",
       "classicalInsightHi": "संस्कृत सूत्र-संपीड़न (न्यूनतम अक्षर, अधिकतम अर्थ) और पिंगल के बाइनरी छन्द से सीधे जुड़ता है।",
       "modernLinkHi": "हर इंटरनेट पैकेट, मोबाइल नेटवर्क, एआई टोकन संपीड़न और डीएनए त्रुटि-जाँच शैनन एन्ट्रॉपी पर आधारित है।",
       "rigorNoteHi": "आधुनिक सूचना अभियांत्रिकी का पूर्णतः प्रमाणित आधारस्तंभ।",
@@ -1229,7 +1391,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1948 ई.",
+      "authorHi": "क्लाउड ई शेनॉन",
+      "scriptHi": "H(X) = −∑ p(x) log₂ p(x)",
+      "sourceRefHi": "C.E. शैनन, बेल सिस्टम तकनीकी जर्नल 27 (3-4): 379-423 और 623-656 (1948)",
+      "pageCount": 28,
+      "wordCount": 4278
     },
     {
       "id": "turing-computable",
@@ -1272,7 +1440,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1936 ई.",
+      "authorHi": "एलन ट्यूरिंग",
+      "scriptHi": "Universal Turing Machine",
+      "sourceRefHi": "Alan M. ट्यूरिंग, प्रोक। लंदन गणितीय सोसाइटी s2-42 (1): 230-265 (1936-37)",
+      "pageCount": 30,
+      "wordCount": 5057
     },
     {
       "id": "backus-naur",
@@ -1315,7 +1489,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1960 ई.",
+      "authorHi": "जॉन बैकस एंड पीटर नूर",
+      "scriptHi": "⟨expr⟩ ::= ⟨term⟩ | ⟨expr⟩ + ⟨term⟩",
+      "sourceRefHi": "बैकस एट अल, ALGOL 60 रिपोर्ट (1960); PZ। Ingerman, CACM 10(3): 137 (1967)",
+      "pageCount": 29,
+      "wordCount": 4353
     },
     {
       "id": "darwin-origin",
@@ -1357,7 +1537,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1859 ई.",
+      "authorHi": "चार्ल्स डार्विन",
+      "scriptHi": "विविधता · चयन · आनुवंशिकता",
+      "sourceRefHi": "चार्ल्स डार्विन, प्रजाति की उत्पत्ति पर (जॉन मर्रे, 1859)",
+      "pageCount": 25,
+      "wordCount": 5493
     },
     {
       "id": "meadows-systems",
@@ -1400,7 +1586,13 @@
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2008 ई.",
+      "authorHi": "डोनेला एच। मीडो",
+      "scriptHi": "स्टॉक · प्रवाह · प्रतिक्रिया लूप",
+      "sourceRefHi": "डोनेला एच। Meadows, सिस्टम में सोच (चेल्सी ग्रीन, 2008)",
+      "pageCount": 33,
+      "wordCount": 4281
     },
     {
       "id": "rovelli-helgoland",
@@ -1443,7 +1635,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2021 ई.",
+      "authorHi": "कार्लो रोवेली",
+      "scriptHi": "Reality Exists in Interactions",
+      "sourceRefHi": "कार्लो रोवेली, हेल्गोलैंड (रिवरहेड, 2021) और इंट। J. Theor. शारीरिक 35 (1995)",
+      "pageCount": 28,
+      "wordCount": 5110
     },
     {
       "id": "walker-sleep",
@@ -1486,7 +1684,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2017 ई.",
+      "authorHi": "मैथ्यू वॉकर",
+      "scriptHi": "Circadian Rhythm & REM/NREM Cycles",
+      "sourceRefHi": "मैथ्यू वॉकर, हम क्यों सोते हैं (स्क्राइबर, 2017); नेडरगार्ड ग्लिमेटिक सिस्टम (विज्ञान 2013)",
+      "pageCount": 29,
+      "wordCount": 5176
     },
     {
       "id": "case-zero-silicon",
@@ -1529,7 +1733,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "628 ई. → 2026 ई.",
+      "authorHi": "ऐतिहासिक गणित एवं संगणना प्रलेख",
+      "scriptHi": "केस स्टडी · शून्य & डिजिटल कम्प्यूटिंग",
+      "sourceRefHi": "ब्रह्मस्पतिष्टादिष्टा 18.30 (628 सीई); ग्वालियर शिलालेख (876 सीई); फिबोनैकी लिबर अबासी (1202)",
+      "pageCount": 26,
+      "wordCount": 4413
     },
     {
       "id": "case-panini-python",
@@ -1572,7 +1782,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "400 ई.पू. → 1960 ई.",
+      "authorHi": "औपचारिक भाषा विश्लेषण",
+      "scriptHi": "केस स्टडी · जेनेरियोटिक व्याकरण",
+      "sourceRefHi": "पाणिनि अष्टाध्यायी (C) 4th-5th लगभग  ई.पू.; PZ. Ingerman, CACM 1967; P. किपर्सकी",
+      "pageCount": 36,
+      "wordCount": 4599
     },
     {
       "id": "case-meru-pascal",
@@ -1615,7 +1831,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "250 ई.पू. → 1654 ई.",
+      "authorHi": "तुलनात्मक गणित प्रलेख",
+      "scriptHi": "केस स्टडी · कॉम्बिनेटरिक्स टाइमलाइन",
+      "sourceRefHi": "पिंगला (c) दूसरा Bई.; विराहांका (C.) 700 सीई; गोपाला (सी। 1135); हेमाकैन्द्रा (c.) 1150 सीई",
+      "pageCount": 27,
+      "wordCount": 4540
     },
     {
       "id": "case-circadian",
@@ -1658,7 +1880,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "100 ई. → 2017 ई.",
+      "authorHi": "क्रोनोबायोलॉजी साक्ष्य समीक्षा",
+      "scriptHi": "Nobel संरेखण 2017",
+      "sourceRefHi": "2017 नोबेल पुरस्कार (हॉल, रोसबाश एंड यंग); काराका / अष्टंगा दीनाचार्य; पांडा सचिन सर्केडियन रिसर्च",
+      "pageCount": 27,
+      "wordCount": 5199
     },
     {
       "id": "case-breath-hrv",
@@ -1701,7 +1929,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "500 ई.पू. → 2024 ई.",
+      "authorHi": "स्वायत्त भौतिक विज्ञान समीक्षा",
+      "scriptHi": "A Trials of the Renayama Trials.",
+      "sourceRefHi": "लेहर और गेविर्ट्ज़, फ्रंट। मनोवैज्ञानिक 2014; Russo एट अल।, ब्रीथ 2017 (0.1 हर्ट्ज अनुनाद)",
+      "pageCount": 41,
+      "wordCount": 4994
     },
     {
       "id": "case-dmn-meditation",
@@ -1744,7 +1978,13 @@
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "200 ई.पू. → 2025 ई.",
+      "authorHi": "समकालीन तंत्रिका विज्ञान समीक्षा",
+      "scriptHi": "केस स्टडी · न्यूरोइमेजिंग मेटा-अनालिसिस",
+      "sourceRefHi": "Brewer et al., PNAS 2011; तांग, Hölzel और Posner, प्रकृति Rev। न्यूरोसिसी। 2015",
+      "pageCount": 25,
+      "wordCount": 4353
     },
     {
       "id": "stepwells-case",
@@ -1773,7 +2013,7 @@
         "isha-upanishad"
       ],
       "sourceRef": "Rani ki Vav (UNESCO 2014) & Chand Baori; Passive Evaporative Cooling Architectural Studies",
-      "titleHi": "भारतीय बावड़ियाँ (Stepwells) — शून्य-बिजली शीतलन",
+      "titleHi": "भारतीय बावड़ियाँ (बावड़ियाँ) — शून्य-बिजली शीतलन",
       "summaryHi": "राजस्थान और गुजरात की भूमिगत बावड़ियों (चांद बावड़ी, रानी की वाव) का विश्लेषण, जो बिना बिजली 5–8 °C ठंडा सूक्ष्म-जलवायु बनाती हैं।",
       "verseTransHi": "",
       "classicalInsightHi": "वर्षा-जल संचयन, भू-जल पुनर्भरण, भूकंप-रोधी सीढ़ीदार ज्यामिति और सामुदायिक शीतल मंडपों को एक साथ जोड़ा।",
@@ -1786,7 +2026,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "600 ई. → 2026 ई.",
+      "authorHi": "वर्नाकुलर आर्किटेक्चर डोसियर",
+      "scriptHi": "केस स्टडी · हाइड्रो थर्मल इंजीनियरिंग",
+      "sourceRefHi": "रानी की वाव (UNESCO 2014) और चाँद बाओरी; निष्क्रिय बाष्पीकरणीय शीतलक वास्तुकला अध्ययन",
+      "pageCount": 28,
+      "wordCount": 3395
     },
     {
       "id": "case-quantum-pioneers",
@@ -1829,7 +2075,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "1926 ई. → वर्तमान",
+      "authorHi": "भौतिकी लेखा परीक्षा का इतिहास",
+      "scriptHi": "केस स्टडी · तथ्य बनाम पॉप-क्वांटम मिथक",
+      "sourceRefHi": "मूर, श्रोडीडर: लाइफ एंड थॉट (1989); हेइसनबर्ग, भौतिकी और परे (1971)",
+      "pageCount": 25,
+      "wordCount": 5146
     },
     {
       "id": "cheat-nikhilam-math",
@@ -1862,7 +2114,7 @@
       "sourceRef": "Bhāratī Kṛṣṇa Tīrthajī, Vedic Mathematics (1965): Nikhilam & Ekādhikena Algebraic Identities",
       "titleHi": "निखिलम् व एकाधिकेन — 2-सेकंड मानसिक गणित सूत्र",
       "summaryHi": "5 पर समाप्त संख्याओं के वर्ग और 100 के आसपास की संख्याओं के गुणा को 2 सेकंड में हल करने की बीजगणितीय विधियाँ।",
-      "verseTransHi": "Example: 75² → 7×8 = 56 → 5625.  96×94 → (−4,−6) → 90 | 24 = 9024.",
+      "verseTransHi": "उदाहरण: 752 → 7 × 8 = 56 → 5625। 96 × 94 → (-4,-6) → 90 | 24 = 9024।",
       "classicalInsightHi": "उबाऊ हासिल-गणना को रोचक बीजगणितीय पैटर्न-पहचान में बदल देता है।",
       "modernLinkHi": "द्विपद प्रसार `(10a+5)² = 100a(a+1)+25` और बेस-ऑफ़सेट गुणा की सटीक पहचान।",
       "rigorNoteHi": "100% सटीक गणितीय शॉर्टकट (ऐतिहासिक रूप से 20वीं सदी में संकलित, प्राचीन वेदों के अक्षरशः श्लोक नहीं)।",
@@ -1873,7 +2125,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "आधुनिक संकलन",
+      "authorHi": "वैदिक गणित पैटर्न सूट (तिरथाजी, 1965)",
+      "scriptHi": "धोखा कोड · फास्ट गणना सूत्र",
+      "sourceRefHi": "भारती कृष्ण तिरथाजी, वैदिक गणित (1965): निखिलम और एकाधिकेना अल्गेब्राइक पहचान",
+      "pageCount": 33,
+      "wordCount": 4572
     },
     {
       "id": "cheat-nyaya-proof",
@@ -1915,7 +2173,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "शास्त्रीय → सार्वकालिक",
+      "authorHi": "अक्षपाद गौतम (न्याय दर्शन)",
+      "scriptHi": "व्यावहारिक सूत्र · बुलेटप्रूफ रीजनिंग",
+      "sourceRefHi": "गौतम नायया सुत्र 1.1.32-39 (पंकाव्यावा इन्फेरेशन मॉडल)",
+      "pageCount": 29,
+      "wordCount": 4464
     },
     {
       "id": "cheat-resonance-breath",
@@ -1958,7 +2222,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "सार्वकालिक कार्यविधि",
+      "authorHi": "प्राणायाम × हृदय गति परिवर्तनशीलता (HRV) बायोफ़ीडबैक",
+      "scriptHi": "धोखा कोड · स्वायत्त रीसेट",
+      "sourceRefHi": "Lehrer et al., Biofeedback / HRV Resonance (~0.1 हर्ट्ज); Samavedic/ Yoga Sutra 1.34",
+      "pageCount": 29,
+      "wordCount": 4269
     },
     {
       "id": "cheat-pingala-lab",
@@ -2002,7 +2272,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "250 ई.पू. → डिजिटल",
+      "authorHi": "आचार्य पिंगल परंपरा",
+      "scriptHi": "व्यावहारिक सूत्र · Bits & Rhythm",
+      "sourceRefHi": "पिंगल Chandahshastra 8.20-35 (Prastara & Nashta Binary रूपांतरण)",
+      "pageCount": 30,
+      "wordCount": 5506
     },
     {
       "id": "cheat-panchakosha",
@@ -2045,7 +2321,13 @@
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 600 ई.पू.",
+      "authorHi": "तैतिया उपनिषद के बाद",
+      "scriptHi": "व्यावहारिक सूत्र · 5-Layer Human Diagnostic",
+      "sourceRefHi": "तैतैत्रिया उपनिषद 2.1-5 × बायोप्सीकोसोशियल स्तरित निदान",
+      "pageCount": 29,
+      "wordCount": 4331
     },
     {
       "id": "cheat-shravana-loop",
@@ -2087,7 +2369,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "शास्त्रीय → सार्वकालिक",
+      "authorHi": "अद्वैत एवं उपनिषद परंपरा (श्रवण-मनन-निदिध्यासन)",
+      "scriptHi": "व्यावहारिक सूत्र · डीप मास्टरी लूप",
+      "sourceRefHi": "बृहदारण्यक उपनिषद 2.4.5 (Shrotavyo Mantavyo Nididhyasitavyah) × Retrieval अभ्यास",
+      "pageCount": 26,
+      "wordCount": 5109
     },
     {
       "id": "cheat-tridosha-clock",
@@ -2131,7 +2419,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "शास्त्रीय → आधुनिक",
+      "authorHi": "आयुर्वेदिक त्रिदोष × आधुनिक जैव-घड़ी विज्ञान",
+      "scriptHi": "धोखा कोड · सौर फोकस राइथम",
+      "sourceRefHi": "अश्वत्थान हिरी दीनाचार्य × क्रोनोबियोलॉजी टाइम-ब्लॉकिंग",
+      "pageCount": 27,
+      "wordCount": 4607
     },
     {
       "id": "cheat-neti-occam",
@@ -2174,7 +2468,13 @@
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "सार्वकालिक सूत्र",
+      "authorHi": "उपनिषद दर्शन × वैज्ञानिक लाघव सिद्धांत",
+      "scriptHi": "धोखा कोड · सिग्नल एक्सट्रैक्शन",
+      "sourceRefHi": "Brihadaranyaka 2.3.6 (Neti Neti) × विलियम ऑफ ओकहम Parsimony / MDL",
+      "pageCount": 27,
+      "wordCount": 5155
     },
     {
       "id": "cheat-shannon-filter",
@@ -2217,7 +2517,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1948 ई. → दैनिक प्रयोग",
+      "authorHi": "सूचना सिद्धांत प्रोटोकॉल",
+      "scriptHi": "धोखा कोड · ध्यान संरक्षण",
+      "sourceRefHi": "शैनन (1948) चैनल क्षमता × पटानजाला -हारा",
+      "pageCount": 30,
+      "wordCount": 4384
     },
     {
       "id": "cheat-gita-bayesian",
@@ -2260,7 +2566,13 @@
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "सार्वकालिक Protocol",
+      "authorHi": "भगवद्गीता × निर्णय विज्ञान",
+      "scriptHi": "धोखा कोड · शोर के तहत निर्णय",
+      "sourceRefHi": "भगवद्गीता 2.47 × निर्णय सिद्धांत (विरोधी परामर्श) और बेयेशियन अद्यतन",
+      "pageCount": 29,
+      "wordCount": 4031
     },
     {
       "id": "rigveda-hiranyagarbha",
@@ -2294,17 +2606,23 @@
       "titleHi": "ऋग्वेद — हिरण्यगर्भ सूक्त (10.121)",
       "summaryHi": "एक तेजस्वी आदि-बीज (हिरण्यगर्भ) से ब्रह्मांड के उद्भव की कल्पना करता है जो आकाश, पृथ्वी और ऋत-नियम को धारण करता है।",
       "verseTransHi": "“प्रारंभ में हिरण्यगर्भ उत्पन्न हुआ, जो समस्त भूतों का एकमात्र अधिपति था… हम किस देव को हवि अर्पित करें?”",
-      "classicalInsightHi": "Frames cosmic emergence as expansion from a dense luminous origin paired with humility — even the deity’s name remains a question (*Ka?* — Who?).",
-      "modernLinkHi": "Resonates poetically with early hot-dense universe cosmology (rapid expansion from a high-energy initial state) without claiming modern inflationary equations.",
-      "rigorNoteHi": "Literary cosmological metaphor honoring curiosity; not a quantitative derivation of cosmic microwave background physics.",
+      "classicalInsightHi": "फ्रेम्स ब्रह्मांडीय उद्भव एक घने चमकदार मूल से विस्तार के रूप में जो नम्रता के साथ युग्मित होता है - यहां तक कि देवता का नाम भी सवाल रहता है (*Ka? * — Who?)।",
+      "modernLinkHi": "आधुनिक मुद्रास्फीति समीकरणों का दावा किए बिना प्रारंभिक हॉट-घन ब्रह्मांड कॉसमोलॉजी (एक उच्च ऊर्जा वाले आरंभिक राज्य से रैपिड विस्तार) के साथ कवि को ध्यान में रखते हुए।",
+      "rigorNoteHi": "साहित्यिक cosmological रूपक अभिमानी जिज्ञासा; ब्रह्मांडीय माइक्रोवेव पृष्ठभूमि भौतिकी की मात्रात्मक derivation नहीं।",
       "takeawaysHi": [
-        "Start big models from simplest initial conditions.",
-        "Notice how ancient hymns keep questioning open rather than rigid.",
-        "Separate poetic origin stories from testable metric equations."
+        "आरंभिक स्थिति से बड़े मॉडल शुरू करें।",
+        "ध्यान दें कि प्राचीन भजन कठोर के बजाय खुले में सवाल करते हैं।",
+        "परीक्षण योग्य मीट्रिक समीकरणों से अलग-अलग काव्यात्मक मूल कहानियां।"
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1300–1100 ई.पू.",
+      "authorHi": "ऋषि हिरण्यगरभ प्रजापाटी",
+      "scriptHi": "हिरण्यगर्भ सूक्त · Cosmic बीज Hymn",
+      "sourceRefHi": "रीगवेडा संहिता, मंडला 10, सुकता 121, रिक 1-10",
+      "pageCount": 27,
+      "wordCount": 4669
     },
     {
       "id": "rigveda-purusha",
@@ -2337,18 +2655,24 @@
       "sourceRef": "Ṛgveda Saṃhitā, Maṇḍala 10, Sūkta 90, Ṛc 1–16",
       "titleHi": "ऋग्वेद — पुरुष सूक्त (10.90)",
       "summaryHi": "विराट ब्रह्मांडीय समग्रता का वर्णन — जिसमें समस्त दृश्य जगत केवल एक चौथाई (एक पाद) अंश मात्र माना गया है।",
-      "verseTransHi": "“A quarter of this totality comprises all manifested beings; three quarters transcend in luminous expanse.”",
-      "classicalInsightHi": "Uses fractional proportion to communicate that the visible, measurable world may be a subset of a far deeper unseen reality.",
-      "modernLinkHi": "Striking conceptual analogy to modern astrophysics discovering that ordinary baryonic matter accounts for only ~5% of the cosmos, with ~95% dark matter and dark energy.",
-      "rigorNoteHi": "Historical note: later verses are also debated regarding social stratification; read scientifically only for the philosophical visible-fraction motif.",
+      "verseTransHi": "\"इस कुलता की एक चौथाई में सभी प्रकट होने वाले प्राणी शामिल हैं; तीन तिमाहियों ने चमकदार विस्तार में स्थानांतरित कर दिया।",
+      "classicalInsightHi": "यह सूचित करने के लिए आंशिक अनुपात का उपयोग करता है कि दृश्यमान, सहज दुनिया दूर गहरी अनदेखी वास्तविकता की एक सबसेट हो सकती है।",
+      "modernLinkHi": "आधुनिक खगोल भौतिकी के लिए स्ट्रैकिंग वैचारिक अनुरूपता यह पता लगाती है कि साधारण बैरियोनिक पदार्थ ब्रह्मांड का केवल ~ 5% हिस्सा हैं, जिसमें से ~95% गहरा मामला और अंधेरे ऊर्जा शामिल है।",
+      "rigorNoteHi": "ऐतिहासिक नोट: बाद में छंदों को सामाजिक स्तरीकरण के बारे में भी बहस की जाती है; वैज्ञानिक रूप से केवल दर्शनीय दृश्य-विभाजन आकृति के लिए पढ़ा जाता है।",
       "takeawaysHi": [
-        "Never equate what your current instrument sees with everything that exists.",
-        "Proportion and scale sharpen intellectual humility.",
-        "Keep ethical scrutiny active when reading ancient social passages."
+        "कभी भी अपने वर्तमान उपकरण को सब कुछ जो मौजूद है के साथ देखता हूँ कि क्या उम्मीद नहीं की।",
+        "आनुपातिक और पैमाने पर बौद्धिक विनम्रता को तेज करते हैं।",
+        "प्राचीन सामाजिक मार्गों को पढ़ते समय नैतिक जांच सक्रिय रखें।"
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1200–1000 ई.पू.",
+      "authorHi": "ऋषि नारायण",
+      "scriptHi": "पुरुष सूक्त · होलोग्राफिक पूरे और स्केल",
+      "sourceRefHi": "रीगवेडा संहिता, मंडला 10, सुकता 90, रिका 1-16",
+      "pageCount": 28,
+      "wordCount": 4498
     },
     {
       "id": "katha-upanishad",
@@ -2381,18 +2705,24 @@
       "sourceRef": "Kaṭha Upaniṣad 1.3.3–9 & 1.2.1–2 (Kṛṣṇa Yajurveda)",
       "titleHi": "कठोपनिषद् — रथ रूपक एवं कार्यकारी नियंत्रण",
       "summaryHi": "मानव मन की सशक्त तंत्र-रचना: शरीर रथ है, इंद्रियाँ घोड़े, मन लगाम, बुद्धि सारथी और आत्मा रथी (यात्री) है।",
-      "verseTransHi": "“Know the self as rider, body as chariot, intellect as driver, and reactive mind as the reins.”",
-      "classicalInsightHi": "Teaches why willpower collapses when discernment sleeps — and introduces *śreya* (long-term wisdom) vs. *preya* (short-term impulse).",
-      "modernLinkHi": "Maps directly to dual-process neuroscience: prefrontal executive function (*buddhi*) regulating limbic reward circuitry and sensory attentional capture.",
-      "rigorNoteHi": "Strong conceptual model for behavioral psychology and habit design.",
+      "verseTransHi": "\"स्वयं को सवार के रूप में जानते हैं, शरीर की रथ, बुद्धि ड्राइवर और रिएक्टिव दिमाग जैसे रीइन्स\"।",
+      "classicalInsightHi": "Teaches क्यों willpower पतन जब हतोत्साहित नींद - और परिचय * shreya* (लंबी अवधि के ज्ञान) बनाम. * Preya* (लघु अवधि आवेग)।",
+      "modernLinkHi": "सीधे दोहरी प्रक्रिया तंत्रिका विज्ञान के लिए मानचित्र: पूर्ववर्ती कार्यकारी समारोह (*बुद्धि *) को विनियमित करने वाले अंगों की इनाम सर्किटरी और संवेदी ध्यान पर कब्जा।",
+      "rigorNoteHi": "व्यवहार मनोविज्ञान और आदत डिजाइन के लिए मजबूत अवधारणात्मक मॉडल।",
       "takeawaysHi": [
-        "When tired, lower temptation noise — don’t trust weak reins.",
-        "Label choices explicitly: *preya* (dopamine spike) or *śreya* (compounding good).",
-        "Strong discernment trains habits so driving feels effortless."
+        "जब थके हुए, कम प्रलोभन शोर - कमजोर रीइन पर भरोसा नहीं करते।",
+        "लेबल विकल्प स्पष्ट रूप से: * Preya* (dopamine स्पाइक) या * shreya*(Compounding good).",
+        "इसलिए ड्राइविंग को सरल तरीके से महसूस किया जाता है।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 500–300 ई.पू.",
+      "authorHi": "नासिकेटा और यामा वार्ता",
+      "scriptHi": "कठोपनिषद् · कार्यकारी नियंत्रण वास्तुकला",
+      "sourceRefHi": "कठ उपनिषद 1.3.3-9 और 1.2.1-2 (कृष्ण यजुर्वेद)",
+      "pageCount": 28,
+      "wordCount": 4292
     },
     {
       "id": "taittiriya-upanishad",
@@ -2425,18 +2755,24 @@
       "sourceRef": "Taittirīya Upaniṣad, Brahmānanda Vallī 2.1–5 (Kṛṣṇa Yajurveda)",
       "titleHi": "तैत्तिरीयोपनिषद् — पंचकोश जैविक स्तर",
       "summaryHi": "मानव अस्तित्व को अन्नमय, प्राणमय, मनोमय, विज्ञानमय और आनंदमय — पाँच परस्पर गुँथे हुए स्तरों में मॉडल करता है।",
-      "verseTransHi": "Food → Vital Energy → Mind → Discernment → Integrative Joy.",
-      "classicalInsightHi": "Each inner layer permeates and depends on the stability of outer layers — rejecting rigid mind-body separation.",
-      "modernLinkHi": "Aligns smoothly with systems biology, psychoneuroimmunology, and biopsychosocial clinical diagnostics.",
-      "rigorNoteHi": "Use as a structured self-audit taxonomy rather than literal physical energy shells.",
+      "verseTransHi": "खाद्य → महत्वपूर्ण ऊर्जा → माइंड → Discernment → Integrative Joy.",
+      "classicalInsightHi": "प्रत्येक आंतरिक परत permeates और बाहरी परतों की स्थिरता पर निर्भर करता है - कठोर दिमाग शरीर अलगाव को खारिज कर दिया।",
+      "modernLinkHi": "सिस्टम जीवविज्ञान, मनोचिकित्सा और जैव मनोवैज्ञानिक नैदानिक निदान के साथ आसानी से संरेखित।",
+      "rigorNoteHi": "शाब्दिक भौतिक ऊर्जा के गोले की बजाय एक संरचित स्व-ऑडिट टैक्सोनोमी के रूप में उपयोग करें।",
       "takeawaysHi": [
-        "Fix sleep, nutrition, and movement first before debugging morale.",
-        "Every mental storm leaves a physiological signature.",
-        "Coherence across layers produces quiet vitality."
+        "नैतिकता को खारिज करने से पहले नींद, पोषण और आंदोलन को ठीक करें।",
+        "हर मानसिक तूफान एक शारीरिक हस्ताक्षर छोड़ देता है।",
+        "परतों में सामंजस्य शांत जीवन शक्ति पैदा करता है।"
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 600–500 ई.पू.",
+      "authorHi": "कृष्ण याजुवेद वंशज",
+      "scriptHi": "तैत्तिरीयोपनिषद् · नेस्टेड जैविक पदानुक्रम",
+      "sourceRefHi": "तैतिया उपनिषद, ब्रह्मानंद वाली 2.1-5 (कृष्णा यजुर्वेद)",
+      "pageCount": 30,
+      "wordCount": 4335
     },
     {
       "id": "mundaka-upanishad",
@@ -2469,18 +2805,24 @@
       "sourceRef": "Muṇḍaka Upaniṣad 1.1.4–5 & 3.1.6 (Atharvaveda)",
       "titleHi": "मुण्डकोपनिषद् — परा और अपरा विद्या",
       "summaryHi": "व्यावहारिक विज्ञान/भाषा (अपरा विद्या) और आत्म-बोध (परा विद्या) का भेद स्पष्ट करता है — यहीं से ‘सत्यमेव जयते’ सूत्र लिया गया है।",
-      "verseTransHi": "“Truth alone prevails, not falsehood.” Two complementary modes of knowing must both be mastered.",
-      "classicalInsightHi": "Refuses anti-intellectualism: empirical disciplines, grammar, astronomy, and metrics matter deeply, yet don’t by themselves answer lived meaning.",
-      "modernLinkHi": "Parallel to third-person objective science (*measurements*) vs. first-person phenomenological awareness (*the hard problem of consciousness*).",
-      "rigorNoteHi": "Philosophical epistemology celebrating evidence-based truth without dismissing human meaning.",
+      "verseTransHi": "\"केवल सत्य, झूठी नहीं है\"। जानने के दो पूरक तरीके दोनों को महारत हासिल करना चाहिए।",
+      "classicalInsightHi": "Refuses anti-intellectualism: अनुभवजन्य विषयों, व्याकरण, खगोल विज्ञान और मैट्रिक्स गहरे मायने में बात करते हैं, फिर भी खुद को जवाब नहीं देते थे अर्थ।",
+      "modernLinkHi": "तीसरे व्यक्ति के उद्देश्य विज्ञान (* माप) बनाम समानांतर। प्रथम व्यक्ति phenomenological जागरूकता (* चेतना की कड़ी समस्या *)।",
+      "rigorNoteHi": "दार्शनिक epistemology मानव अर्थ को खारिज किए बिना सबूत आधारित सच्चाई का जश्न मना रहा है।",
       "takeawaysHi": [
-        "Master technical facts (*aparā*) alongside reflective wisdom (*parā*).",
-        "Truth compounds; convenient narratives collapse under stress.",
-        "First-person experience and third-person data complement each other."
+        "मास्टर तकनीकी तथ्यों (*apara *) चिंतनशील ज्ञान के साथ",
+        "सत्य यौगिकों; सुविधाजनक कथाओं तनाव के तहत पतन।",
+        "प्रथम व्यक्ति का अनुभव और तृतीय-व्यक्ति डेटा एक दूसरे के पूरक हैं।"
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 500–300 ई.पू.",
+      "authorHi": "अथर्ववेद एवं शौनक परंपरा",
+      "scriptHi": "मुण्डकोपनिषद् · Apara विद्या",
+      "sourceRefHi": "मुण्डक उपनिषद 1.1.4-5 और 3.1.6 (अथर्ववेद)",
+      "pageCount": 26,
+      "wordCount": 4413
     },
     {
       "id": "vedanta-purvapaksha",
@@ -2513,7 +2855,7 @@
       "sourceRef": "Brahma Sūtra Bhāṣya (Śaṅkara) & Classical Indian Vāda–Pūrvapakṣa Tradition",
       "titleHi": "ब्रह्मसूत्र एवं पूर्वपक्ष शास्त्रार्थ नैतिकता",
       "summaryHi": "अपना मत (सिद्धांत) रखने से पहले प्रतिद्वंद्वी के सबसे मजबूत तर्क (पूर्वपक्ष) को इतनी ईमानदारी से रखना कि वह स्वयं उससे सहमत हो जाए।",
-      "verseTransHi": "Strongest Counter-Argument → Rigorous Scrutiny → Refined Thesis.",
+      "verseTransHi": "मजबूत काउंटर-आर्गमेंट → कठोर स्क्रिनी → परिष्कृत थीसिस।",
       "classicalInsightHi": "बौद्ध, जैन, न्याय, सांख्य और वेदांत के सदियों लंबे शास्त्रार्थों को सस्ते कुतर्क से बचाया।",
       "modernLinkHi": "पीयर रिव्यू, कार्ल पॉपर के आलोचनात्मक तर्कवाद और इंजीनियरिंग रेड-टीम समीक्षाओं का प्रत्यक्ष पूर्वज।",
       "rigorNoteHi": "सैकड़ों संस्कृत भाष्यों में प्रमाणित ऐतिहासिक शास्त्रीय पद्धति।",
@@ -2524,7 +2866,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 200 ई.पू. – 800 ई.",
+      "authorHi": "बडारायन, शंकर और डेबेट परंपराएं",
+      "scriptHi": "पूर्वपक्ष · शास्त्रीय स्टीलमैनिंग विधि",
+      "sourceRefHi": "ब्रह्मा सूत्र भाश्य (शांकरा) और शास्त्रीय भारतीय वाद-पूरवापाक्ष परंपरा",
+      "pageCount": 30,
+      "wordCount": 4403
     },
     {
       "id": "bhaskara-lilavati",
@@ -2557,18 +2905,24 @@
       "sourceRef": "Līlāvatī & Bījagaṇita (1150 CE), Siddhānta Śiromaṇi Part I–II",
       "titleHi": "लीलावती एवं बीजगणित (भास्कराचार्य द्वितीय)",
       "summaryHi": "1150 ई. में रोचक पहेलियों के साथ बीजगणित, चक्रवाल विधि (पेल समीकरण) और तात्कालिक गति (प्रारंभिक अवकलन) का अद्भुत संगम।",
-      "verseTransHi": "At an extremum, instantaneous change vanishes — five centuries before formal calculus.",
-      "classicalInsightHi": "Pioneered the *cakravāla* cyclic algorithm solving Pell’s equation (x² − 61y² = 1) with astonishing precision.",
-      "modernLinkHi": "Direct bridge to calculus derivatives, optimization stationary points (∇f = 0), and algebraic number theory.",
-      "rigorNoteHi": "Verified historical mathematics; note Bhāskara worked geometrically with infinitesimals rather than modern ε–δ limit formalism.",
+      "verseTransHi": "एक चरमपंथी परिवर्तन गायब हो जाता है - औपचारिक कैलकुलस से पहले पांच शतक।",
+      "classicalInsightHi": "Pell के समीकरण (x2 - 61y2 = 1) को astonishing परिशुद्धता के साथ हल करने वाले * cakravala* चक्रीय एल्गोरिथ्म।",
+      "modernLinkHi": "कैलकुलस डेरिवेटिव्स, अनुकूलन स्थिर अंक (Calculus = 0) और बीजगणितीय संख्या सिद्धांत के लिए सीधा पुल।",
+      "rigorNoteHi": "सत्यापित ऐतिहासिक गणित; नोट भास्करा ने आधुनिक ε-δ सीमा औपचारिकता के बजाय अनंतिमों से ज्यामितीय रूप में काम किया।",
       "takeawaysHi": [
-        "Storytelling turns intimidating math into playful wonder.",
-        "Instantaneous rate unlocks optimization and physics.",
-        "Iterative cyclic solvers anticipate modern algorithms."
+        "कहानी कहने से गणित को चंचल आश्चर्य में डर लगता है।",
+        "तात्कालिक दर अनुकूलन और भौतिकी को अनलॉक करती है।",
+        "Iterative चक्रीय सॉलर्स आधुनिक एल्गोरिदम का अनुमान लगाते हैं।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "1150 ई.",
+      "authorHi": "भास्कराचार्य II (उज्जैन)",
+      "scriptHi": "लीलावती · प्रारंभिक विभेदक अंतर्ज्ञान",
+      "sourceRefHi": "लिलावती और बीजागनिता (1150 सीई), सिद्धान्त शिरोमानी भाग I-II",
+      "pageCount": 28,
+      "wordCount": 4470
     },
     {
       "id": "bhaskara-siddhanta",
@@ -2601,18 +2955,24 @@
       "sourceRef": "Siddhānta Śiromaṇi, Golādhyāya (Bhuvanakośa v. 6, 1150 CE)",
       "titleHi": "सिद्धान्तशिरोमणि — पृथ्वी की आकर्षण शक्ति एवं गोलार्ध",
       "summaryHi": "1150 ई. में भास्कराचार्य ने स्पष्ट लिखा कि निराधार गोलाकार पृथ्वी अपनी ‘आकर्षण शक्ति’ से आकाशीय पिंडों को अपनी ओर खींचती है।",
-      "verseTransHi": "“Earth has an attractive power by which heavy objects in air are drawn straight toward it.”",
-      "classicalInsightHi": "Calculates spherical trigonometry, eclipse parallax, and explains why people on opposite sides of the globe both perceive “down” toward Earth’s center.",
-      "modernLinkHi": "Important historical precursor to gravitational intuition (qualitative attraction, without Newton’s inverse-square law F = Gm₁m₂/r²).",
-      "rigorNoteHi": "Verified primary text! Accurately celebrates qualitative gravity while distinguishing it from Newtonian inverse-square calculus.",
+      "verseTransHi": "\"Earth एक आकर्षक शक्ति है जिसके द्वारा हवा में भारी वस्तुओं को सीधे इसकी ओर खींचा जाता है।",
+      "classicalInsightHi": "गोलाकार त्रिकोणमिति, ग्रहण लंबन की गणना करता है और बताता है कि दुनिया के विपरीत पक्षों पर लोग पृथ्वी के केंद्र में \"डाउन\" क्यों देखते हैं।",
+      "modernLinkHi": "ग्रेविटील अंतर्ज्ञान के लिए महत्वपूर्ण ऐतिहासिक पूर्ववर्ती (योग्य आकर्षण, न्यूटन की उलटा वर्ग कानून F = Gm1m2/r2) बिना।",
+      "rigorNoteHi": "सत्यापित प्राथमिक पाठ! सटीक रूप से गुणात्मक गुरुत्व का जश्न मनाता है जबकि इसे न्यूटोनियन इनवर्स-स्क्वायर कैलकुलस से अलग करता है।",
       "takeawaysHi": [
-        "Distinguish qualitative physical discovery from exact force law.",
-        "Challenge local intuition (‘flat ground’) with spherical geometry.",
-        "Astronomical parallax reveals true cosmic scale."
+        "सटीक बल कानून से गुणात्मक भौतिक खोज को नष्ट करना।",
+        "गोलाकार ज्यामिति के साथ चुनौती स्थानीय अंतर्ज्ञान ('फ्लैट ग्राउंड\")।",
+        "खगोलशास्त्रीय लंबन सच ब्रह्मांडिक पैमाने का खुलासा करता है।"
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "1150 ई.",
+      "authorHi": "भास्कराचार्य द्वितीय",
+      "scriptHi": "सिद्धान्तशिरोमणि · Akarshana (Mutual खींचो)",
+      "sourceRefHi": "सिद्धान्त शिरोमानी, गोलाध्याय (भवनकौशा v)। 6, 1150 सीई)",
+      "pageCount": 32,
+      "wordCount": 4327
     },
     {
       "id": "ashtanga-hridayam",
@@ -2645,7 +3005,7 @@
       "sourceRef": "Vāgbhaṭa, Aṣṭāṅga Hṛdayam, Sūtrasthāna Ch. 2–3 (Dinacharya & Ṛtucharya)",
       "titleHi": "अष्टाङ्गहृदयम् (वाग्भट) — निवारक स्वास्थ्य सार",
       "summaryHi": "चरक और सुश्रुत संहिताओं का काव्यात्मक नैदानिक सार — दैनिक दिनचर्या, ऋतुचर्या और चयापचय संतुलन पर केंद्रित।",
-      "verseTransHi": "“To guard longevity, awaken cleanly before sunrise in calm synchrony with daylight.”",
+      "verseTransHi": "\" लंबे समय तक रहने की रक्षा करने के लिए, दिन के प्रकाश के साथ शांत सिंक्रनाइज़ेशन में सूर्योदय से पहले साफ जागृत हो जाता है।",
       "classicalInsightHi": "भूख, निद्रा, ऋतु परिवर्तन और मानसिक शांति को प्रथम दैनिक औषधि मानता है।",
       "modernLinkHi": "आधुनिक लाइफस्टाइल मेडिसिन, क्रोनोन्यूट्रिशन और सूजन-रोधी निवारक चिकित्सा से मेल खाता है।",
       "rigorNoteHi": "जीवनशैली के सिद्धांत निवारक स्वास्थ्य से सुसंगत हैं; जड़ी-बूटी योगों हेतु आधुनिक परीक्षण आवश्यक।",
@@ -2656,7 +3016,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 6th–7वीं लगभग ई.",
+      "authorHi": "वाघभाटा (सिंधु / केरल लाइनेज)",
+      "scriptHi": "अष्टाङ्गहृदयम् · निवारक चिकित्सा का दिल",
+      "sourceRefHi": "वाघभाटा, अष्टंगा रिदयम, सुत्रस्थाना छ। 2-3 (दिनाचार्य और रितूचर्या)",
+      "pageCount": 27,
+      "wordCount": 4591
     },
     {
       "id": "bhartrhari-vakyapadiya",
@@ -2689,7 +3055,7 @@
       "sourceRef": "Bhartṛhari, Vākyapadīya, Brahmakāṇḍa 1.123 & Vākyakāṇḍa (Sphoṭa Theory)",
       "titleHi": "वाक्यपदीय (भर्तृहरि) — स्फोट एवं समग्र अर्थ",
       "summaryHi": "तर्क देता है कि भाषा हमारी अनुभूति को आकार देती है और वाक्य का अर्थ टुकड़ों के बजाय एक समग्र ‘स्फोट’ के रूप में उभरता है।",
-      "verseTransHi": "“There is scarcely a cognition in the world unshaped by linguistic structure.”",
+      "verseTransHi": "\"दुनिया में भाषाई संरचना के आकार का एक अनुभूति नहीं है।",
       "classicalInsightHi": "समझाता है कि वाक्य का अंतिम शब्द आने पर पहले शब्द का अर्थ पीछे मुड़कर कैसे स्पष्ट होता है।",
       "modernLinkHi": "आधुनिक प्रासंगिक NLP, ट्रांसफॉर्मर सेल्फ़-अटेंशन और भाषा-दर्शन से अद्भुत समानता।",
       "rigorNoteHi": "अपने समय से बहुत आगे का संज्ञानात्मक भाषा-दर्शन; एल्गोरिदमिक टेंसर ब्लूप्रिंट नहीं।",
@@ -2700,7 +3066,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 5वीं लगभग ई.",
+      "authorHi": "भारती",
+      "scriptHi": "वाक्यपदीय · समग्र भाषा & Sphota",
+      "sourceRefHi": "भारती, वाक्यपाडिया, ब्रह्मकांडा 1.123 और वाक्यकांडा (Sphota सिद्धांत)",
+      "pageCount": 30,
+      "wordCount": 3356
     },
     {
       "id": "noether-theorem",
@@ -2733,7 +3105,7 @@
       "sourceRef": "Emmy Noether, Nachr. Ges. Wiss. Göttingen, Math.-Phys. Kl. (1918), pp. 235–257",
       "titleHi": "नोएथर प्रमेय — सममिति एवं संरक्षण के नियम",
       "summaryHi": "गणितीय भौतिकी के सबसे गहन प्रमेयों में से एक: प्रकृति की प्रत्येक सतत सममिति एक सटीक संरक्षण नियम (ऊर्जा, संवेग) को जन्म देती है।",
-      "verseTransHi": "Because physics works the same today as yesterday, energy must be conserved.",
+      "verseTransHi": "चूंकि भौतिकी आज के समान काम करती है, इसलिए ऊर्जा को संरक्षित किया जाना चाहिए।",
       "classicalInsightHi": "‘ऋत’ जैसी ब्रह्मांडीय अपरिवर्तनीयता की प्राचीन अंतर्दृष्टि को सटीक कलन-समतुल्यता में बदल देता है।",
       "modernLinkHi": "कण भौतिकी के मानक मॉडल, गेज सिद्धांत, सापेक्षता और हैमिल्टोनियन यांत्रिकी की आधारशिला।",
       "rigorNoteHi": "भौतिकी का पूर्णतः सिद्ध गणितीय प्रमेय।",
@@ -2744,7 +3116,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1918 ई.",
+      "authorHi": "एमी नोदर",
+      "scriptHi": "Invariante Variationsprobleme",
+      "sourceRefHi": "एमी नोदर, Nachr. जीस। विज Göttingen, Math.-Phys। Kl. (1918), पीपी। 235-257",
+      "pageCount": 28,
+      "wordCount": 4900
     },
     {
       "id": "hofstadter-geb",
@@ -2777,7 +3155,7 @@
       "sourceRef": "Douglas R. Hofstadter, Gödel, Escher, Bach: An Eternal Golden Braid (Basic Books, 1979)",
       "titleHi": "गॉडेल, एशर, बाख — स्व-संदर्भ एवं विचित्र चक्र",
       "summaryHi": "औपचारिक तर्क, बाख के संगीत, एशर की कला और संज्ञानात्मक विज्ञान को जोड़कर प्रस्तावित करता है कि आत्म-चेतना स्व-संदर्भी ‘विचित्र चक्रों’ से उपजती है।",
-      "verseTransHi": "Mind noticing itself noticing creates a luminous mirror-loop.",
+      "verseTransHi": "खुद को ध्यान देने वाले माइंड ने एक चमकदार दर्पण-लूप बनाया।",
       "classicalInsightHi": "उपनिषदों की आत्म-जिज्ञासा (‘कोऽहम्?’) और साक्षी-द्रष्टा की पुनरावर्ती संरचना से गूँजता है।",
       "modernLinkHi": "कंप्यूटेशनल रिकर्शन, मेटाकॉग्निशन और एआई/चेतना विमर्श को जोड़ता है।",
       "rigorNoteHi": "प्रभावशाली संज्ञानात्मक-दार्शनिक परिकल्पना, अभी अंतिम तंत्रिका सिद्धांत नहीं।",
@@ -2788,7 +3166,13 @@
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1979 ई.",
+      "authorHi": "डगलस हॉफस्टाडर",
+      "scriptHi": "Self-Reference · Recursion",
+      "sourceRefHi": "डगलस आर। हॉफस्टेड्टर, गोडेल, एस्चेर, बाख: एक अनन्त गोल्डन ब्राइड (बासिक बुक्स, 1979)",
+      "pageCount": 29,
+      "wordCount": 3860
     },
     {
       "id": "predictive-brain",
@@ -2821,7 +3205,7 @@
       "sourceRef": "Karl Friston, Nature Rev. Neurosci. 11 (2010); Andy Clark, Surfing Uncertainty (2016)",
       "titleHi": "प्रिडिक्टिव ब्रेन एवं मुक्त-ऊर्जा सिद्धांत",
       "summaryHi": "दिखाता है कि मस्तिष्क निष्क्रिय कैमरा नहीं — यह लगातार संकुचित पूर्वानुमान प्रक्षेपित करता है और केवल त्रुटि ('आश्चर्य') मिलने पर सुधार करता है।",
-      "verseTransHi": "We experience our brain’s best compressed model, continuously error-checked by the world.",
+      "verseTransHi": "हम अपने मस्तिष्क के सबसे अच्छे संकुचित मॉडल का अनुभव करते हैं, जो दुनिया द्वारा लगातार त्रुटि-चेक होती है।",
       "classicalInsightHi": "माया (मापित मानसिक प्रक्षेपण) और संस्कार (प्रबल प्रायर भार) को समझने का सबसे स्वच्छ आधुनिक वैज्ञानिक झरोखा।",
       "modernLinkHi": "संवेदी तंत्रिका विज्ञान, प्लेसीबो प्रभाव, ध्यान और बेज़ियन एआई को एक सूत्र में पिरोता है।",
       "rigorNoteHi": "कम्प्यूटेशनल न्यूरोसाइंस का प्रमुख सिद्धांत; इसकी सार्वभौमिकता पर शोध जारी है।",
@@ -2832,7 +3216,13 @@
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2010–2023 ई.",
+      "authorHi": "कार्ल फ्रिस्टन एवं एंडी क्लार्क",
+      "scriptHi": "सक्रिय Inference · आश्चर्य मिनिमाइजेशन",
+      "sourceRefHi": "कार्ल फ्रिस्टन, नेचर रेव। न्यूरोसिसी। 11 (2010); एंडी क्लार्क, सर्फिंग अनसर्टिन्टी (2016)",
+      "pageCount": 29,
+      "wordCount": 4402
     },
     {
       "id": "attention-paper",
@@ -2865,7 +3255,7 @@
       "sourceRef": "Vaswani et al., Advances in Neural Information Processing Systems (NeurIPS, 2017)",
       "titleHi": "अटेंशन इज़ ऑल यू नीड — ट्रांसफॉर्मर मॉडल (2017)",
       "summaryHi": "कठोर क्रमिक पुनरावृत्ति की जगह समानांतर ‘सेल्फ़-अटेंशन’ लाया — जिससे वाक्य का हर टोकन एक साथ सभी अन्य टोकनों से अर्थ तौल सके।",
-      "verseTransHi": "Meaning arises from relational context across the entire sequence at once.",
+      "verseTransHi": "एक ही बार में पूरे अनुक्रम के दौरान संबंधिक संदर्भ से अर्थ उत्पन्न होता है।",
       "classicalInsightHi": "भर्तृहरि के ‘स्फोट’ (पूर्ण वाक्य का संबंधपरक अर्थ) और प्रतीत्यसमुत्पाद की अद्भुत संरचनात्मक प्रतिध्वनि।",
       "modernLinkHi": "आधुनिक LLM, अल्फाफोल्ड प्रोटीन संरचना और वैज्ञानिक संश्लेषण का इंजन।",
       "rigorNoteHi": "प्रमाणित आधारभूत कंप्यूटर-विज्ञान शोधपत्र; स्फोट एक दार्शनिक साम्य है, मैट्रिक्स कलन का पूर्वज नहीं।",
@@ -2876,7 +3266,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2017 ई.",
+      "authorHi": "वास्वानी एट अल।",
+      "scriptHi": "सॉफ्टमैक्स (QKT / √dk) · वी",
+      "sourceRefHi": "Vaswani et al., तंत्रिका सूचना प्रसंस्करण प्रणाली (NeurIPS, 2017) में अग्रिम।",
+      "pageCount": 30,
+      "wordCount": 4472
     },
     {
       "id": "case-iron-pillar",
@@ -2908,17 +3304,23 @@
       "titleHi": "दिल्ली का लौह स्तंभ — जंग-रोधी मिसावाइट कवच",
       "summaryHi": "1,600+ वर्षों से खुले आकाश में खड़े 6+ टन (7.21 मी.) के गुप्तकालीन लौह स्तंभ पर उच्च फॉस्फोरस (~0.28%) से बनी 0.05 मिमी सुरक्षात्मक फॉस्फेट-मिसावाइट परत की वैज्ञानिक कहानी।",
       "verseTransHi": "",
-      "classicalInsightHi": "Gupta-era smiths charcoal-smelted iron ore with limestone-free flux, retaining phosphorus that reacts gently with monsoon air.",
-      "modernLinkHi": "IIT Kanpur metallurgist R. Balasubramaniam (*Corrosion Science* 2000; *Current Science* 2003) proved that ~0.28% phosphorus enabled a ~0.05 mm passive shield of crystalline iron(III) hydrogen phosphate hydrate and misawite (`δ-FeOOH`).",
-      "rigorNoteHi": "Fully peer-reviewed modern metallurgy — brilliant ancient craft plus atmospheric chemistry.",
+      "classicalInsightHi": "गुप्ता-era स्मिथ चूना पत्थर मुक्त प्रवाह के साथ लकड़ी का कोयला स्मेलित लौह अयस्क, फास्फोरस को बनाए रखने जो मॉनसून हवा से धीरे प्रतिक्रिया करता है।",
+      "modernLinkHi": "आईआईटी कानपुर metallurgist आर बलासुब्रामेनियाम (*कोरोशन साइंस * 2000;*वर्तमान विज्ञान* 2003) ने साबित किया कि ~ 0.28% फास्फोरस क्रिस्टलीय लौह(III) हाइड्रोजन फॉस्फेट हाइड्रेट और मिसावाइट की एक ~0.05 मिमी निष्क्रिय ढाल सक्षम है।",
+      "rigorNoteHi": "पूरी तरह से सहकर्मी की समीक्षा आधुनिक धातु विज्ञान - शानदार प्राचीन शिल्प प्लस वायुमंडलीय रसायन।",
       "takeawaysHi": [
-        "Materials longevity comes from controlled trace chemistry.",
-        "Passive protective layers beat thick painted barriers.",
-        "Traditional craft often encodes tacit empirical science."
+        "सामग्री दीर्घायु नियंत्रित ट्रेस रसायन से आती है।",
+        "निष्क्रिय सुरक्षात्मक परतों ने मोटी चित्रित बाधाओं को हराया।",
+        "पारंपरिक शिल्प अक्सर टैक्साइट अनुभवजन्य विज्ञान को कोडित करते हैं।"
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "लगभग 400 ई. → 2026 ई.",
+      "authorHi": "धातुकर्म जंग विश्लेषण (आईआईटी कानपुर)",
+      "scriptHi": "The study of the science and Science.",
+      "sourceRefHi": "आर बालसुब्रमण्यम, जंग विज्ञान 42 (2000) 2103-2129 और वर्तमान विज्ञान 84 (2003)",
+      "pageCount": 28,
+      "wordCount": 4350
     },
     {
       "id": "case-wootz-steel",
@@ -2950,17 +3352,23 @@
       "titleHi": "वुट्ज़ इस्पात (दमिश्क तलवार) एवं नैनो-संरचना",
       "summaryHi": "दक्षिण भारतीय क्रूसिबल इस्पात (*उक्कु*) की अद्वितीय धार और लहरदार पैटर्न — 2006 *Nature* इलेक्ट्रॉन माइक्रोस्कोपी अध्ययन में एक नमूने में कार्बन नैनोट्यूब व सीमेंटाइट नैनोवायर भी पाए गए।",
       "verseTransHi": "",
-      "classicalInsightHi": "Artisans sealed iron, wood charcoal, and specific leaf matter inside clay crucibles under tight thermal cycling.",
-      "modernLinkHi": "Carbide segregation & thermal banding explain the signature microstructure; Reibold et al. (*Nature* 2006, 444:286) also imaged carbon nanotubes & cementite nanowires inside a 17th-c. Damascus sabre sample.",
-      "rigorNoteHi": "Verified materials science; ancient smiths achieved this through empirical mastery rather than nanoscale theory.",
+      "classicalInsightHi": "कारीगरों ने लोहे, लकड़ी के चारकोल और विशिष्ट पत्ती पदार्थ को सख्त थर्मल साइकिलिंग में मिट्टी क्रूसिबल के अंदर सील कर दिया।",
+      "modernLinkHi": "कार्बाइड अलगाव और थर्मल बैंडिंग हस्ताक्षर माइक्रोस्ट्रक्चर की व्याख्या करते हैं; रिबोल्ड एट अल। (*Nature * 2006, 444:286) ने 17 वीं शताब्दी के भीतर कार्बन नैनोट्यूब और सीमेंटाइट नैनोवायर्स को भी इमेज किया। दमिश्क sabre नमूना।",
+      "rigorNoteHi": "सत्यापित सामग्री विज्ञान; प्राचीन स्मिथ ने नैनोस्केल सिद्धांत के बजाय अनुभवजन्य मास्टरी द्वारा इसे हासिल किया।",
       "takeawaysHi": [
-        "Thermal cycling + trace dopants unlock emergent microstructures.",
-        "Ancient trade networks carried Indian metallurgy worldwide.",
-        "Reverse-engineering heritage tech inspires modern alloys."
+        "थर्मल साइकलिंग + ट्रेस डोपेंट उभरते माइक्रोस्ट्रक्चर को अनलॉक करते हैं।",
+        "प्राचीन व्यापार नेटवर्क ने दुनिया भर में भारतीय धातु विज्ञान का नेतृत्व किया।",
+        "रिवर्स-इंजीनियरिंग विरासत तकनीक आधुनिक मिश्र धातुओं को प्रेरित करती है।"
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "लगभग 300 ई.पू. → 2006 ई.",
+      "authorHi": "सामग्री विज्ञान विश्लेषण (राइबोल्ड एवं सहकर्मी)",
+      "scriptHi": "केस स्टडी · क्रूसिबल नैनो संरचनाएं",
+      "sourceRefHi": "Reibold et al., नेचर 444(7117): 286 (16 नवम्बर 2006), DOI: 10.1038/444286a",
+      "pageCount": 30,
+      "wordCount": 4967
     },
     {
       "id": "case-jantar-mantar",
@@ -3003,7 +3411,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "1250 / 1734 ई. → वर्तमान",
+      "authorHi": "पुरातत्व-खगोल विज्ञान अभियांत्रिकी समीक्षा",
+      "scriptHi": "Astrology of the study, and the science.",
+      "sourceRefHi": "यूनेस्को विश्व विरासत विश्लेषण (Jaipur, 2010); VN शर्मा, सवाई जय सिंह और उनकी खगोल विज्ञान (1995)",
+      "pageCount": 30,
+      "wordCount": 4362
     },
     {
       "id": "case-sushruta-1794",
@@ -3045,7 +3459,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "लगभग 600 ई.पू. → 1794 ई. → वर्तमान",
+      "authorHi": "चिकित्सा इतिहास विश्लेषण",
+      "scriptHi": "केस स्टडी · सर्जिकल हिस्ट्री ट्रांसफर",
+      "sourceRefHi": "जेंटलमैन पत्रिका (Oct 1794); जे.सी. कारपू (1816); सुरुता संहिता सुत्रस्थाना 16.27-31",
+      "pageCount": 30,
+      "wordCount": 5070
     },
     {
       "id": "cheat-sulba-sqrt2",
@@ -3078,7 +3498,7 @@
       "sourceRef": "Baudhāyana Śulba Sūtra 1.61–62 (577/408 ≈ 1.414215686)",
       "titleHi": "बौधायन शुल्ब √2 अभिसरण इंजन",
       "summaryHi": "केवल सरल इकाई-भिन्नों की सहायता से 5 दशमलव स्थानों तक सटीक √2 का मान गढ़ने की अद्भुत प्राचीन संख्यात्मक विधि।",
-      "verseTransHi": "True value: 1.414213562… — error is just 0.0000021 (0.00015%)!",
+      "verseTransHi": "सही मान: 1.414213562... — त्रुटि सिर्फ 0.0000021 (0.00015%) है!",
       "classicalInsightHi": "प्रत्येक भिन्न चरणबद्ध रूप से बढ़े हुए वर्ग के अतिरिक्त क्षेत्रफल को रस्सी-खूँटी से तराशता है।",
       "modernLinkHi": "न्यूटन-रैफसन अभिसरण और आधुनिक फ्लोटिंग-पॉइंट वर्गमूल विधियों का प्रारंभिक पूर्वदृष्टांत।",
       "rigorNoteHi": "100% गणितीय रूप से प्रमाणित — शुल्ब √2 प्रयोगशाला में चरण-दर-चरण त्रुटि घटते देखें।",
@@ -3089,7 +3509,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "800 ई.पू. → सार्वकालिक",
+      "authorHi": "बौधायन शुल्बसूत्र (लगभग 800 ई.पू.)",
+      "scriptHi": "धोखा कोड · प्राचीन संख्यात्मक श्रृंखला",
+      "sourceRefHi": "बौधायन शुल्ब सूत्र 1.61–62 (577/408 ≈ 1.414215686)",
+      "pageCount": 30,
+      "wordCount": 4295
     },
     {
       "id": "cheat-purvapaksha",
@@ -3132,7 +3558,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "सार्वकालिक Protocol",
+      "authorHi": "शास्त्रीय भारतीय डेबेट विधि",
+      "scriptHi": "धोखा कोड · एंटी-इको चैंबर नियम",
+      "sourceRefHi": "शास्त्रीय नायता-वेदांत पूर्णवापाक्ष नियम × अनातोल रपोपोर्ट स्टीलमैनिंग प्रोटोकॉल",
+      "pageCount": 30,
+      "wordCount": 4292
     },
     {
       "id": "kena-upanishad",
@@ -3165,18 +3597,24 @@
       "sourceRef": "Kena Upaniṣad 1.1–8 (Sāmaveda Talavakāra Brāhmaṇa)",
       "titleHi": "केनोपनिषद् — द्रष्टा और चेतना की खोज",
       "summaryHi": "तीक्ष्ण प्रश्न से आरंभ होता है: ‘किसकी प्रेरणा से मन अपने विषयों की ओर दौड़ता है?’ — इंद्रिय उपकरण और जानने की क्षमता को अलग करता है।",
-      "verseTransHi": "“Not what speech expresses, but that by which speech itself becomes expressive — know that as foundational.”",
-      "classicalInsightHi": "Refuses to turn consciousness into one more object under a microscope; instead asks what makes observation possible in the first place.",
-      "modernLinkHi": "Resonates with Thomas Nagel’s ‘What Is It Like to Be a Bat?’, David Chalmers’ hard problem of consciousness, and first-person phenomenology.",
-      "rigorNoteHi": "A philosophical inquiry into the boundary between third-person neural correlates and first-person subjective experience.",
+      "verseTransHi": "“क्या भाषण व्यक्त नहीं करता है, लेकिन जिसके द्वारा खुद ही वाक्-स्वतंत्र हो जाता है - जानते हैं कि नींव के रूप में।”",
+      "classicalInsightHi": "सूक्ष्मदर्शी के तहत चेतना को एक और वस्तु में बदलने से इनकार करता है; इसके बजाय पूछता है कि पहले स्थान पर अवलोकन क्या संभव हो सकता है।",
+      "modernLinkHi": "थॉमस नागेल के 'क्या यह एक बात बनना पसंद है?', डेविड चर्मर्स चेतना की कड़ी समस्या और पहले व्यक्ति phenomenology.",
+      "rigorNoteHi": "तीसरे व्यक्ति के तंत्रिका सहसंबंधों और प्रथम-व्यक्तिगत अनुभव के बीच सीमा में एक दार्शनिक जांच।",
       "takeawaysHi": [
-        "Notice the difference between a thought and the awareness noticing it.",
-        "Do not confuse a measurement instrument with the phenomenon it tracks.",
-        "Paradox often signals an incomplete frame of reference."
+        "एक विचार और जागरूकता के बीच अंतर को नोटिस करता है।",
+        "इस घटना के साथ एक माप उपकरण को भ्रमित न करें कि यह ट्रैक करता है।",
+        "पैराडोक्स अक्सर संदर्भ के एक अधूरे फ्रेम को इंगित करता है।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 600–400 ई.पू.",
+      "authorHi": "सामवेद तलवकार परंपरा",
+      "scriptHi": "केनोपनिषद् · जागरूकता के epistemology",
+      "sourceRefHi": "केन उपनिषद 1.1-8 (सामवेद Talavakara ब्राह्मण)",
+      "pageCount": 27,
+      "wordCount": 4762
     },
     {
       "id": "prashna-upanishad",
@@ -3209,18 +3647,24 @@
       "sourceRef": "Praśna Upaniṣad, Praśna 1–6 (Atharvaveda Pippalāda Śākhā)",
       "titleHi": "प्रश्नोपनिषद् — प्राण, निद्रा एवं मन के छह प्रश्न",
       "summaryHi": "छह जिज्ञासु ऋषि पिप्पलाद से सृष्टि, पंच-प्राण प्रवाह, स्वप्न, सुषुप्ति और एकाग्रता पर क्रमबद्ध प्रश्न पूछते हैं।",
-      "verseTransHi": "“All living coordination rests upon rhythmic vital flow — like spokes meeting in a wheel’s hub.”",
-      "classicalInsightHi": "Maps five complementary physiological axes (intake, elimination, digestion, circulation, upward cognition) plus why dreams remix waking sensory traces.",
-      "modernLinkHi": "Echoes homeostatic physiology, autonomic nervous subsystems, and REM memory-replay neuroscience.",
-      "rigorNoteHi": "Historical proto-physiology using symbolic five-axis taxonomy rather than modern biochemistry.",
+      "verseTransHi": "\"सभी जीवित समन्वय लयबद्ध जीवन प्रवाह पर आराम करता है - जैसे कि एक पहिया के हब में प्रवक्ता बैठक।",
+      "classicalInsightHi": "पांच पूरक शारीरिक अक्ष (इंटेक, उन्मूलन, पाचन, परिसंचरण, ऊपर की ओर संज्ञान) के साथ-साथ क्यों सपने सेंसरी निशान को हिलाते हैं।",
+      "modernLinkHi": "इकोस होमोस्टैटिक फिजियोलॉजी, स्वायत्त तंत्रिका तंत्र और REM मेमोरी-रिप्ले न्यूरोसाइंस।",
+      "rigorNoteHi": "आधुनिक जैव रसायन के बजाय प्रतीकात्मक पांच अक्ष वर्गीकरण का उपयोग करके ऐतिहासिक प्रोटो-फिजियोलॉजी।",
       "takeawaysHi": [
-        "Frame inquiry as crisp testable questions like the six seekers.",
-        "Health depends on balanced intake, assimilation, and elimination.",
-        "Sleep reorganizes waking sensory residue."
+        "छह साधकों की तरह कुरकुरा परीक्षण योग्य प्रश्नों के रूप में फ्रेम जांच।",
+        "स्वास्थ्य संतुलित सेवन, आत्मसात और उन्मूलन पर निर्भर करता है।",
+        "नींद से सेंसरी अवशेषों को फिर से व्यवस्थित किया जाता है।"
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 500–300 ई.पू.",
+      "authorHi": "सिक्स सीकर्स एंड ऋषि पिप्पलाडा",
+      "scriptHi": "प्रश्नोपनिषद् · जैव-ऊर्जा, सांस और नींद",
+      "sourceRefHi": "प्रश्न उपनिषद, Prashna 1-6 (अथर्ववेदा पिप्पलाडा शाखा)",
+      "pageCount": 28,
+      "wordCount": 4269
     },
     {
       "id": "shvetashvatara-upanishad",
@@ -3253,18 +3697,24 @@
       "sourceRef": "Śvetāśvatara Upaniṣad 1.1–2 & 6.1–2 (Kṛṣṇa Yajurveda)",
       "titleHi": "श्वेताश्वतरोपनिषद् — काल, स्वभाव और कारणता",
       "summaryHi": "सृष्टि के कारण पर काल, स्वभाव, नियति, संयोग (यदृच्छा) और पंच-भूत जैसे प्राकृतिक सिद्धांतों का तार्किक परीक्षण करता है।",
-      "verseTransHi": "“Should the universe’s cause be sought in Time, Nature, Deterministic Law, Chance, Matter, or Consciousness?”",
-      "classicalInsightHi": "Remarkably preserves India’s earliest recorded catalog of naturalistic hypotheses (*svabhāvavāda* & *yadṛcchā*) right inside a classic Upaniṣad.",
-      "modernLinkHi": "Mirrors modern foundational physics debates balancing deterministic laws (*niyati*), quantum randomness (*yadṛcchā*), and cosmic time.",
-      "rigorNoteHi": "Valuable historical evidence of ancient Indian natural philosophy debating chance vs. law.",
+      "verseTransHi": "\"मंगल के कारण को समय, प्रकृति, नियतिवादी कानून, चांस, मैटर या चेतना में मांगा जा सकता है?",
+      "classicalInsightHi": "उल्लेखनीय रूप से एक क्लासिक उपनिषद के अंदर भारत की सबसे पुरानी रिकॉर्ड सूची को प्राकृतिक hypotheses (*svabhavavada * & *yadriccha*) संरक्षित करता है।",
+      "modernLinkHi": "मिरर आधुनिक फाउंडेशनल भौतिकी बहस संतुलन निर्धारण कानूनों (*niyati *), क्वांटम यादृच्छिकता (*yadriccha*) और ब्रह्मांडीय समय।",
+      "rigorNoteHi": "प्राचीन भारतीय प्राकृतिक दर्शन के वैल्युबल ऐतिहासिक साक्ष्य ने मौका दिया बनाम। कानून",
       "takeawaysHi": [
-        "Compare competing hypotheses fairly before committing to one.",
-        "Nature blends deterministic laws with stochastic variation.",
-        "Time and lawfulness shape every emergent structure."
+        "प्रतिस्पर्धा करने से पहले काफी हद तक एक के लिए प्रतिबद्ध है।",
+        "प्रकृति स्टोकैस्टिक भिन्नता के साथ नियतिवादी कानूनों को मिश्रित करती है।",
+        "समय और वैधता हर उभरती संरचना को आकार देती है।"
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 400–200 ई.पू.",
+      "authorHi": "कृष्ण याजुवेद वंशज",
+      "scriptHi": "श्वेताश्वतरोपनिषद् · कारण और Emergent कानून",
+      "sourceRefHi": "श्वेताश्वतर उपनिषद 1.1-2 & 6.1-2 (कृष्णा यजुर्वेद)",
+      "pageCount": 30,
+      "wordCount": 4565
     },
     {
       "id": "aitareya-upanishad",
@@ -3297,18 +3747,24 @@
       "sourceRef": "Aitareya Upaniṣad 3.1.1–3 (Ṛgveda Aitareya Āraṇyaka)",
       "titleHi": "ऐतरेयोपनिषद् — इंद्रिय एवं प्रज्ञान संश्लेषण",
       "summaryHi": "संवेदन अंगों की सीमा और उच्चतर संज्ञानात्मक शक्तियों (संज्ञान, मेधा, धृति, प्रज्ञान) का सूक्ष्म विश्लेषण।",
-      "verseTransHi": "Catalogs 16 distinct faculties of cognition: perception, memory, insight, steadfastness, resolve, and synthesis.",
-      "classicalInsightHi": "Distinguishes sensory input channels from higher-order executive synthesis (*prajñāna*, *medhā*, *dhṛti*).",
-      "modernLinkHi": "Parallels cognitive psychology’s taxonomy distinguishing sensation, working memory, sustained attention, and executive integration.",
-      "rigorNoteHi": "Philosophical phenomenology of mental faculties.",
+      "verseTransHi": "कैटेलोग 16 मान्यताओं की विशिष्ट संकाय: धारणा, स्मृति, अंतर्दृष्टि, स्थिरता, संकल्प और संश्लेषण।",
+      "classicalInsightHi": "उच्च-आदेश कार्यकारी संश्लेषण से संवेदी इनपुट चैनल को अलग करता है (* Prajnana *, * मेडा **), * Dhriti*।",
+      "modernLinkHi": "संज्ञानात्मक मनोविज्ञान के वर्गीकरण को समांतरों में सनसनी, काम करने वाली स्मृति, निरंतर ध्यान और कार्यकारी एकीकरण का अंतर होता है।",
+      "rigorNoteHi": "मानसिक संकायों के दार्शनिक phenomenology।",
       "takeawaysHi": [
-        "Raw sensory bandwidth is useless without integrative attention.",
-        "Notice which cognitive faculty a task demands: recall, focus, or synthesis.",
-        "Embodied biology and awareness co-arise cleanly."
+        "रॉ संवेदी बैंडविड्थ एकीकृत ध्यान के बिना बेकार है।",
+        "सूचना जो संज्ञानात्मक संकाय एक कार्य की मांग: याद, ध्यान देने या संश्लेषण।",
+        "एम्ब्रोडीड जीवविज्ञान और जागरूकता को स्वच्छ रूप से व्यवस्थित करती है।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 600–400 ई.पू.",
+      "authorHi": "महीदासा अतीतारेय",
+      "scriptHi": "ऐतरेयोपनिषद् · Cognition and Embodied Mind",
+      "sourceRefHi": "ऐतरेय उपनिषद 3.1.1–3 (ऋग्वेद Aitreya Aranyaka)",
+      "pageCount": 30,
+      "wordCount": 4383
     },
     {
       "id": "pratishakhya-phonetics",
@@ -3341,7 +3797,7 @@
       "sourceRef": "Ṛgveda Prātiśākhya & Taittirīya Prātiśākhya (Whitney 1862; Staal 1986)",
       "titleHi": "शिक्षा एवं प्रातिशाख्य — ध्वनि-उच्चारण विज्ञान",
       "summaryHi": "विश्व के प्राचीनतम उच्चारण-विज्ञान ग्रंथ — कंठ से ओष्ठ तक सटीक शारीरिक स्थान ग्रिड और पाठ-शुद्धि (जटा/घन-पाठ) पदानुक्रम।",
-      "verseTransHi": "Guttural → Palatal → Retroflex → Dental → Labial: a clean 2D physiological matrix.",
+      "verseTransHi": "Guttural → Palatal → retroflex → डेंटल → Labial: एक स्वच्छ 2D शारीरिक मैट्रिक्स।",
       "classicalInsightHi": "पद, क्रम, जटा और घन-पाठ जैसे ध्वनि-क्रमपरिवर्तन से बिना लेखन के 3,000+ वर्षों तक शून्य-त्रुटि स्मरण संभव हुआ।",
       "modernLinkHi": "अंतर्राष्ट्रीय ध्वन्यात्मक वर्णमाला (IPA) ग्रिड और आधुनिक पैरिटी-चेक त्रुटि-सुधार कोडिंग का प्रत्यक्ष पूर्वज।",
       "rigorNoteHi": "आधुनिक भाषाविज्ञान में सर्वसम्मत रूप से प्रमाणित।",
@@ -3352,7 +3808,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 800–400 ई.पू.",
+      "authorHi": "तैतैत्रिया और ऋग्वेद प्रतिशाख्या स्कूल",
+      "scriptHi": "शिक्षा-प्रातिशाख्य · वोकल बायोमैकेनिक्स",
+      "sourceRefHi": "ऋग्वेद प्रतिशाख्या और तैतिकीय प्रतिशाखा (Whitney 1862; Staal 1986)",
+      "pageCount": 32,
+      "wordCount": 4608
     },
     {
       "id": "prashastapada-kinematics",
@@ -3385,7 +3847,7 @@
       "sourceRef": "Praśastapāda, Padārthadharmasaṅgraha (c. 5th–6th c. CE, Vega/Momentum Section)",
       "titleHi": "पदार्थधर्मसंग्रह (प्रशस्तपाद) — वेग एवं गति विज्ञान",
       "summaryHi": "कणाद की भौतिकी को ‘वेग’ (संवेग/आवेग) सिद्धांत में ढालता है — समझाते हुए कि धनुष छूटने के बाद भी बाण आगे क्यों चलता रहता है।",
-      "verseTransHi": "“Impetus (*vega*) arises in physical bodies from impulse and persists across straight motion until resisted.”",
+      "verseTransHi": "\"Impetus (*vega *) आवेग से शारीरिक निकायों में उत्पन्न होता है और प्रतिरोध तक सीधे गति को बरकरार रखता है।",
       "classicalInsightHi": "इस भ्रम को खारिज किया कि हवा बाण को धकेलती है; इसके बजाय आंतरिक ‘वेग’ को कारण बताया जो घर्षण व गुरुत्व से क्षीण होता है।",
       "modernLinkHi": "मध्यकालीन इम्पेटस सिद्धांत और न्यूटन के जड़त्व नियम की ओर एक गुणात्मक वैचारिक कदम।",
       "rigorNoteHi": "प्रमाणित दार्शनिक भौतिकी ग्रंथ; सदिश कलन F = ma के बिना गुणात्मक रूप में।",
@@ -3396,7 +3858,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 5th–6वीं लगभग ई.",
+      "authorHi": "प्रशस्तपाद (वैशेषिक दर्शन)",
+      "scriptHi": "पदार्थधर्मसंग्रह · प्रारंभिक Kinematics & Vega",
+      "sourceRefHi": "Prashastapada, Padarthadharmasangraha (लगभग ) 5th-6th लगभग  सीई, वेगा/मोमेंटम अनुभाग",
+      "pageCount": 29,
+      "wordCount": 3734
     },
     {
       "id": "mimamsa-hermeneutics",
@@ -3429,7 +3897,7 @@
       "sourceRef": "Jaimini Mīmāṃsā Sūtras & Śabara Bhāṣya (K.L. Sarkar, Mimamsa Rules of Interpretation)",
       "titleHi": "मीमांसा सूत्र — नियम-प्राथमिकता एवं न्याय-व्याख्या",
       "summaryHi": "टकराते नियमों को सुलझाने, सामान्य नियमों पर विशिष्ट अपवाद (अपवाद) लागू करने और वैधानिक पाठ-निर्णय के हज़ारों औपचारिक न्याय विकसित किए।",
-      "verseTransHi": "Explicit hierarchical precedence table when six levels of textual evidence collide.",
+      "verseTransHi": "स्पष्ट पदानुक्रमिक पूर्ववर्ती तालिका जब पाठ्य साक्षरता के छह स्तर को जोड़ते हैं।",
       "classicalInsightHi": "श्रुति-लिङ्ग-वाक्य-प्रकरण-स्थान-समाख्या का स्पष्ट पदानुक्रम और ‘लाघव’ (न्यूनतम मान्यता) सिद्धांत स्थापित किया।",
       "modernLinkHi": "आज भी भारतीय संवैधानिक व्याख्या तथा CSS स्पेसिफिसिटी / कंपाइलर नियम-प्राथमिकता में समरूप दिखता है।",
       "rigorNoteHi": "भारतीय न्यायशास्त्र और औपचारिक नियम-प्रणालियों का प्रमाणित आधार।",
@@ -3440,7 +3908,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 300 ई.पू. – 400 ई.",
+      "authorHi": "जयमिनी और शाबारा",
+      "scriptHi": "मीमांसासूत्र · Precedence and Conflict Resolution",
+      "sourceRefHi": "जयमिनी मिमामासा सूत्र और शाबारा भाश्य (KL) सरकर, मिमामामासा नियम व्याख्याता)",
+      "pageCount": 26,
+      "wordCount": 4385
     },
     {
       "id": "navya-nyaya-gangesha",
@@ -3473,7 +3947,7 @@
       "sourceRef": "Gaṅgeśa, Tattvacintāmaṇi (c. 1320 CE; Ingalls 1951; Matilal 1968)",
       "titleHi": "तत्त्वचिन्तामणि — नव्य-न्याय संबंधपरक तर्कशास्त्र",
       "summaryHi": "मिथिला व बंगाल में 400-वर्षीय तर्क-क्रांति आरंभ की — ‘अवच्छेदक’ और ‘प्रतियोगी’ जैसे संबंध-विशेषणों से भाषा की अस्पष्टता समाप्त कर दी।",
-      "verseTransHi": "Nested relation-typed negation: exact scoping of what property delimits which absence.",
+      "verseTransHi": "नेस्टेड रिलेशन-टाइप्ड नेगेशन: सटीक स्कोपिंग जो संपत्ति की अनुपस्थिति को दर्शाता है।",
       "classicalInsightHi": "बिना प्रतीकात्मक चिह्नों के भी सार्वभौमिक परिमाणन और द्वैत-निषेध व्यक्त करने वाला शाब्दिक विधेय तर्क गढ़ा।",
       "modernLinkHi": "फ्रेगे के प्रथम-क्रम विधेय तर्क और रिलेशनल डेटाबेस स्कोपिंग से अद्भुत समानता।",
       "rigorNoteHi": "औपचारिक ज्ञानमीमांसा और तर्कशास्त्र की प्रमाणित मध्यकालीन उपलब्धि।",
@@ -3484,7 +3958,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "वेद-शास्त्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1320 ई.",
+      "authorHi": "गांगेशा उपाध्याय (मिथिला)",
+      "scriptHi": "तत्त्वचिन्तामणि · रिलेशनल सेट प्रेसिजन",
+      "sourceRefHi": "गंगेशा, तत्त्ववित्तमनी (c) 1320 सीई; Ingalls 1951; Matilal 1968)",
+      "pageCount": 20,
+      "wordCount": 1352
     },
     {
       "id": "surya-siddhanta",
@@ -3517,7 +3997,7 @@
       "sourceRef": "Sūrya Siddhānta, Ch. 1 (Madhyamādhikāra) & Ch. 12.32 (Bhūgola, Burgess 1860)",
       "titleHi": "सूर्यसिद्धान्त — ग्रह-गणित एवं गोल पृथ्वी",
       "summaryHi": "भारत का सर्वाधिक प्रभावशाली खगोल ग्रंथ: निराधार गोलाकार पृथ्वी, नाक्षत्र वर्ष (~1.4 मिनट तक सटीक), ग्रहण और ज्या-उत्क्रमज्या त्रिकोणमिति।",
-      "verseTransHi": "“In the expanse of space, the spherical Earth stands unsupported at the center of celestial measurement.”",
+      "verseTransHi": "\"अंतरिक्ष के विस्तार में, गोलाकार पृथ्वी को आकाशीय माप के केंद्र पर समर्थन नहीं दिया गया है।",
       "classicalInsightHi": "ग्रह-देशांतर, अयनांश और शंकु-छाया ज्यामिति की सटीक गणना विधियाँ प्रदान कीं।",
       "modernLinkHi": "भारतीय खगोलिकी और इस्लामी/यूरोपीय खगोल सारणियों (ज़ीज़) के बीच प्रमुख ऐतिहासिक सेतु।",
       "rigorNoteHi": "प्रमाणित शास्त्रीय खगोल ग्रंथ; अत्यंत सटीक सौर-चंद्र अवधियों के साथ भूकेंद्रीय अधिचक्र ज्यामिति उपयोग करता है।",
@@ -3528,7 +4008,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 4th–8वीं लगभग ई.",
+      "authorHi": "शास्त्रीय सिद्धान्त खगोलशास्त्रीय परंपरा",
+      "scriptHi": "सूर्यसिद्धान्त · खगोलीय टेबल्स और पृथ्वी का आकार",
+      "sourceRefHi": "सूर्या सिद्धान्त, Ch. 1 (मध्यमधीकर) और Ch. 12.32 (भुगोला, Burges 1860)",
+      "pageCount": 30,
+      "wordCount": 5604
     },
     {
       "id": "brahmagupta-khandakhadyaka",
@@ -3561,7 +4047,7 @@
       "sourceRef": "Brahmagupta, Khaṇḍakhādyaka (665 CE), Ch. 9 (Second-Order Interpolation)",
       "titleHi": "खण्डखाद्यक — द्वितीय-क्रम परिमित अंतर अंतर्वेशन",
       "summaryHi": "665 ई. में ब्रह्मगुप्त ने विरल ज्या सारणियों से सटीक मध्यवर्ती मान निकालने हेतु द्वितीय-क्रम अंतर (Δ²f) आधारित द्विघात अंतर्वेशन सूत्र दिया।",
-      "verseTransHi": "Quadratic correction across unequal or equal tabular steps — a millennium before Newton–Stirling!",
+      "verseTransHi": "असमान या बराबर सारणीबद्ध चरणों में क्वाड्रैटिक सुधार - न्यूटन-स्टर्लिंग से पहले एक सहस्राब्दी!",
       "classicalInsightHi": "खगोलविदों को विशाल तालिकाएँ रटे बिना त्वरित क्षेत्रीय गणना करने में सक्षम बनाया।",
       "modernLinkHi": "संख्यात्मक संगणना के प्रसिद्ध **न्यूटन–स्टर्लिंग द्वितीय-क्रम अंतर्वेशन सूत्र** के बीजगणितीय रूप से समरूप।",
       "rigorNoteHi": "संख्यात्मक विश्लेषण के इतिहास में 100% प्रमाणित मील का पत्थर।",
@@ -3572,7 +4058,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "665 ई.",
+      "authorHi": "ब्रह्मगुप्ता",
+      "scriptHi": "खण्डखाद्यक · Finite अंतर Calculus",
+      "sourceRefHi": "ब्रह्मगुप्ता, खंडाकडीका (665 सीई), Ch। 9 (दूसरा-आदेश इंटरपोलेशन)",
+      "pageCount": 34,
+      "wordCount": 4479
     },
     {
       "id": "sridhara-patiganita",
@@ -3605,7 +4097,7 @@
       "sourceRef": "Śrīdharācārya, Pāṭīgaṇita & Triśatikā (c. 8th–9th c. CE, Shukla ed.)",
       "titleHi": "पाटीगणित (श्रीधराचार्य) — द्विघात समीकरण सूत्र",
       "summaryHi": "भिन्नों से बचने के लिए दोनों पक्षों को 4a से गुणा कर पूर्ण वर्ग बनाने वाला प्रसिद्ध **श्रीधराचार्य सूत्र** प्रस्तुत करता है।",
-      "verseTransHi": "Multiply both sides by 4a, add b², take square root — zero fractions until the very end!",
+      "verseTransHi": "दोनों पक्षों को 4a से गुणा करें, b2 जोड़ें, वर्ग जड़ लें - बहुत अंत तक शून्य अंश!",
       "classicalInsightHi": "शून्य की संक्रियाओं और समानांतर/गुणोत्तर श्रेणियों के योग के स्पष्ट नियम भी दिए।",
       "modernLinkHi": "आज भी विश्व भर में पढ़ाया जाने वाला द्विघात समीकरण सूत्र।",
       "rigorNoteHi": "भास्कराचार्य द्वितीय द्वारा उद्धृत पूर्णतः प्रमाणित ऐतिहासिक गणित।",
@@ -3616,7 +4108,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 8th–9वीं लगभग ई.",
+      "authorHi": "श्रीधरकार्या",
+      "scriptHi": "पाटीगणित · स्क्वायर को पूरा करना",
+      "sourceRefHi": "श्रीधरकार्या, पैटिगानिटा और त्रिशटिका (c.) 8th-9th c. सीई, शुक्ला ईडी।",
+      "pageCount": 28,
+      "wordCount": 4441
     },
     {
       "id": "nilakantha-tantrasangraha",
@@ -3649,7 +4147,7 @@
       "sourceRef": "Nīlakaṇṭha Somayājī, Tantrasaṅgraha (1500 CE) & Āryabhaṭīya-bhāṣya (Ramasubramanian et al., 1994)",
       "titleHi": "तन्त्रसंग्रह — नीलकण्ठ का अर्ध-सूर्यकेंद्रीय मॉडल (1500 ई.)",
       "summaryHi": "टाइको ब्राहे से 80 वर्ष पूर्व नीलकण्ठ ने पाँचों ग्रहों (बुध, शुक्र, मंगल, बृहस्पति, शनि) को **सूर्य की परिक्रमा** करते दिखाया जो पृथ्वी के सापेक्ष घूमता है।",
-      "verseTransHi": "Unified inner and outer planetary equations of center under a solar hub.",
+      "verseTransHi": "एक सौर हब के तहत केंद्र की एकीकृत आंतरिक और बाहरी ग्रह समीकरण।",
       "classicalInsightHi": "बुध और शुक्र की अक्षांशीय त्रुटियों को सुधारा जो सदियों से पुराने मॉडलों को उलझाती थीं।",
       "modernLinkHi": "**टाइकोनिक प्रणाली (1588)** का सटीक ज्यामितीय पूर्ववर्ती और सूर्यकेंद्रीय यांत्रिकी की दिशा में निर्णायक कदम।",
       "rigorNoteHi": "1500 ई. के तन्त्रसंग्रह में पूर्णतः प्रमाणित ऐतिहासिक खगोलीय सुधार।",
@@ -3660,7 +4158,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "1500 ई.",
+      "authorHi": "निलाकांथा सोमायाजी (केरल स्कूल)",
+      "scriptHi": "तन्त्रसंग्रह · नीलकण्ठ सोमयाजी's Planetary Breakthrough",
+      "sourceRefHi": "निलाकान्था सोमायाजी, तंत्रसांग्रहा (1500 सीई) और अरयाभतिया-भश्य (रामसबब्रमण्यन एट अल।, 1994)",
+      "pageCount": 25,
+      "wordCount": 3744
     },
     {
       "id": "vrikshayurveda-surapala",
@@ -3693,7 +4197,7 @@
       "sourceRef": "Surapāla, Vṛkṣāyurveda (c. 1000 CE; Asian Agri-History Foundation critical ed.)",
       "titleHi": "वृक्षायुर्वेद (सुरपाल) — प्राचीन कृषि-पारिस्थितिकी",
       "summaryHi": "मृदा वर्गीकरण, बीज संस्कार, वृक्ष-अंतराल ज्यामिति, कलम-रोपण (ग्राफ्टिंग) और किण्वित जैव-उर्वरक (कुणपजल) पर समर्पित वनस्पति शास्त्र।",
-      "verseTransHi": "Seed conditioning, nutrient-rich microbial ferments, and tree pathology care.",
+      "verseTransHi": "बीज कंडीशनिंग, पोषक तत्वों से भरपूर माइक्रोबियल किण्वन और वृक्ष विकृति देखभाल।",
       "classicalInsightHi": "पौधों के स्वास्थ्य को मिट्टी के सूक्ष्मजीवों, जल-निकासी, सूर्य-अंतराल और जैव-नियंत्रण के संतुलन के रूप में देखा।",
       "modernLinkHi": "पुनर्योजी कृषि-पारिस्थितिकी, बीज प्राइमिंग और लाभकारी राइज़ोस्फीयर सूक्ष्मजीवों के समतुल्य।",
       "rigorNoteHi": "ठोस पारिस्थितिक प्रेक्षणों के साथ कुछ लोक-उपचार भी शामिल हैं जिन्हें परीक्षण की आवश्यकता है।",
@@ -3704,7 +4208,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 1000 ई.",
+      "authorHi": "सुरापला",
+      "scriptHi": "वृक्षायुर्वेद · Agro-Ecology & Grafting",
+      "sourceRefHi": "सुरापाला, वृक्ष्युरवेद (c) 1000 सीई; एशियाई कृषि-हिस्ट्री फाउंडेशन क्रिटिकल ईडी।",
+      "pageCount": 28,
+      "wordCount": 5188
     },
     {
       "id": "rasaratnakara-alchemy",
@@ -3737,7 +4247,7 @@
       "sourceRef": "Nāgārjuna Rasaratnākara & Rasārṇava; Rasaratnasamuccaya Ch. 2 (Zinc Distillation)",
       "titleHi": "रसरत्नाकर एवं रसार्णव — आसवन यंत्र व धातुकर्म",
       "summaryHi": "तिर्यक्, अधः और ऊर्ध्व पातन (आसवन) यंत्रों का विवरण — विशेषकर वाष्पशील जस्ता (Zinc) को हवा से बचाकर द्रवित करने की विधि।",
-      "verseTransHi": "Precision thermal-gradient apparatus design for phase transitions.",
+      "verseTransHi": "चरण संक्रमण के लिए सटीक थर्मल ढाल उपकरण डिजाइन।",
       "classicalInsightHi": "नीचे की ओर संघनन (अधःपातन) द्वारा 907 °C के जस्ता वाष्प को जलने से पहले धातु रूप में पकड़ा।",
       "modernLinkHi": "ज़ावर (राजस्थान) के खुदाई स्थलों से पुरातात्विक रूप से 100% प्रमाणित।",
       "rigorNoteHi": "धातुकर्म और यंत्र-अभियांत्रिकी प्रमाणित हैं; पर पारे/भारी धातुओं के आंतरिक औषधीय प्रयोग आधुनिक फार्मा नियंत्रण के बिना खतरनाक हैं।",
@@ -3748,7 +4258,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 8th–12वीं लगभग ई.",
+      "authorHi": "नागजुन सिद्धा और रासशास्त्र परंपरा",
+      "scriptHi": "रसरत्नाकर · शास्त्रीय उपकरण & धातुकर्म",
+      "sourceRefHi": "नागरजुआ रासरतनाकर और रसरनावा; Rasaratnasamuccaya Ch. 2 (जस्ता आसवन)",
+      "pageCount": 29,
+      "wordCount": 4279
     },
     {
       "id": "manasara-vastu",
@@ -3781,7 +4297,7 @@
       "sourceRef": "Mānasāra Śilpaśāstra (Acharya ed.) & Bhoja’s Samarāṅgaṇa Sūtradhāra (11th c. CE)",
       "titleHi": "मानसार एवं समरांगण सूत्रधार — मॉड्यूलर वास्तु",
       "summaryHi": "नगर-नियोजन, फ्रैक्टल मंदिर अनुपात, पवन-आँगन वेंटिलेशन, काष्ठ-संधि और जल-यांत्रिकी (समरांगण सूत्रधार) के मानक ग्रंथ।",
-      "verseTransHi": "Parametric integer-ratio modules scaling seamlessly from doorway to city block.",
+      "verseTransHi": "पैरामीट्रिक पूर्णांक-राटो मॉड्यूल दरवाजे से शहर के ब्लॉक तक आसानी से स्केलिंग करते हैं।",
       "classicalInsightHi": "पद-विन्यास ग्रिड (8×8, 9×9) द्वारा भार-वहन, सूर्य-दिशा और क्रॉस-वेंटिलेशन को मानकीकृत किया।",
       "modernLinkHi": "फ्रैक्टल स्व-समानता, जैव-जलवायु पैसिव डिज़ाइन और आधुनिक पैरामेट्रिक BIM ग्रिड से मेल खाता है।",
       "rigorNoteHi": "वास्तु-अभियांत्रिकी व जलवायु डिज़ाइन ठोस हैं; आधुनिक व्यावसायिक भय-आधारित वास्तु अंधविश्वास बाद की विकृतियाँ हैं।",
@@ -3792,7 +4308,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 5th–11वीं लगभग ई.",
+      "authorHi": "मानसार एवं समरांगण सूत्रधार (राजा भोज, 11वीं शताब्दी ई.)",
+      "scriptHi": "मानसार · मॉड्यूलर वास्तुकला ज्यामिति",
+      "sourceRefHi": "मानसरा शिलापाशास्ट्रा (अचार्य एड।) और भोज के समारंगाना सूत्रधारा (11th c)। सीई",
+      "pageCount": 28,
+      "wordCount": 4495
     },
     {
       "id": "sangitaratnakara",
@@ -3825,7 +4347,7 @@
       "sourceRef": "Śārṅgadeva, Saṅgītaratnākara (c. 1210–1247 CE, Adyar Library ed.)",
       "titleHi": "सङ्गीतरत्नाकर — 22 श्रुति एवं स्वर-ध्वनि विज्ञान",
       "summaryHi": "उत्तर व दक्षिण भारतीय संगीत को जोड़ने वाला महाग्रंथ — 22 सूक्ष्म श्रुतियों, संवादी अनुपातों (3:2, 4:3) और स्वर-तंत्र का विश्लेषण।",
-      "verseTransHi": "Just-intonation frequency ratios tuned directly to natural overtone resonance.",
+      "verseTransHi": "बस-intonation आवृत्ति अनुपात सीधे प्राकृतिक overtone अनुनाद के लिए देखते हैं।",
       "classicalInsightHi": "चल-अचल वीणा प्रयोग द्वारा प्रायोगिक रूप से दिखाया कि सूक्ष्म आवृत्ति अंतर कैसे संवेगात्मक तनाव बदलते हैं।",
       "modernLinkHi": "हेल्महोल्ट्ज़ के श्रवण-विज्ञान, जस्ट-इंटोनेशन अनुपातों (2:1, 3:2, 4:3, 5:4) और वोकल फॉर्मैंट भौतिकी से सुसंगत।",
       "rigorNoteHi": "भारतीय ध्वनि-संगीतशास्त्र का पूर्णतः प्रमाणित शास्त्रीय ग्रंथ।",
@@ -3836,7 +4358,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शास्त्रीय ग्रन्थ",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "1210–1247 ई.",
+      "authorHi": "शारंगादेव (देवगिरी)",
+      "scriptHi": "सङ्गीतरत्नाकर · Microtonal Harmonics",
+      "sourceRefHi": "शारंगादेवा, संगितारतनकर (c.) 1210-1247 सीई, अड्यार पुस्तकालय ईडी।",
+      "pageCount": 29,
+      "wordCount": 4342
     },
     {
       "id": "feynman-lectures",
@@ -3869,7 +4397,7 @@
       "sourceRef": "R.P. Feynman, Leighton & Sands, The Feynman Lectures on Physics (Addison-Wesley, 1964)",
       "titleHi": "द फाइनमैन लेक्चर्स — न्यूनतम क्रिया एवं जिज्ञासा",
       "summaryHi": "यांत्रिकी, विद्युतचुंबकत्व और क्वांटम व्यवहार को जीवंत भौतिक अंतर्दृष्टि में पिरोता है — न्यूनतम क्रिया सिद्धांत और पाथ-इंटीग्रल सहित।",
-      "verseTransHi": "A quantum particle explores every possible path; interference leaves the classical trajectory dominant.",
+      "verseTransHi": "एक क्वांटम कण हर संभव पथ की खोज करता है; हस्तक्षेप शास्त्रीय प्रक्षेपवक्र प्रमुख को छोड़ देता है।",
       "classicalInsightHi": "‘नाम जानने और वास्तव में समझने’ के भेद पर फाइनमैन का बल मुण्डक व केन उपनिषदों जैसा ही स्पष्ट है।",
       "modernLinkHi": "परमाणुओं से QED तक भौतिक तर्क का स्वर्ण-मानक।",
       "rigorNoteHi": "प्रमाणित आधुनिक भौतिकी शिक्षण का शिखर।",
@@ -3880,7 +4408,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1964 ई.",
+      "authorHi": "रिचर्ड पी फेयनमैन",
+      "scriptHi": "पथ Integrals · पूर्वोत्तर कार्रवाई · जिज्ञासा",
+      "sourceRefHi": "आर.पी. फ़ाइनमन, Leighton और Sands, भौतिकी पर फ़ाइनमन व्याख्यान (Addison-Wesley, 1964)",
+      "pageCount": 28,
+      "wordCount": 4377
     },
     {
       "id": "newton-principia",
@@ -3913,7 +4447,7 @@
       "sourceRef": "Isaac Newton, Philosophiæ Naturalis Principia Mathematica (Royal Society, 1687)",
       "titleHi": "प्रिंसिपिया मैथेमैटिका — गति के नियम एवं गुरुत्व (न्यूटन)",
       "summaryHi": "पृथ्वी पर गिरते सेब और ग्रहों की कक्षाओं को गति के तीन नियमों और व्युत्क्रम-वर्ग गुरुत्वाकर्षण नियम (F = Gm₁m₂/r²) में एकीकृत किया।",
-      "verseTransHi": "One universal mathematical law governs both a dropped stone and Jupiter’s moons.",
+      "verseTransHi": "एक सार्वभौमिक गणितीय कानून दोनों को छोड़ दिया पत्थर और बृहस्पति के चंद्रमा पर शासन करता है।",
       "classicalInsightHi": "भास्कराचार्य द्वितीय (आकर्षण) और प्रशस्तपाद (वेग) की गुणात्मक अंतर्दृष्टि को सटीक मात्रात्मक रूप में पूर्ण करता है।",
       "modernLinkHi": "आज भी अंतरिक्ष यान प्रक्षेपवक्र, पुल, रोबोटिक्स और कक्षीय यांत्रिकी चलाता है।",
       "rigorNoteHi": "शास्त्रीय यांत्रिकी की प्रमाणित आधारशिला।",
@@ -3924,7 +4458,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1687 ई.",
+      "authorHi": "इसाका न्यूटन",
+      "scriptHi": "F = M · F = G m1m2 / r2",
+      "sourceRefHi": "इसाका न्यूटन, फिलोसोफी नेचुरलिस प्रिंसिपिया मैथेमैटिका (रोमियोल सोसाइटी, 1687)",
+      "pageCount": 27,
+      "wordCount": 5097
     },
     {
       "id": "maxwell-equations",
@@ -3957,7 +4497,7 @@
       "sourceRef": "James Clerk Maxwell, Philosophical Transactions of the Royal Society 155: 459–512 (1865)",
       "titleHi": "मैक्सवेल समीकरण — विद्युत, चुंबकत्व एवं प्रकाश एकता",
       "summaryHi": "विद्युत और चुंबकत्व को चार सममित समीकरणों में एकीकृत किया — जिससे अप्रत्याशित रूप से सिद्ध हुआ कि **प्रकाश स्वयं** विद्युतचुंबकीय तरंग है।",
-      "verseTransHi": "Changing electricity births magnetism; changing magnetism births electricity → light.",
+      "verseTransHi": "बिजली जन्म चुम्बकता को बदलना; चुंबकत्व में परिवर्तन करने वाले जन्मों की शक्ति → प्रकाश।",
       "classicalInsightHi": "दिखाया कि अदृश्य परस्पर जुड़े क्षेत्र ठोस कणों से भी अधिक मौलिक रूप से अंतरिक्ष भरते हैं।",
       "modernLinkHi": "वाई-फाई, 5G, ऑप्टिकल फाइबर, लेज़र, MRI का आधार — और इसी ने आइंस्टीन की सापेक्षता को जन्म दिया।",
       "rigorNoteHi": "100% प्रमाणित विद्युत अभियांत्रिकी व प्रकाशिकी की नींव।",
@@ -3968,7 +4508,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1865 ई.",
+      "authorHi": "जेम्स क्लर्क मैक्सवेल",
+      "scriptHi": "A = a var/b / lān · c = 1/g (μ0 0)",
+      "sourceRefHi": "जेम्स क्लर्क मैक्सवेल, रॉयल सोसाइटी के दार्शनिक लेनदेन 155: 459-512 (1865)",
+      "pageCount": 30,
+      "wordCount": 4393
     },
     {
       "id": "hawking-brief-history",
@@ -4001,7 +4547,7 @@
       "sourceRef": "Stephen Hawking, A Brief History of Time (Bantam, 1988) & Comm. Math. Phys. 43 (1975)",
       "titleHi": "समय का संक्षिप्त इतिहास — ब्लैक होल एवं एन्ट्रॉपी (हॉकिंग)",
       "summaryHi": "ब्लैक होल, ब्रह्मांड विस्तार, समय के ऊष्मागतिकी तीर और हॉकिंग विकिरण को करोड़ों पाठकों तक सरल भाषा में पहुँचाया।",
-      "verseTransHi": "Information capacity scales with boundary surface area, not volume — birth of holography.",
+      "verseTransHi": "सीमा सतह क्षेत्र के साथ सूचना क्षमता पैमाने, वॉल्यूम नहीं - होलोग्राफी का जन्म।",
       "classicalInsightHi": "ब्रह्मांडीय आरंभ, चक्रीयता और समय की सीमा संबंधी प्राचीन प्रश्नों को आधुनिक भौतिकी के साथ पुनः देखता है।",
       "modernLinkHi": "ब्लैक होल ऊष्मागतिकी और आधुनिक होलोग्राफिक क्वांटम गुरुत्व (AdS/CFT) को प्रेरित किया।",
       "rigorNoteHi": "मुख्यधारा सैद्धांतिक खगोल-भौतिकी।",
@@ -4012,7 +4558,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1988 ई.",
+      "authorHi": "स्टीफन हॉकिंग",
+      "scriptHi": "समय की तीर · S = kc3A / 4 5G",
+      "sourceRefHi": "स्टीफन हॉकिंग, टाइम का संक्षिप्त इतिहास (बंतम, 1988) और कॉम। गणित शारीरिक 43 (1975)",
+      "pageCount": 28,
+      "wordCount": 4475
     },
     {
       "id": "west-scale",
@@ -4045,7 +4597,7 @@
       "sourceRef": "Geoffrey West, Scale (Penguin, 2017); West, Brown & Enquist, Science 276 (1997)",
       "titleHi": "स्केल — जीवन और नगरों के सार्वभौमिक नियम",
       "summaryHi": "चूहे से नीली व्हेल तक सभी जीव M^(3/4) नियम का पालन क्यों करते हैं — फ्रैक्टल नेटवर्क ज्यामिति द्वारा जैविक व नगरीय गणित।",
-      "verseTransHi": "Sublinear biological scaling slows aging; superlinear social scaling accelerates cities.",
+      "verseTransHi": "सबलाइनर जैविक स्केलिंग उम्र बढ़ने को धीमा कर देता है; सुपरलीनियर सोशल स्कैलिंग शहरों में तेजी लाती है।",
       "classicalInsightHi": "‘यथा पिण्डे तथा ब्रह्माण्डे’ जैसी स्व-समान सूक्ष्म-विराट संरचना की अंतर्दृष्टि का मात्रात्मक रूप।",
       "modernLinkHi": "जीवविज्ञान, कैंसर वृद्धि, कंपनी आयु और टिकाऊ नगर नियोजन में फ्रैक्टल नेटवर्क का प्रयोग।",
       "rigorNoteHi": "जैविक व नगरीय आँकड़ों पर आधारित सुप्रमाणित स्केलिंग भौतिकी।",
@@ -4056,7 +4608,13 @@
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2017 ई.",
+      "authorHi": "जेफ़्री वेस्ट",
+      "scriptHi": "मेटाबोलिक स्केलिंग · एम ^ (3/4) पावर लॉ",
+      "sourceRefHi": "जेफ़्री वेस्ट, स्केल (Penguin, 2017); पश्चिम, ब्राउन एंड एनक्विस्ट, साइंस 276 (1997)",
+      "pageCount": 29,
+      "wordCount": 4281
     },
     {
       "id": "sapolsky-behave",
@@ -4089,7 +4647,7 @@
       "sourceRef": "Robert Sapolsky, Behave (Penguin, 2017) & Why Zebras Don’t Get Ulcers (2004)",
       "titleHi": "बिहेव एवं तनाव शरीरक्रिया (रॉबर्ट सैपोलस्की)",
       "summaryHi": "मानव व्यवहार को 1 सेकंड पूर्व (न्यूरॉन) से हार्मोन, प्लास्टिसिटी और विकासवाद तक जोड़ता है — दिखाते हुए कि दीर्घकालिक तनाव विवेक को कैसे कुंद करता है।",
-      "verseTransHi": "Chronic stress physically shrinks calm discernment while amplifying threat alarms.",
+      "verseTransHi": "क्रोनिक तनाव शारीरिक रूप से खतरे को बढ़ाते हुए शांत मनोदशा को कम करता है।",
       "classicalInsightHi": "कठोपनिषद् के रथ और पतंजलि के क्लेशों का ठोस आणविक प्रमाण — शांत श्वास व सुरक्षा विवेक लौटाती है।",
       "modernLinkHi": "आधुनिक न्यूरोएंडोक्रिनोलॉजी और तनाव चिकित्सा का आधारस्तंभ।",
       "rigorNoteHi": "दशकों के प्राइमेट और मानव शोध से पूर्णतः प्रमाणित।",
@@ -4100,7 +4658,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1994 / 2017 ई.",
+      "authorHi": "रॉबर्ट सैपोल्स्की",
+      "scriptHi": "Prefrontal ↔ Amygdala ↔ Cortisol",
+      "sourceRefHi": "रॉबर्ट सपोल्स्की, बीहाव (पेनगुइन, 2017) और क्यों ज़ेबरा उलर्स (2004) नहीं प्राप्त करते हैं",
+      "pageCount": 28,
+      "wordCount": 4677
     },
     {
       "id": "dawkins-selfish-gene",
@@ -4133,7 +4697,7 @@
       "sourceRef": "Richard Dawkins, The Selfish Gene (Oxford University Press, 1976)",
       "titleHi": "द सेल्फिश जीन एवं सांस्कृतिक मीम्स (डॉकिन्स)",
       "summaryHi": "विकासवाद को जीव के बजाय जीन-स्तरीय सूचना प्रतिकृति से समझाया — बंधु-चयन से परोपकार और सांस्कृतिक ‘मीम’ की अवधारणा दी।",
-      "verseTransHi": "Information patterns that copy accurately across generations persist.",
+      "verseTransHi": "सूचना पैटर्न जो पीढ़ी के पार सही ढंग से कॉपी करते हैं, जारी रहता है।",
       "classicalInsightHi": "वैदिक मौखिक शाखाओं (घन-पाठ) द्वारा सांस्कृतिक सूचना की लगभग शून्य-उत्परिवर्तन प्रतिकृति से रोचक तुलना।",
       "modernLinkHi": "विकासवादी खेल-सिद्धांत, आनुवंशिकी और डिजिटल सूचना-प्रसार का मुख्य ढाँचा।",
       "rigorNoteHi": "मुख्यधारा विकासवादी सिद्धांत (आज बहु-स्तरीय व एपिजेनेटिक दृष्टिकोणों से समृद्ध)।",
@@ -4144,7 +4708,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "1976 ई.",
+      "authorHi": "रिचर्ड डेविडकिन",
+      "scriptHi": "Replicator · ESS · सूचना lineage",
+      "sourceRefHi": "रिचर्ड डाकिन्स, द सेल्फिश जीन (ऑक्सफोर्ड यूनिवर्सिटी प्रेस, 1976)",
+      "pageCount": 26,
+      "wordCount": 4467
     },
     {
       "id": "rovelli-order-time",
@@ -4187,7 +4757,13 @@
       ],
       "domainHi": "ब्रह्माण्ड विज्ञान एवं भौतिकी",
       "typeHi": "आधुनिक विज्ञान ग्रन्थ",
-      "traditionHi": "आधुनिक विज्ञान"
+      "traditionHi": "आधुनिक विज्ञान",
+      "eraHi": "2018 ई.",
+      "authorHi": "कार्लो रोवेली",
+      "scriptHi": "थर्मल टाइम · एन्ट्रापी · मेमोरी",
+      "sourceRefHi": "कार्लो रोवेली, द ऑर्डर ऑफ टाइम (Riverhead, 2018)",
+      "pageCount": 25,
+      "wordCount": 4532
     },
     {
       "id": "case-zawar-zinc",
@@ -4220,17 +4796,23 @@
       "titleHi": "ज़ावर (राजस्थान) जस्ता आसवन भट्टियाँ",
       "summaryHi": "राजस्थान के ज़ावर में मध्यकालीन भारतीय धातुकर्मियों ने 907 °C पर वाष्पीकृत होने वाले जस्ते को अधोमुखी (downward) मिट्टी के रिटॉर्ट्स में संघनित कर विश्व का प्रथम औद्योगिक जस्ता उत्पादन किया।",
       "verseTransHi": "",
-      "classicalInsightHi": "Applied *tiryak/adhaḥ-pātana* downward distillation from *Rasaratnākara* at true factory scale — producing hundreds of thousands of tons of brass-grade zinc.",
-      "modernLinkHi": "Radiocarbon & archaeological studies by Paul Craddock confirm distillation retorts from c. 9th–12th c. CE scaling massively in 14th–18th c. CE; *Rasaratnasamuccaya* notes stopping when the flame shifts blue to white.",
-      "rigorNoteHi": "100% excavated, radiocarbon-dated, peer-reviewed industrial archaeology.",
+      "classicalInsightHi": "एप्लाइड *tiryak/adhah-patana* सही कारखाने पैमाने पर * Rasaratnakara* से नीचे की ओर आसवन - पीतल ग्रेड जस्ता के हजारों टन का उत्पादन।",
+      "modernLinkHi": "पॉल क्रैडॉक द्वारा रेडियोकार्बन और पुरातात्विक अध्ययन सी से आसवन रिटोर्ट्स की पुष्टि करते हैं। 9th-12th लगभग  सीई 14 वीं-18 वें में बड़े पैमाने पर स्केलिंग सी। ई.; * Rasaratnasamuccaya* नोट जब लौ सफेद करने के लिए नीले रंग में बदल जाता है बंद कर दिया।",
+      "rigorNoteHi": "100% उत्खनन, रेडियोकार्बन-डेटेड, सहकर्मी की समीक्षा औद्योगिक पुरातत्व।",
       "takeawaysHi": [
-        "Invert the geometry when gravity + cooling beat upward vapor escape.",
-        "Process thermodynamics determines industrial feasibility.",
-        "Medieval Rajasthan ran continuous multi-furnace chemical plants."
+        "जब गुरुत्वाकर्षण + शीतलन ने ऊपर की ओर वाष्प भागने को हरा दिया तो ज्यामिति उलटा।",
+        "प्रक्रिया thermodynamics औद्योगिक व्यवहार्यता निर्धारित करता है।",
+        "मध्यकालीन राजस्थान निरंतर बहु-फर्नेस रासायनिक संयंत्रों में भाग लिया।"
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "लगभग 12वीं लगभग ई. → वर्तमान",
+      "authorHi": "पुरातत्व-धातुकर्म (क्रैडॉक, हेगड़े एवं ब्रिटिश संग्रहालय)",
+      "scriptHi": "केस स्टडी · दुनिया का सबसे पुराना औद्योगिक जिंक",
+      "sourceRefHi": "पी.टी. Cradock एट अल। (ब्रिटिश म्यूज़ियम / MSU बड़ौदा), वर्ल्ड पुरातत्व और ASM लैंडमार्क; Rasaratnasamuccaya",
+      "pageCount": 27,
+      "wordCount": 4442
     },
     {
       "id": "case-lothal-dock",
@@ -4272,7 +4854,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "लगभग 2400–1900 ई.पू.",
+      "authorHi": "पुरातात्विक सर्वेक्षण और समुद्री जलविज्ञान",
+      "scriptHi": "केस स्टडी · 2400 बीसीई समुद्री हाइड्रोलिक्स",
+      "sourceRefHi": "एस.आर. राव (ASI उत्खनन 1955-62); Nigam एट अल।, NIO गोवा मरीन फोरामिनिफेरा स्टडी",
+      "pageCount": 27,
+      "wordCount": 5160
     },
     {
       "id": "case-chola-bronze",
@@ -4315,7 +4903,13 @@
       ],
       "domainHi": "नाद एवं स्थापत्य विज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "9th–13वीं लगभग ई.",
+      "authorHi": "सामग्री और ध्वनिक विरासत अध्ययन",
+      "scriptHi": "केस स्टडी · मधुचष्टा निवेश कास्टिंग",
+      "sourceRefHi": "शारदा श्रीनिवासन (NIAS बैंगलोर); मानसरा मधुचिशता विध्याना; ग्रेनाइट संगीत स्तंभ मोडल स्टडी",
+      "pageCount": 26,
+      "wordCount": 4286
     },
     {
       "id": "case-madhava-pi",
@@ -4358,7 +4952,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "लगभग 1400 ई. → 2026 ई.",
+      "authorHi": "कम्प्यूटेशनल बेंचमार्क डोसियर",
+      "scriptHi": "केस स्टडी · न्यूमेरिकल कन्वर्जेंस स्पीडअप",
+      "sourceRefHi": "Yuktibhasha Ch. 6 (Sarma 2008); रॉय, गणित। मैगी 63 (1990) - माधवाचार्य Asymptotic Remainder",
+      "pageCount": 30,
+      "wordCount": 4117
     },
     {
       "id": "case-bakhshali-zero",
@@ -4391,17 +4991,23 @@
       "titleHi": "बख़्शाली पांडुलिपि और ग्वालियर का ‘शून्य’ शिलालेख",
       "summaryHi": "ऑक्सफ़ोर्ड की 2017 व अक्टूबर 2024 की संशोधित रेडियोकार्बन डेटिंग (799–1102 ई.) तथा ग्वालियर मंदिर शिलालेख (876 ई.) में अंकित ‘270’ व ‘50’ से शून्य के विकास की प्रामाणिक कहानी।",
       "verseTransHi": "",
-      "classicalInsightHi": "Documents the visible visual evolution from a solid ink dot (*bindu*) placeholder to the hollow circle `0` used globally today.",
-      "modernLinkHi": "Oxford’s October 2024 revision (799–1102 CE) restored the **876 CE Gwalior stone inscription** as India’s oldest firmly dated written zero glyph alongside Brahmagupta’s 628 CE Ch. 18 rules.",
-      "rigorNoteHi": "Fully peer-reviewed archaeology (note: scholars still debate exact folio layering dates inside Bakhshali between 3rd and 8th–10th c.).",
+      "classicalInsightHi": "एक ठोस स्याही डॉट (*bindu *) प्लेसहोल्डर से खोखले सर्कल `0` के दृश्य विकास को आज विश्व स्तर पर इस्तेमाल किया जाता है।",
+      "modernLinkHi": "ऑक्सफोर्ड के अक्टूबर 2024 संशोधन (799-1102 सीई) ने **876 ई. Gwalior पत्थर शिलालेख को बहाल किया * भारत का सबसे पुराना दृढ़ता से दिनांकित लिखित शून्य ग्लिफ़ ब्रह्मगुप्ता की 628 सीई Ch. 18 नियम।",
+      "rigorNoteHi": "पूरी तरह से सहकर्मी-समीक्षित पुरातत्व (नोट: विद्वान अभी भी 3 और 8 वीं-10वीं सी के बीच बख़्शाली में सटीक फोलियो लेयरिंग तिथियों पर बहस करते हैं।)",
       "takeawaysHi": [
-        "Physical inscriptions + radiocarbon dating ground mathematical history in hard evidence.",
-        "Symbols evolve slowly before abstract rules (*Brahmagupta*) formalize them.",
-        "Intellectual honesty acknowledges scholarly dating ranges openly."
+        "भौतिक शिलालेख + रेडियोकार्बन डेटिंग ग्राउंड गणितीय इतिहास हार्ड साक्ष्य में।",
+        "प्रतीक अमूर्त नियमों (*ब्रह्मगुप्त *) से पहले धीरे विकसित हो जाते हैं।",
+        "बौद्धिक ईमानदारी विद्वानों की डेटिंग रेंज को खुले तौर पर स्वीकार करती है।"
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "876 ई. / लगभग 8th–11वीं लगभग ई.",
+      "authorHi": "ऑक्सफोर्ड रेडियोकार्बन और एपोग्राफिक साक्ष्य",
+      "scriptHi": "Archaeological history of 0",
+      "sourceRefHi": "ऑक्सफोर्ड बोडेलियाई एमएस। संस्क। d. 14 (2017 और अक्टूबर 2024 AMS अद्यतन); ग्वालियर Caturbhuja शिलालेख (876 सीई)",
+      "pageCount": 26,
+      "wordCount": 4465
     },
     {
       "id": "case-chant-mri",
@@ -4434,17 +5040,23 @@
       "titleHi": "संस्कृत कंठस्थीकरण और हिप्पोकैम्पस न्यूरोप्लास्टिसिटी",
       "summaryHi": "NBRC मानेसर में 21 शुक्ल यजुर्वेद पंडितों (10,000+ घंटे मौखिक अभ्यास) के MRI स्कैन में नियंत्रण समूह की तुलना में >10% अधिक ग्रे-मैटर और दाहिने हिप्पोकैम्पस में वृद्धि दर्ज की गई।",
       "verseTransHi": "",
-      "classicalInsightHi": "Examined 21 professionally trained Śukla Yajurveda pandits (7+ years / 10,000+ hours oral training) vs. 21 matched controls at NBRC Manesar, India.",
-      "modernLinkHi": "*NeuroImage* (2016; 131:181–192) reported >10% neocortical gray-matter increase, thicker right hippocampus & temporal cortex, and >1/3 denser cerebellar gray matter.",
-      "rigorNoteHi": "Peer-reviewed MRI study (n = 42)! Note: shows memory-training neuroplasticity rather than magic inherent to Sanskrit phonemes alone — any intensive oral training trains similar circuits.",
+      "classicalInsightHi": "21 पेशेवर प्रशिक्षित शुक्ला याजुर्वेदा पंडितों की परीक्षा (7+ वर्ष / 10,000 + घंटे मौखिक प्रशिक्षण) बनाम भारत के NBRC मानेसर में 21 मिलान नियंत्रण।",
+      "modernLinkHi": "* NeuroImage* (2016; 131:181-192) ने रिपोर्ट की > 10% नवजात ग्रेमाटर वृद्धि, मोटे दाहिने हिप्पोकैम्पस और अस्थायी कॉर्टेक्स।",
+      "rigorNoteHi": "पीयर-समीक्षा MRI अध्ययन (n = 42)! नोट: अकेले संस्कृत फोनमेस के लिए अंतर्निहित जादू की बजाय स्मृति प्रशिक्षण न्यूरोप्लास्टिकिटी दिखाता है - किसी भी गहन मौखिक प्रशिक्षण ट्रेन समान सर्किट।",
       "takeawaysHi": [
-        "Deep retrieval practice physically remodels memory-consolidation brain structures.",
-        "Rhythm + melody + meaning makes vast knowledge retainable without screens.",
-        "Always state control-group caveats when citing exciting neuroscience."
+        "दीप पुनर्प्राप्ति अभ्यास शारीरिक रूप से स्मृति-समायोजन मस्तिष्क संरचनाओं को फिर से तैयार करता है।",
+        "Rhythm + melody + अर्थ स्क्रीन के बिना बनाए रखने योग्य ज्ञान बनाता है।",
+        "रोमांचक तंत्रिका विज्ञान का हवाला देते समय हमेशा राज्य नियंत्रण समूह गुफाएं।"
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "शोध-प्रकरण",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "2016 ई.",
+      "authorHi": "हार्टज़ेल एवं सहकर्मी (न्यूरोइमेज, 2016)",
+      "scriptHi": "केस स्टडी · 'संस्कृत प्रभाव' (MRI)",
+      "sourceRefHi": "Hartzell एट अल., NeuroImage 2016; 131: 181-192 (DOI: 10.1016/j.neuroimage.2015.07.029, NBRC Manesar)",
+      "pageCount": 30,
+      "wordCount": 5149
     },
     {
       "id": "cheat-urdhva-math",
@@ -4477,7 +5089,7 @@
       "sourceRef": "Bhāratī Kṛṣṇa Tīrthajī (1965): Ūrdhva-Tiryagbhyām Polynomial Convolution Identity",
       "titleHi": "ऊर्ध्व-तिर्यग्भ्याम् — किसी भी संख्या का तिर्यक् गुणा",
       "summaryHi": "सीधे + क्रॉस गुणन से किसी भी दो 2-अंकीय संख्या का गुणा एक पंक्ति में बाएँ-से-दाएँ करें — जो बहुपद/FFT कन्वोल्यूशन के समान है।",
-      "verseTransHi": "Vertical left (ac) · Crosswise (ad + bc) · Vertical right (bd) — carry forward cleanly.",
+      "verseTransHi": "ऊर्ध्वाधर बाएं (ac) · क्रॉसवाइज (ad + bc) · वर्टिकल राइट (bd) - साफ रूप से आगे ले जाते हैं।",
       "classicalInsightHi": "3-अंकीय संख्याओं, बहुपदों और त्वरित मानसिक अनुमान पर समान रूप से कार्य करता है।",
       "modernLinkHi": "बहुपद गुणन एवं सिग्नल कन्वोल्यूशन की सटीक बीजगणितीय पहचान।",
       "rigorNoteHi": "100% प्रमाणित सार्वभौमिक अंकगणित विधि — 6th लाइव प्रयोगशाला में अभी आज़माएँ!",
@@ -4488,7 +5100,13 @@
       ],
       "domainHi": "गणित एवं संगणना",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "सार्वकालिक बीजगणित",
+      "authorHi": "वैदिक गणित सूत्र (सामान्य गुणन)",
+      "scriptHi": "धोखा कोड · जनरल कन्वोल्यूशन गुणक",
+      "sourceRefHi": "भारती कृष्ण तिरथाजी (1965): Urdhva-Tiryagbhyam Polynomial Convolution Identity",
+      "pageCount": 29,
+      "wordCount": 5128
     },
     {
       "id": "cheat-pratipaksha",
@@ -4519,9 +5137,9 @@
         "case-dmn-meditation"
       ],
       "sourceRef": "Pātañjala Yoga Sūtra 2.33 × Beck Cognitive Reappraisal (Gross, Psychophysiology 2002)",
-      "titleHi": "प्रतिपक्ष भावना — विचार पुनर्मूल्यांकन सूत्र (CBT)",
+      "titleHi": "प्रतिपक्ष भावना — विचार पुनर्मूल्यांकन सूत्र (संज्ञानात्मक पुनर्निर्माण)",
       "summaryHi": "जब कोई नकारात्मक या क्रोधपूर्ण विचार घेर ले, तो बलपूर्वक लड़ने के बजाय जानबूझकर उसका रचनात्मक प्रति-विचार (प्रतिपक्ष भावना) जगाएँ।",
-      "verseTransHi": "“When disturbed by perverse mental loops, cultivate the counter-perspective.”",
+      "verseTransHi": "\"जब विकृत मानसिक छोरों से परेशान होता है, तो काउंटर- परिप्रेक्ष्य को विकसित करता है।",
       "classicalInsightHi": "विचार को दबाने से वह और तेज लौटता है; रचनात्मक विकल्प ध्यान का प्रवाह मोड़ देता है।",
       "modernLinkHi": "आधुनिक **कॉग्निटिव रिअप्रेज़ल (CBT)** में प्रमाणित: प्रीफ्रंटल कॉर्टेक्स द्वारा एमिग्डाला उत्तेजना घटाता है।",
       "rigorNoteHi": "मनोविज्ञान के सबसे विश्वसनीय भावना-नियमन उपकरणों में से एक।",
@@ -4532,7 +5150,13 @@
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "200 ई.पू. → चिकित्सकीय संज्ञानात्मक पद्धति (CBT)",
+      "authorHi": "पतंजलि × संज्ञानात्मक व्यवहार विज्ञान",
+      "scriptHi": "धोखा कोड · योग सूत्र 2.33 × सीबीटी",
+      "sourceRefHi": "Patanjala Yoga Sutra 2.33 × बेक संज्ञानात्मक Reappraisal (Gros, Psychophysiology 2002)",
+      "pageCount": 34,
+      "wordCount": 4383
     },
     {
       "id": "cheat-catuskoti",
@@ -4575,7 +5199,13 @@
       ],
       "domainHi": "भाषाविज्ञान एवं तर्कशास्त्र",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "वैदिक परंपरा"
+      "traditionHi": "वैदिक परंपरा",
+      "eraHi": "लगभग 200 ई.पू. – 500 ई.",
+      "authorHi": "शास्त्रीय भारतीय चतुष्कोटि एवं स्याद्वाद तर्कशास्त्र",
+      "scriptHi": "धोखा कोड · एंटी-बाइनरी पैराडोक्स सोल्वर",
+      "sourceRefHi": "नागजुना मुलामाध्यामाकारिका और जैन सादवादा सप्ताभांगी (Priest, 2018)",
+      "pageCount": 28,
+      "wordCount": 4551
     },
     {
       "id": "cheat-abhyasa-loop",
@@ -4608,7 +5238,7 @@
       "sourceRef": "Pātañjala Yoga Sūtra 1.14 × K. Anders Ericsson, Psychological Review 100(3): 363–406 (1993)",
       "titleHi": "अभ्यास × डेलिब्रेट प्रैक्टिस सूत्र (1.14)",
       "summaryHi": "निपुणता आकस्मिक झटकों से नहीं आती — पतंजलि का सटीक सूत्र: दीर्घ काल + निरंतरता + सत्कार (पूर्ण सजग सम्मान)।",
-      "verseTransHi": "“Practice becomes unshakeably rooted only when sustained over time, consistently, with earnest attention.”",
+      "verseTransHi": "\"Practice अप्रत्याशित रूप से जड़ित हो जाता है जब समय के साथ निरंतर, लगातार कमाए हुए ध्यान दिया गया।",
       "classicalInsightHi": "बिना ध्यान व आदर (सत्कार) के मशीनी दोहराव जड़ता लाता है, दक्षता नहीं।",
       "modernLinkHi": "एंडर्स एरिक्सन के **डेलिब्रेट प्रैक्टिस** (सीमा-विस्तार + त्वरित त्रुटि सुधार + नियमितता) के हूबहू समान।",
       "rigorNoteHi": "संगीत, गणित, कोडिंग और खेल कौशल निर्माण का स्वर्ण-मानक सूत्र।",
@@ -4619,7 +5249,13 @@
       ],
       "domainHi": "नीति एवं प्रणाली विज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "शास्त्रीय → संज्ञानात्मक विज्ञान",
+      "authorHi": "महर्षि पतंजलि × एंडर्स एरिक्सन",
+      "scriptHi": "धोखा कोड · योग सूत्र 1.14 × एरिक्सन",
+      "sourceRefHi": "पटनाजाला योग सूत्र 1.14 × के एंडर्स एरिक्सन, मनोवैज्ञानिक समीक्षा 100 (3): 363-406 (1993)",
+      "pageCount": 30,
+      "wordCount": 3258
     },
     {
       "id": "cheat-ultradian-90",
@@ -4662,7 +5298,13 @@
       ],
       "domainHi": "आयुर्वेद एवं जीवविज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "निद्रा एवं एकाग्रता शरीर-क्रिया",
+      "authorHi": "शास्त्रीय मुहूर्त × क्लेटमैन चक्र (BRAC)",
+      "scriptHi": "धोखा कोड · प्राकृतिक फोकस वेव",
+      "sourceRefHi": "वैदिक मुहूर्त (48 मिनट) × नथानील क्लेटन BRAC 90-मिन अल्ट्राडियन साइकिल",
+      "pageCount": 28,
+      "wordCount": 2377
     },
     {
       "id": "cheat-pratyahara-gate",
@@ -4695,7 +5337,7 @@
       "sourceRef": "Yoga Sūtra 2.54 × Sophie Leroy, Org. Behav. Hum. Decis. Process. 109 (2009)",
       "titleHi": "प्रत्याहार — अटेंशन रेज़िड्यू (ध्यान-अवशेष) सुरक्षा",
       "summaryHi": "हर त्वरित नोटिफिकेशन जाँच 15–23 मिनट का ‘ध्यान-अवशेष’ छोड़ती है। प्रत्याहार का अर्थ गहन सृजन से पहले अनावश्यक संवेदी द्वार बंद करना है।",
-      "verseTransHi": "“When senses disengage from random external triggers, scattered energy returns home to clarity.”",
+      "verseTransHi": "\"जब बेतरतीब बाहरी ट्रिगर्स से इंकार करता है, तो बिखरे हुए ऊर्जा स्पष्टता के लिए घर लौट आती हैं।",
       "classicalInsightHi": "इच्छाशक्ति के टूटने की प्रतीक्षा किए बिना इंद्रिय-सीमा पर ही ध्यान की रक्षा की जाती है।",
       "modernLinkHi": "सोफी लेरॉय के अटेंशन रेज़िड्यू शोध और डीप वर्क पर्यावरण-नियंत्रण से सुसंगत।",
       "rigorNoteHi": "संगठनात्मक मनोविज्ञान व संज्ञानात्मक भार अध्ययनों में प्रत्यक्ष प्रमाणित।",
@@ -4706,7 +5348,13 @@
       ],
       "domainHi": "चेतना एवं मनोविज्ञान",
       "typeHi": "प्रयोगात्मक सूत्र",
-      "traditionHi": "समन्वय सेतु"
+      "traditionHi": "समन्वय सेतु",
+      "eraHi": "अवधान विज्ञान",
+      "authorHi": "पतंजलि योगसूत्र × संज्ञानात्मक अवधान विज्ञान",
+      "scriptHi": "धोखा कोड · संवेदी गेट प्रोटोकॉल",
+      "sourceRefHi": "योग सूत्र 2.54 × सोफी लेरोय, ऑर्ग। बीव ह्यूम दिसम्बर प्रक्रिया। 109 (2009)",
+      "pageCount": 27,
+      "wordCount": 4274
     }
   ],
   "bridges": [
@@ -4726,7 +5374,8 @@
       "modernHi": "भौतिकी के संरक्षण नियम (नोएथर प्रमेय)",
       "vedicDescHi": "ऋग्वेद के आरंभिक स्तर में ‘ऋत’ उस गतिशील, स्व-संगत व्यवस्था का नाम है जो ग्रहों, ऋतुओं, प्रकाश और नैतिक संतुलन को संचालित करती है।",
       "modernDescHi": "आधुनिक विज्ञान की इस मूल मान्यता के समानांतर है कि प्रकृति समय-अपरिवर्ती सममितियों (नोएथर प्रमेय: ऊर्जा, संवेग संरक्षण) का पालन करती है।",
-      "limitHi": "ऋत भौतिक नियमितता के साथ नैतिक सामंजस्य को जोड़ता है, जबकि आधुनिक भौतिकी वर्णनात्मक नियमों को मानवीय नैतिकता से अलग रखती है।"
+      "limitHi": "ऋत भौतिक नियमितता के साथ नैतिक सामंजस्य को जोड़ता है, जबकि आधुनिक भौतिकी वर्णनात्मक नियमों को मानवीय नैतिकता से अलग रखती है।",
+      "sourceHi": "रेजिवेडा (1.164, 10.190)"
     },
     {
       "id": "shunya",
@@ -4744,7 +5393,8 @@
       "modernHi": "योज्य तत्समक (0), मूल अवस्था एवं डिजिटल बिट",
       "vedicDescHi": "अंकगणितीय शून्य (स्थान-मान प्रणाली की आधारशिला) और दार्शनिक शून्यता (स्वभाव-रहित अंतःनिर्भरता) दोनों का द्योतक।",
       "modernDescHi": "बीजगणितीय तत्समक 0, निर्देशांक मूल बिंदु, क्वांटम न्यूनतम ऊर्जा अवस्था और प्रत्येक कंप्यूटर बिट की 0 अवस्था का प्रत्यक्ष आधार।",
-      "limitHi": "गणितीय शून्य को भौतिक ‘पूर्ण अभाव’ न समझें — क्वांटम निर्वात में भी क्षेत्र-उतार-चढ़ाव विद्यमान रहते हैं।"
+      "limitHi": "गणितीय शून्य को भौतिक ‘पूर्ण अभाव’ न समझें — क्वांटम निर्वात में भी क्षेत्र-उतार-चढ़ाव विद्यमान रहते हैं।",
+      "sourceHi": "पिंगला, ब्रह्मगुप्ता (628 सीई), नागर्जुन"
     },
     {
       "id": "akasha",
@@ -4762,7 +5412,8 @@
       "modernHi": "दिक्-काल (Spacetime) एवं क्वांटम क्षेत्र",
       "vedicDescHi": "पंचमहाभूतों में सूक्ष्म और सर्वव्यापी तत्व, जो समस्त विस्तार को स्थान देता है और परंपरागत रूप से शब्द (ध्वनि) से संबद्ध है।",
       "modernDescHi": "सतत दिक्-काल ज्यामिति अथवा क्वांटम क्षेत्रों का काव्यात्मक सादृश्य, जिनकी स्थानीय उत्तेजना कणों और तरंगों के रूप में प्रकट होती है।",
-      "limitHi": "आकाश 19वीं सदी का खण्डित ‘ल्यूमिनिफेरस ईथर’ नहीं है, न ही विज्ञान ‘आकाशिक रिकॉर्ड्स’ जैसे दावों की पुष्टि करता है।"
+      "limitHi": "आकाश 19वीं सदी का खण्डित ‘ल्यूमिनिफेरस ईथर’ नहीं है, न ही विज्ञान ‘आकाशिक रिकॉर्ड्स’ जैसे दावों की पुष्टि करता है।",
+      "sourceHi": "चंदोग्या उपनिषद, वैशासिक सुत्र"
     },
     {
       "id": "prana",
@@ -4780,7 +5431,8 @@
       "modernHi": "जैव-ऊर्जा (ATP), श्वसन एवं स्वायत्त तंत्रिका तंत्र",
       "vedicDescHi": "अंतर्ग्रहण, निष्कासन, पाचन-वितरण, परिसंचरण और संज्ञानात्मक उत्थान को नियंत्रित करने वाले पांच कार्यात्मक प्रवाह।",
       "modernDescHi": "कोशिकीय श्वसन द्वारा ATP ऊर्जा रूपांतरण, चयापचय संतुलन और वेगस तंत्रिका (HRV) नियमन से कार्यात्मक मेल खाता है।",
-      "limitHi": "जैव-रसायन और जैव-विद्युत से परे किसी रहस्यमय ‘प्राण-द्रव्य’ का प्रयोगशाला में प्रमाण नहीं है; यह एक तंत्र-प्रणाली संज्ञा है।"
+      "limitHi": "जैव-रसायन और जैव-विद्युत से परे किसी रहस्यमय ‘प्राण-द्रव्य’ का प्रयोगशाला में प्रमाण नहीं है; यह एक तंत्र-प्रणाली संज्ञा है।",
+      "sourceHi": "प्रश्न उपनिषद, योग सूत्र, काराका Samhita"
     },
     {
       "id": "maya",
@@ -4798,7 +5450,8 @@
       "modernHi": "प्रिडिक्टिव प्रोसेसिंग एवं संवेदी इंटरफ़ेस",
       "vedicDescHi": "‘मा’ धातु (मापना) से व्युत्पन्न: वह अनुभवात्मक ढाँचा जो अखंड वास्तविकता को सीमित नामों, सीमाओं और आकारों में बाँटकर दिखाता है।",
       "modernDescHi": "मस्तिष्क विज्ञान की ‘प्रिडिक्टिव कोडिंग’ और इंटरफ़ेस थ्योरी से गहरा साम्य — मस्तिष्क कच्ची वास्तविकता नहीं, उपयोगी संकुचित मॉडल दिखाता है।",
-      "limitHi": "‘इंटरफ़ेस’ होने का अर्थ यह नहीं कि गुरुत्वाकर्षण या भौतिक परिणाम काल्पनिक हो जाते हैं।"
+      "limitHi": "‘इंटरफ़ेस’ होने का अर्थ यह नहीं कि गुरुत्वाकर्षण या भौतिक परिणाम काल्पनिक हो जाते हैं।",
+      "sourceHi": "श्वेताश्वतर उपनिषद, Advaita वेदांत"
     },
     {
       "id": "sphota",
@@ -4816,7 +5469,8 @@
       "modernHi": "संदर्भ एम्बेडिंग एवं सेल्फ़-अटेंशन",
       "vedicDescHi": "भर्तृहरि का सिद्धांत कि पूरे वाक्य का अर्थ एक समग्र इकाई के रूप में मन में चमकता है, न कि केवल टुकड़े-टुकड़े शब्दों को जोड़ने से।",
       "modernDescHi": "आधुनिक न्यूरोलिंग्विस्टिक्स और ट्रांसफॉर्मर एआई की सेल्फ़-अटेंशन प्रणाली से अद्भुत समानता जहाँ पूरा संदर्भ हर शब्द का अर्थ तय करता है।",
-      "limitHi": "भाषा-बोध का दार्शनिक सिद्धांत — यह दावा नहीं कि भर्तृहरि ने मैट्रिक्स गणित लिखा था।"
+      "limitHi": "भाषा-बोध का दार्शनिक सिद्धांत — यह दावा नहीं कि भर्तृहरि ने मैट्रिक्स गणित लिखा था।",
+      "sourceHi": "भारती के वाक्यपाडिया (c.) 5th c. सीई"
     },
     {
       "id": "samskara",
@@ -4834,7 +5488,8 @@
       "modernHi": "सिनैप्टिक प्लास्टिसिटी एवं बेज़ियन प्रायर",
       "vedicDescHi": "प्रत्येक दोहराया गया विचार या कर्म मन में एक सूक्ष्म लीक छोड़ता है, जो भविष्य में उसी प्रवृत्ति को स्वतः दोहराना आसान बना देता है।",
       "modernDescHi": "हेब्बियन लर्निंग (“साथ जलने वाले न्यूरॉन्स जुड़ जाते हैं”), बेसल गैंग्लिया आदतों और बेज़ियन प्रायर भार के समान।",
-      "limitHi": "व्यवहारिक प्लास्टिसिटी का साम्य अत्यंत सटीक है; पूर्वजन्म-संबंधी मान्यताएँ आध्यात्मिक विश्वास के क्षेत्र में हैं।"
+      "limitHi": "व्यवहारिक प्लास्टिसिटी का साम्य अत्यंत सटीक है; पूर्वजन्म-संबंधी मान्यताएँ आध्यात्मिक विश्वास के क्षेत्र में हैं।",
+      "sourceHi": "योग सूत्र (3.9-18), सामख्या"
     },
     {
       "id": "dharma",
@@ -4852,7 +5507,8 @@
       "modernHi": "होमियोस्टैसिस एवं प्रणाली-स्थिरता",
       "vedicDescHi": "‘धृ’ धातु (धारण करना) से: वह आंतरिक नियम या उत्तरदायित्व जो किसी जीव, पारिस्थितिकी या समाज को संकट में भी सुसंगत बनाए रखता है।",
       "modernDescHi": "जीवविज्ञान में समस्थिति (Homeostasis) और जटिल संस्थानों में सुसंगत प्रोत्साहन-डिज़ाइन से वैचारिक रूप से जुड़ता है।",
-      "limitHi": "संदर्भ-सापेक्ष नैतिक विवेक की माँग करने वाला सिद्धांत — कोई एकल गणितीय समीकरण नहीं।"
+      "limitHi": "संदर्भ-सापेक्ष नैतिक विवेक की माँग करने वाला सिद्धांत — कोई एकल गणितीय समीकरण नहीं।",
+      "sourceHi": "वैशासिक, महाभारत, गीता"
     },
     {
       "id": "karma",
@@ -4870,7 +5526,8 @@
       "modernHi": "कारण-कार्य गतिशीलता एवं चक्रवृद्धि परिणाम",
       "vedicDescHi": "प्रत्येक सोद्देश्य कर्म कारण-परिणाम की एक शृंखला आरंभ करता है, जो भविष्य की क्षमता और परिस्थितियों को आकार देती है।",
       "modernDescHi": "सिस्टम साइंस के फीडबैक लूप, रीइन्फोर्समेंट लर्निंग के दीर्घकालिक प्रतिफल और आदतों के चक्रवृद्धि प्रभाव से मेल खाता है।",
-      "limitHi": "अप्रमेय परलौकिक लेखा-जोखा के बजाय प्रत्यक्ष व्यवहारिक एवं पारिस्थितिक परिणामों पर केंद्रित रहना वैज्ञानिक दृष्टि से उपयोगी है।"
+      "limitHi": "अप्रमेय परलौकिक लेखा-जोखा के बजाय प्रत्यक्ष व्यवहारिक एवं पारिस्थितिक परिणामों पर केंद्रित रहना वैज्ञानिक दृष्टि से उपयोगी है।",
+      "sourceHi": "Brihadaranyaka, Bhagavad गीता, योग सूत्र"
     },
     {
       "id": "agni",
@@ -4888,7 +5545,8 @@
       "modernHi": "जैव-ऊर्जा विज्ञान एवं एंजाइम ताप-नियमन",
       "vedicDescHi": "ऋग्वेद का प्रथम शब्द: कच्चे ईंधन को प्रकाश, ऊष्मा, पाचन और बौद्धिक स्पष्टता में बदलने वाला सार्वभौमिक रूपांतरक।",
       "modernDescHi": "माइटोकॉन्ड्रिया में ATP ऑक्सीकरण, एंजाइमेटिक पाचन और मेटाबॉलिक लचीलेपन का कार्यात्मक प्रतीक।",
-      "limitHi": "रासायनिक ऊर्जा रूपांतरण की काव्यात्मक संज्ञा — शरीर के भीतर कोई वास्तविक भौतिक अग्नि-ज्वाला नहीं।"
+      "limitHi": "रासायनिक ऊर्जा रूपांतरण की काव्यात्मक संज्ञा — शरीर के भीतर कोई वास्तविक भौतिक अग्नि-ज्वाला नहीं।",
+      "sourceHi": "रीगावेडा 1.1, कारका संहिता"
     },
     {
       "id": "spanda",
@@ -4906,7 +5564,8 @@
       "modernHi": "हार्मोनिक दोलक, तरंगें एवं मस्तिष्क लय",
       "vedicDescHi": "यथार्थ जड़ स्थिर पिंड नहीं, बल्कि निश्चलता और अभिव्यक्ति के बीच एक निरंतर सूक्ष्म स्पंदन (स्पन्द) है।",
       "modernDescHi": "सार्वभौमिक तरंग यांत्रिकी: क्वांटम दोलक, विद्युत-चुंबकीय तरंगें और अल्फा/थीटा तंत्रिका दोलनों के समानांतर।",
-      "limitHi": "दार्शनिक काव्यात्मक शब्द — इसका व्यावसायिक ‘फ्रीक्वेंसी बढ़ाने’ जैसे छद्म-वैज्ञानिक नारों से कोई संबंध नहीं।"
+      "limitHi": "दार्शनिक काव्यात्मक शब्द — इसका व्यावसायिक ‘फ्रीक्वेंसी बढ़ाने’ जैसे छद्म-वैज्ञानिक नारों से कोई संबंध नहीं।",
+      "sourceHi": "Spanda Karika & Samavedic Acoustics"
     },
     {
       "id": "sankalpa",
@@ -4924,7 +5583,8 @@
       "modernHi": "इम्प्लीमेंटेशन इंटेंशन एवं लक्ष्य-निर्धारण",
       "vedicDescHi": "शांत स्पष्टता में लिया गया वर्तमान-काल का संक्षिप्त निश्चय, जो बिखरे आवेगों को एक दिशा में केंद्रित करता है।",
       "modernDescHi": "पीटर गोल्वित्ज़र के ‘इम्प्लीमेंटेशन इंटेंशन’ (यदि X स्थिति आए, तो मैं Y करूँगा) के समान, जो लक्ष्य पूर्ति की संभावना दोगुनी करता है।",
-      "limitHi": "व्यवहारिक संकेत-योजना द्वारा कार्य करता है, बिना परिश्रम के जादुई सिद्धि द्वारा नहीं।"
+      "limitHi": "व्यवहारिक संकेत-योजना द्वारा कार्य करता है, बिना परिश्रम के जादुई सिद्धि द्वारा नहीं।",
+      "sourceHi": "चंदोग्या उपनिषद, योग निद्रा"
     },
     {
       "id": "kala",
@@ -4942,7 +5602,8 @@
       "modernHi": "एन्ट्रॉपी तीर, सर्कैडियन घड़ी एवं सापेक्षता",
       "vedicDescHi": "समय को जैविक लय (ऋतु, मुहूर्त) तथा परिवर्तन की सापेक्ष माप — दोनों रूपों में देखता है।",
       "modernDescHi": "सापेक्षिक निजी समय, ऊष्मागतिकी के एन्ट्रॉपी तीर और आणविक जैविक घड़ियों से जुड़ता है।",
-      "limitHi": "पौराणिक युग-कालचक्र साहित्यिक प्रतीक हैं, रेडियोधर्मी भूवैज्ञानिक काल-निर्धारण नहीं।"
+      "limitHi": "पौराणिक युग-कालचक्र साहित्यिक प्रतीक हैं, रेडियोधर्मी भूवैज्ञानिक काल-निर्धारण नहीं।",
+      "sourceHi": "अथर्ववेद (Kala Sukta 19.53), वैशेषिक, रोवेली"
     },
     {
       "id": "sutra",
@@ -4960,7 +5621,8 @@
       "modernHi": "कोल्मोगोरोव जटिलता एवं लॉसलेस संपीड़न",
       "vedicDescHi": "शब्दशः अर्थ ‘धागा’: प्रत्येक अनावश्यक अक्षर को हटाकर अधिकतम अर्थ समेटने वाला सूत्र, जो व्याख्या से पुनः पूर्ण रूप ले लेता है।",
       "modernDescHi": "कोल्मोगोरोव जटिलता (किसी ज्ञान-समुच्चय को उत्पन्न करने वाला सबसे छोटा प्रोग्राम) का प्रत्यक्ष भारतीय रूप।",
-      "limitHi": "स्पष्ट भाष्य/डिकोडर के बिना अत्यधिक संक्षिप्तता अस्पष्ट भी हो सकती है।"
+      "limitHi": "स्पष्ट भाष्य/डिकोडर के बिना अत्यधिक संक्षिप्तता अस्पष्ट भी हो सकती है।",
+      "sourceHi": "पाणजाली, शुल्बा परंपरा"
     }
   ],
   "paths": [

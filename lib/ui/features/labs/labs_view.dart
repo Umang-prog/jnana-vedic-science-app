@@ -7,6 +7,7 @@ import '../../../domain/models/knowledge_models.dart';
 import '../../core/l10n/jnana_strings.dart';
 import '../../core/theme/jnana_theme.dart';
 import '../../core/widgets/celestial_painter.dart';
+import '../../core/widgets/fluid_motion.dart';
 import '../../core/widgets/language_pill.dart';
 import '../../core/widgets/rich_prose.dart';
 import '../reader/folio_reader_screen.dart';
@@ -116,7 +117,7 @@ class _LabsViewState extends State<LabsView> {
     }
     return (
       JnanaStrings.t(lang, 'वात ब्राह्म-स्वप्न', 'Vāta Dream'),
-      JnanaStrings.t(lang, 'REM स्मृति समेकन · उषाकाल पूर्व', 'REM memory weaving · pre-dawn'),
+      JnanaStrings.t(lang, 'अवचेतन स्मृति समेकन · उषाकाल पूर्व', 'REM memory weaving · pre-dawn'),
       JnanaColors.teal
     );
   }
@@ -151,8 +152,9 @@ class _LabsViewState extends State<LabsView> {
     // Pingala binary calc
     final pv = _pingala.round();
     final bin = pv.toRadixString(2).padLeft(8, '0');
-    final meter = bin.split('').map((c) => c == '0' ? 'L' : 'G').join('·');
-    final skt = bin.split('').map((c) => c == '0' ? 'ल' : 'ग').join(' ');
+    final meter = bin.split('').map((c) => c == '0' ? 'ल' : 'ग').join('·');
+    final meterEn = bin.split('').map((c) => c == '0' ? 'L' : 'G').join('·');
+    final skt = bin.split('').map((c) => c == '0' ? 'लघु' : 'गुरु').join(' · ');
 
     // Sulba sqrt(2) steps
     final sulbaVals = <(String label, double value)>[
@@ -172,190 +174,212 @@ class _LabsViewState extends State<LabsView> {
         controller: widget.scrollController,
         padding: EdgeInsets.fromLTRB(hPad, 14, hPad, JnanaLayout.bottomNavClearance(context)),
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      JnanaStrings.labsOverline(lang),
-                      style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.3),
-                    ),
-                    Text(
-                      JnanaStrings.t(lang, 'सूत्र व जीवंत प्रयोगशालाएँ', 'Cheat Codes & Labs'),
-                      style: textTheme.headlineMedium?.copyWith(fontSize: 22),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              LanguagePillBar(store: store, compact: true),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            JnanaStrings.t(
-              lang,
-              'वैदिक गणित व प्राणायाम प्रयोगों को प्रत्यक्ष जांचें और मुख्य सूत्र कॉपी करें।',
-              'Test Vedic algorithms & physiological rhythms live, then copy any distilled cheat code.',
-            ),
-            style: textTheme.bodyMedium,
-          ),
-          const SizedBox(height: 18),
-
-          // LAB 1: Resonance Breath Orb
-          _LabCard(
-            badge: JnanaStrings.t(lang, 'श्वसन प्रयोग', 'LIVE BREATH LAB'),
-            badgeBg: JnanaColors.sageSoft,
-            badgeFg: JnanaColors.sage,
-            title: JnanaStrings.t(lang, 'समलय प्राणायाम (0.09 Hz HRV)', 'Coherent Prāṇāyāma Orb'),
-            subtitle: JnanaStrings.t(
-              lang,
-              '5.5 सेकंड नासिका पूरक · 5.5 सेकंड शांत रेचक (~5.5 श्वास/मिनट लय)।',
-              '5.5s nasal inhale · 5.5s smooth exhale (~5.5 bpm HRV resonance).',
-            ),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 96,
-                  height: 96,
-                  child: Center(
-                    child: AnimatedScale(
-                      scale: !_breathActive ? 0.92 : (_inhaling ? 1.15 : 0.72),
-                      duration: Duration(milliseconds: _breathActive ? 5400 : 400),
-                      curve: Curves.easeInOut,
-                      child: Container(
-                        width: 76,
-                        height: 76,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [
-                              JnanaColors.teal.withValues(alpha: 0.45),
-                              JnanaColors.teal.withValues(alpha: 0.08),
-                            ],
-                          ),
-                          border: Border.all(color: JnanaColors.teal, width: 2),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          _remain.toStringAsFixed(1),
-                          style: const TextStyle(
-                            fontFamily: JnanaFonts.mono,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: JnanaColors.textPrimary,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        !_breathActive
-                            ? JnanaStrings.t(lang, 'लय के लिए तैयार', 'Ready to sync')
-                            : (_inhaling
-                                ? JnanaStrings.t(lang, 'धीरे श्वास भरें (पूरक)', 'Inhale softly')
-                                : JnanaStrings.t(lang, 'पूर्ण श्वास छोड़ें (रेचक)', 'Exhale completely')),
-                        style: textTheme.titleLarge?.copyWith(fontSize: 17),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        !_breathActive
-                            ? JnanaStrings.t(
-                                lang,
-                                '3 मिनट में वेगस तंत्रिका शांत होती है।',
-                                'Activates vagal parasympathetic calm within 3 minutes.',
-                              )
-                            : (_inhaling
-                                ? JnanaStrings.t(lang, 'पसलियों और उदर में सहज विस्तार होने दें।', 'Breathe gently into your ribs & belly.')
-                                : JnanaStrings.t(lang, 'कंधों और जबड़े को शिथिल करें।', 'Drop your jaw and shoulders.')),
-                        style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
-                      ),
-                      const SizedBox(height: 10),
-                      FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: _breathActive ? JnanaColors.surfaceRaised : JnanaColors.teal,
-                          foregroundColor: _breathActive ? JnanaColors.textPrimary : const Color(0xFF071616),
-                        ),
-                        onPressed: _toggleBreath,
-                        icon: Icon(_breathActive ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 18),
-                        label: Text(
-                          _breathActive
-                              ? JnanaStrings.t(lang, 'रोकें', 'Stop Pacer')
-                              : JnanaStrings.t(lang, 'प्रारंभ करें', 'Start Pacer'),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 14),
-
-          // LAB 2: Tridosha 24h Solar Clock
-          _LabCard(
-            badge: JnanaStrings.t(lang, 'जैव-घड़ी प्रयोग', 'CIRCADIAN LAB'),
-            badgeBg: JnanaColors.goldSoft,
-            badgeFg: JnanaColors.gold,
-            title: JnanaStrings.t(lang, 'त्रिदोष × 24-घंटे जैविक सौर चक्र', 'Tridoṣa × Circadian Solar Wheel'),
-            subtitle: JnanaStrings.t(
-              lang,
-              'स्लाइडर चलाकर आयुर्वेदिक कालखंड और आधुनिक क्रोनोबायोलॉजी देखें।',
-              'Slide across 24 hours to align Āyurvedic blocks with biology.',
-            ),
+          FluidEntrance(
+            offsetY: 10,
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      width: 100,
-                      height: 100,
-                      child: CustomPaint(painter: SolarClockPainter(_solarHour)),
-                    ),
-                    const SizedBox(width: 14),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${_solarHour.floor().toString().padLeft(2, '0')}:${((_solarHour % 1) * 60).round().toString().padLeft(2, '0')}',
-                            style: const TextStyle(
-                              fontFamily: JnanaFonts.mono,
-                              fontSize: 21,
-                              fontWeight: FontWeight.w700,
-                              color: JnanaColors.gold,
-                            ),
+                            JnanaStrings.labsOverline(lang),
+                            style: textTheme.labelSmall?.copyWith(color: JnanaColors.gold, letterSpacing: 1.3),
                           ),
-                          const SizedBox(height: 2),
                           Text(
-                            phase.$1,
-                            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: phase.$3),
+                            JnanaStrings.t(lang, 'सूत्र व जीवंत प्रयोगशालाएँ', 'Cheat Codes & Labs'),
+                            style: textTheme.headlineMedium?.copyWith(fontSize: 22),
                           ),
-                          const SizedBox(height: 4),
-                          Text(phase.$2, style: textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
                         ],
                       ),
                     ),
+                    const SizedBox(width: 8),
+                    LanguagePillBar(store: store, compact: true),
                   ],
                 ),
-                Slider(
-                  value: _solarHour,
-                  min: 0,
-                  max: 23.9,
-                  divisions: 48,
-                  activeColor: phase.$3,
-                  onChanged: (v) => setState(() => _solarHour = v),
+                const SizedBox(height: 6),
+                Text(
+                  JnanaStrings.t(
+                    lang,
+                    'वैदिक गणित व प्राणायाम प्रयोगों को प्रत्यक्ष जांचें और मुख्य सूत्र कॉपी करें।',
+                    'Test Vedic algorithms & physiological rhythms live, then copy any distilled cheat code.',
+                  ),
+                  style: textTheme.bodyMedium,
                 ),
               ],
+            ),
+          ),
+          const SizedBox(height: 18),
+
+          // LAB 1: Resonance Breath Orb
+          FluidEntrance(
+            delayIndex: 1,
+            child: _LabCard(
+              badge: JnanaStrings.t(lang, 'श्वसन प्रयोग', 'LIVE BREATH LAB'),
+              badgeBg: JnanaColors.sageSoft,
+              badgeFg: JnanaColors.sage,
+              title: JnanaStrings.t(lang, 'समलय प्राणायाम (0.09 हर्ट्ज़ हृदय-लय)', 'Coherent Prāṇāyāma Orb'),
+              subtitle: JnanaStrings.t(
+                lang,
+                '5.5 सेकंड नासिका पूरक · 5.5 सेकंड शांत रेचक (~5.5 श्वास/मिनट लय)।',
+                '5.5s nasal inhale · 5.5s smooth exhale (~5.5 bpm HRV resonance).',
+              ),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 96,
+                    height: 96,
+                    child: Center(
+                      child: AnimatedScale(
+                        scale: !_breathActive ? 0.92 : (_inhaling ? 1.18 : 0.72),
+                        duration: Duration(milliseconds: _breathActive ? 5400 : 400),
+                        curve: Curves.easeInOutSine,
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 500),
+                          width: 76,
+                          height: 76,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: JnanaColors.teal.withValues(alpha: _breathActive ? 0.36 : 0.14),
+                                blurRadius: _breathActive ? 22 : 10,
+                                spreadRadius: _breathActive ? 4 : 0,
+                              ),
+                            ],
+                            gradient: RadialGradient(
+                              colors: [
+                                JnanaColors.teal.withValues(alpha: 0.48),
+                                JnanaColors.teal.withValues(alpha: 0.08),
+                              ],
+                            ),
+                            border: Border.all(color: JnanaColors.teal, width: 2),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            _remain.toStringAsFixed(1),
+                            style: const TextStyle(
+                              fontFamily: JnanaFonts.mono,
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: JnanaColors.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          !_breathActive
+                              ? JnanaStrings.t(lang, 'लय के लिए तैयार', 'Ready to sync')
+                              : (_inhaling
+                                  ? JnanaStrings.t(lang, 'धीरे श्वास भरें (पूरक)', 'Inhale softly')
+                                  : JnanaStrings.t(lang, 'पूर्ण श्वास छोड़ें (रेचक)', 'Exhale completely')),
+                          style: textTheme.titleLarge?.copyWith(fontSize: 17),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          !_breathActive
+                              ? JnanaStrings.t(
+                                  lang,
+                                  '3 मिनट में वेगस तंत्रिका शांत होती है।',
+                                  'Activates vagal parasympathetic calm within 3 minutes.',
+                                )
+                              : (_inhaling
+                                  ? JnanaStrings.t(lang, 'पसलियों और उदर में सहज विस्तार होने दें।', 'Breathe gently into your ribs & belly.')
+                                  : JnanaStrings.t(lang, 'कंधों और जबड़े को शिथिल करें।', 'Drop your jaw and shoulders.')),
+                          style: textTheme.bodyMedium?.copyWith(fontSize: 12.5),
+                        ),
+                        const SizedBox(height: 10),
+                        FilledButton.icon(
+                          style: FilledButton.styleFrom(
+                            backgroundColor: _breathActive ? JnanaColors.surfaceRaised : JnanaColors.teal,
+                            foregroundColor: _breathActive ? JnanaColors.textPrimary : const Color(0xFF071616),
+                          ),
+                          onPressed: _toggleBreath,
+                          icon: Icon(_breathActive ? Icons.pause_rounded : Icons.play_arrow_rounded, size: 18),
+                          label: Text(
+                            _breathActive
+                                ? JnanaStrings.t(lang, 'रोकें', 'Stop Pacer')
+                                : JnanaStrings.t(lang, 'प्रारंभ करें', 'Start Pacer'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 14),
+
+          // LAB 2: Tridosha 24h Solar Clock
+          FluidEntrance(
+            delayIndex: 2,
+            child: _LabCard(
+              badge: JnanaStrings.t(lang, 'जैव-घड़ी प्रयोग', 'CIRCADIAN LAB'),
+              badgeBg: JnanaColors.goldSoft,
+              badgeFg: JnanaColors.gold,
+              title: JnanaStrings.t(lang, 'त्रिदोष × 24-घंटे जैविक सौर चक्र', 'Tridoṣa × Circadian Solar Wheel'),
+              subtitle: JnanaStrings.t(
+                lang,
+                'स्लाइडर चलाकर आयुर्वेदिक कालखंड और आधुनिक जैविक घड़ी देखें।',
+                'Slide across 24 hours to align Āyurvedic blocks with biology.',
+              ),
+              child: Column(
+                children: [
+                  Row(
+                    children: [
+                      SizedBox(
+                        width: 100,
+                        height: 100,
+                        child: CustomPaint(painter: SolarClockPainter(_solarHour)),
+                      ),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${_solarHour.floor().toString().padLeft(2, '0')}:${((_solarHour % 1) * 60).round().toString().padLeft(2, '0')}',
+                              style: const TextStyle(
+                                fontFamily: JnanaFonts.mono,
+                                fontSize: 21,
+                                fontWeight: FontWeight.w700,
+                                color: JnanaColors.gold,
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              phase.$1,
+                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: phase.$3),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(phase.$2, style: textTheme.bodyMedium?.copyWith(fontSize: 12.5)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  Slider(
+                    value: _solarHour,
+                    min: 0,
+                    max: 23.9,
+                    divisions: 48,
+                    activeColor: phase.$3,
+                    onChanged: (v) => setState(() => _solarHour = v),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 14),
@@ -368,7 +392,7 @@ class _LabsViewState extends State<LabsView> {
             title: JnanaStrings.t(lang, 'ऊर्ध्व-तिर्यग्भ्याम् गुणन (2-अंक)', 'Ūrdhva-Tiryagbhyām (Any 2-Digit)'),
             subtitle: JnanaStrings.t(
               lang,
-              'ऊर्ध्व व तिर्यक् बहुपद गुणन: (10a+b)(10c+d)।',
+              'ऊर्ध्व व तिर्यक् बहुपद गुणन: (10क+ख)(10ग+घ)।',
               'Vertical + crosswise polynomial convolution: (10a+b)(10c+d).',
             ),
             child: Column(
@@ -380,7 +404,10 @@ class _LabsViewState extends State<LabsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('A = $ua', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Text(
+                            '${JnanaStrings.t(lang, 'प्रथम संख्या', 'A')} = $ua',
+                            style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12),
+                          ),
                           Slider(
                             value: _urdA,
                             min: 11,
@@ -396,7 +423,10 @@ class _LabsViewState extends State<LabsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('B = $ub', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Text(
+                            '${JnanaStrings.t(lang, 'द्वितीय संख्या', 'B')} = $ub',
+                            style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12),
+                          ),
                           Slider(
                             value: _urdB,
                             min: 11,
@@ -419,10 +449,10 @@ class _LabsViewState extends State<LabsView> {
                     border: Border.all(color: JnanaColors.border),
                   ),
                   child: Text(
-                    '100s ($a1×$b1) = ${uLeft * 100}\n'
-                    '10s  ($a1×$b0 + $a0×$b1) = $uCross × 10 = ${uCross * 10}\n'
-                    '1s   ($a0×$b0) = $uRight\n'
-                    '${JnanaStrings.t(lang, 'योग', 'Total')}: $ua × $ub = ${ua * ub}',
+                    '${JnanaStrings.t(lang, 'सैकड़ा', '100s')} ($a1×$b1) = ${uLeft * 100}\n'
+                    '${JnanaStrings.t(lang, 'दहाई', '10s')} ($a1×$b0 + $a0×$b1) = $uCross × 10 = ${uCross * 10}\n'
+                    '${JnanaStrings.t(lang, 'इकाई', '1s')} ($a0×$b0) = $uRight\n'
+                    '${JnanaStrings.t(lang, 'कुल योग', 'Total')}: $ua × $ub = ${ua * ub}',
                     style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
@@ -451,7 +481,10 @@ class _LabsViewState extends State<LabsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('A = $a  (${da >= 0 ? '+$da' : '$da'})', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Text(
+                            '${JnanaStrings.t(lang, 'क', 'A')} = $a  (${da >= 0 ? '+$da' : '$da'})',
+                            style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12),
+                          ),
                           Slider(
                             value: _nikA,
                             min: 85,
@@ -467,7 +500,10 @@ class _LabsViewState extends State<LabsView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('B = $b  (${db >= 0 ? '+$db' : '$db'})', style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12)),
+                          Text(
+                            '${JnanaStrings.t(lang, 'ख', 'B')} = $b  (${db >= 0 ? '+$db' : '$db'})',
+                            style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12),
+                          ),
                           Slider(
                             value: _nikB,
                             min: 85,
@@ -490,9 +526,9 @@ class _LabsViewState extends State<LabsView> {
                     border: Border.all(color: JnanaColors.border),
                   ),
                   child: Text(
-                    'Left: ($a ${db >= 0 ? '+' : '−'} ${db.abs()}) × 100 = ${left * 100}\n'
-                    'Right: (${da >= 0 ? '+$da' : '$da'}) × (${db >= 0 ? '+$db' : '$db'}) = $right\n'
-                    '${JnanaStrings.t(lang, 'उत्तर', 'Result')}: $a × $b = ${a * b}',
+                    '${JnanaStrings.t(lang, 'बायाँ भाग', 'Left')}: ($a ${db >= 0 ? '+' : '−'} ${db.abs()}) × 100 = ${left * 100}\n'
+                    '${JnanaStrings.t(lang, 'दायाँ भाग', 'Right')}: (${da >= 0 ? '+$da' : '$da'}) × (${db >= 0 ? '+$db' : '$db'}) = $right\n'
+                    '${JnanaStrings.t(lang, 'परिणाम', 'Result')}: $a × $b = ${a * b}',
                     style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
@@ -503,7 +539,7 @@ class _LabsViewState extends State<LabsView> {
 
           // LAB 5: Pingala Binary Decoder
           _LabCard(
-            badge: JnanaStrings.t(lang, 'कंप्यूटर विज्ञान मूल', 'COMPUTER SCIENCE LAB'),
+            badge: JnanaStrings.t(lang, 'संगणना व छंद विज्ञान', 'COMPUTER SCIENCE LAB'),
             badgeBg: JnanaColors.tealSoft,
             badgeFg: JnanaColors.teal,
             title: JnanaStrings.t(lang, 'पिंगल छन्दःशास्त्र द्विआधारी प्रणाली', 'Piṅgala Binary ↔ Chandas Meter'),
@@ -532,7 +568,10 @@ class _LabsViewState extends State<LabsView> {
                     border: Border.all(color: JnanaColors.border),
                   ),
                   child: Text(
-                    'Index: $pv / 255\nBinary: $bin\nChandas: $meter\nSanskrit: $skt',
+                    '${JnanaStrings.t(lang, 'प्रस्तार क्रमांक', 'Index')}: $pv / 255\n'
+                    '${JnanaStrings.t(lang, 'द्विआधारी कोड', 'Binary')}: $bin\n'
+                    '${JnanaStrings.t(lang, 'छन्द संकेत', 'Chandas')}: ${lang == AppLanguage.english ? meterEn : meter}\n'
+                    '${JnanaStrings.t(lang, 'संस्कृत रूप', 'Sanskrit')}: $skt',
                     style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
@@ -578,10 +617,10 @@ class _LabsViewState extends State<LabsView> {
                     border: Border.all(color: JnanaColors.border),
                   ),
                   child: Text(
-                    'Series: ${currentSulba.$1}\n'
-                    'Approx: ${currentSulba.$2.toStringAsFixed(9)}\n'
-                    'Exact : ${math.sqrt2.toStringAsFixed(9)}\n'
-                    'Error : ${err.toStringAsFixed(7)} (${((err / math.sqrt2) * 100).toStringAsFixed(4)}%)',
+                    '${JnanaStrings.t(lang, 'श्रेणी', 'Series')}: ${currentSulba.$1}\n'
+                    '${JnanaStrings.t(lang, 'सन्निकट मान', 'Approx')}: ${currentSulba.$2.toStringAsFixed(9)}\n'
+                    '${JnanaStrings.t(lang, 'सटीक मान', 'Exact')}: ${math.sqrt2.toStringAsFixed(9)}\n'
+                    '${JnanaStrings.t(lang, 'त्रुटि', 'Error')}: ${err.toStringAsFixed(7)} (${((err / math.sqrt2) * 100).toStringAsFixed(4)}%)',
                     style: const TextStyle(fontFamily: JnanaFonts.mono, fontSize: 12.2, height: 1.55, color: JnanaColors.textPrimary),
                   ),
                 ),
